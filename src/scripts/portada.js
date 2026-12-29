@@ -104,11 +104,14 @@ document.querySelectorAll('[data-cielo]').forEach((lienzo) => {
 /* 5. La luz de la escena principal se pone detrás de la maraña, dondequiera que haya quedado */
 document.querySelectorAll('[data-arte]').forEach((zona) => {
   const luz = zona.querySelector('[data-luz]');
-  if (luz) zona.addEventListener('arte-lista', ({ detail: d }) => {
+  if (!luz) return;
+  const poner = (d) => {
     const z = zona.getBoundingClientRect(), l = zona.querySelector('.arte-lienzo').getBoundingClientRect();
     luz.style.cssText += `;left:${l.left - z.left + d.x + d.an * (d.espejo ? 0.83 : 0.17)}px;top:${l.top - z.top + d.y + d.al * 0.38}px;width:${Math.max(d.al * 1.9, d.an * 0.62)}px`;
     luz.classList.add('lista');
-  });
+  };
+  zona.addEventListener('arte-lista', (e) => poner(e.detail));
+  if (zona.arteLista) poner(zona.arteLista);
 });
 
 /* 6. Una luz que sigue al cursor sobre las tarjetas */
