@@ -59,7 +59,7 @@ export function arteVivo(lienzo, opciones) {
   const dedo = { x: 0, y: 0, fuerza: 0, meta: 0, movio: 0 };
   let semilla = opciones.semilla ?? Math.floor(Math.random() * 1e9);
   let W = 0, H = 0, dpr = 1, F = [], sueltas = [], textos = [], tinta, acento, caja, color = '#133851';
-  let reloj = 0, deriva = 0, ultimo = 0, cuadro = 0, visible = true, lista = false, lentos = 0;
+  let reloj = 0, deriva = 0, ultimo = 0, cuadro = 0, visible = true, lista = false, lentos = 0, plazo = 0;
 
   /* 0 encima de un texto, 1 lejos de él */
   const despejado = (x, y) => {
@@ -134,8 +134,10 @@ export function arteVivo(lienzo, opciones) {
 
     reloj = animar && !quieto ? 0 : 99;
     ultimo = 0; lentos = 0; lista = true;
-    if (reloj > QUIETO_DESDE) pintar();
+    pintar();
     correr();
+    /* pase lo que pase con la animación, a los pocos segundos la escena está completa */
+    clearTimeout(plazo); if (reloj < 99) plazo = setTimeout(() => { if (reloj < 3) { reloj = 99; pintar(); } }, 4200);
   }
 
   function figura(f, x, y, t, g) {
@@ -148,7 +150,7 @@ export function arteVivo(lienzo, opciones) {
   }
 
   function pintar() {
-    const s = reloj, llena = 0.3 * suave(s / 0.5) + 0.7 * suave((s - 1.3) / 0.9), hilo = suave((s - 1.9) / 1.2), radio = Math.min(110, W * 0.16), base = () => c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const s = reloj, llena = 0.3 + 0.7 * suave((s - 1.3) / 0.9), hilo = suave((s - 1.9) / 1.2), radio = Math.min(110, W * 0.16), base = () => c.setTransform(dpr, 0, 0, dpr, 0, 0);
     base(); c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, W, H);
 
     if (llena > 0) {

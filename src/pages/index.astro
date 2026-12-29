@@ -64,8 +64,8 @@ const dibujo: Record<string, string> = { salud: 'rostro', gremios: 'latas', even
           <li style={`--i:${i}`}>
             <a class={`historia historia--${s.id} grano`} href={s.href} data-linterna>
               <div class="historia-arte">
-                {s.id === 'eventos' && <Capas nombre="despedida" class="historia-suelo" />}
                 <Rocio color={s.id === 'gremios' ? '#fff1dc' : s.id === 'salud' ? '#ffd7a3' : '#fa9209'} goteo={s.id === 'empresas' ? 4 : 0} densidad={0.7} />
+                {s.id === 'eventos' && <Capas nombre="despedida" class="historia-suelo" />}
                 <Capas nombre={dibujo[s.id]} />
               </div>
               <div class="historia-texto">
@@ -278,7 +278,7 @@ const dibujo: Record<string, string> = { salud: 'rostro', gremios: 'latas', even
   .historia--gremios :global(.capas) { width: 92%; left: 4%; bottom: 8%; }
   .historia--gremios :global(.capa-naranja) { filter: brightness(0) invert(1); }
   .historia--gremios :global(.rocio) { width: 60%; left: 14%; top: -8%; opacity: 0.8; }
-  .historia--eventos { background: linear-gradient(180deg, #2b5c7d, #7fa5b8 45%, #ffd9ae 82%, #fdbb68); color: var(--azul); --texto: #133851; }
+  .historia--eventos { background: linear-gradient(180deg, #4e8aa9, #a9c8d4 38%, #ffdfba 78%, #fdbb68); color: var(--azul); --texto: #133851; }
   .historia--eventos .historia-arte :global(.capas) { width: 74%; right: 4%; bottom: 0; }
   .historia--eventos :global(.rocio) { width: 60%; right: 2%; bottom: -30%; opacity: 0.8; }
   .historia--empresas { background: linear-gradient(160deg, #fff, var(--alba)); color: var(--azul); --texto: var(--gris); }
