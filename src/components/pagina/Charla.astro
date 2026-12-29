@@ -16,7 +16,7 @@ const { nombre, mensajes, hora, rotulo = 'Conversación de ejemplo' } = Astro.pr
   :global(.tramo:not(.tramo-oscuro)) .charla-marco { background: rgba(255, 255, 255, 0.72); box-shadow: inset 0 0 0 1px rgba(19, 56, 81, 0.12), 0 30px 70px rgba(19, 56, 81, 0.18); }
   .charla-quien { display: flex; align-items: center; gap: 12px; font-weight: 640; padding: 2px 4px 16px; border-bottom: 1px solid var(--raya); }
   .charla-quien i { width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 50% 38%, var(--alba) 24%, transparent 26%), radial-gradient(circle at 50% 92%, var(--alba) 38%, transparent 40%), var(--naranja); }
-  .charla-quien b { margin-left: auto; font-weight: 560; color: var(--texto); }
+  .charla-quien b { white-space: nowrap; margin-left: auto; font-weight: 560; color: var(--texto); }
   .charla ol { display: grid; gap: 12px; padding-top: 18px; }
   .charla li { max-width: 86%; justify-self: start; }
   .charla li p { padding: 13px 18px; border-radius: 22px 22px 22px 6px; background: #fff; color: var(--azul); line-height: 1.42; text-wrap: pretty; }

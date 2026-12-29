@@ -77,8 +77,8 @@ import { familia } from '@/data/sitio';
   .sala figcaption { margin-top: 14px; text-align: center; }
   .volvio { position: relative; overflow: hidden; color: #fff; --texto: #e4edf2; background: linear-gradient(180deg, var(--noche), #0f3148); }
   .volvio canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .volvio-in { position: relative; display: grid; gap: clamp(24px, 3vw, 40px); padding-block: clamp(100px, 13vw, 200px); }
-  .volvio-in > * { justify-self: start; }
+  .volvio-in { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 3vw, 40px); padding-block: clamp(100px, 13vw, 200px); }
+  .volvio-in > * { justify-self: start; min-width: 0; }
   .volvio h2 { max-width: 6em; text-shadow: 0 0 50px var(--noche), 0 0 20px var(--noche); }
   .volvio .t-guia, .volvio .t-nota, .volvio .cifras { background: rgba(8, 28, 43, 0.84); padding: 14px 18px; border-radius: 16px; box-shadow: 0 0 40px 20px rgba(8, 28, 43, 0.4); }
   .volvio .t-guia { max-width: 36ch; } .volvio .cifras { max-width: 720px; }
