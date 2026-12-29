@@ -212,11 +212,11 @@ const cifras = [
   .tarjeta p { max-width: 34ch; color: var(--texto); transition: color 0.35s; }
   .tarjeta .t-3 { font-size: clamp(1.6rem, 2.3vw, 2.3rem); }
   .tarjeta-pie { margin-top: auto; padding-top: 18px; display: inline-flex; align-items: center; gap: 8px; font-weight: 620; }
-  .tarjeta-pie svg { width: 20px; height: 20px; transition: transform 0.4s var(--curva); }
+  .tarjeta-pie :global(svg) { width: 20px; height: 20px; transition: transform 0.4s var(--curva); }
   @media (hover: hover) {
     .tarjeta:hover { background: var(--azul); color: #fff; }
     .tarjeta:hover p { color: #c6d6e0; }
-    .tarjeta:hover svg { transform: translate(3px, -3px); color: var(--naranja); }
+    .tarjeta:hover :global(svg) { transform: translate(3px, -3px); color: var(--naranja); }
   }
   @media (min-width: 700px) { .tarjetas { grid-template-columns: repeat(6, 1fr); } .tarjetas li { grid-column: span 3; } .tarjetas li:first-child { grid-column: 1 / -1; } }
   @media (min-width: 1000px) {
@@ -229,7 +229,7 @@ const cifras = [
   .genon-in { display: grid; gap: 56px; }
   .genon-texto { display: grid; gap: 28px; justify-items: start; align-content: center; }
   .nombre { display: flex; align-items: center; gap: 14px; font-weight: 660; font-size: 1.35rem; letter-spacing: -0.03em; }
-  .nombre svg { width: 48px; height: 48px; }
+  .nombre :global(svg) { width: 48px; height: 48px; }
   .regreso-pares { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 44px); }
   .regreso svg { width: 100%; height: auto; }
   .c-vacio { fill: rgba(255, 255, 255, 0.13); }
@@ -249,17 +249,17 @@ const cifras = [
   .productos-lista { margin-top: clamp(40px, 5vw, 80px); display: grid; border-bottom: 1px solid var(--raya); }
   .productos-lista li { border-top: 1px solid var(--raya); }
   .producto { height: 100%; display: grid; grid-template-columns: 64px 1fr; gap: 20px; align-items: center; padding-block: 24px; }
-  .producto > svg { width: 64px; height: 64px; transition: transform 0.5s var(--curva); }
+  .producto > :global(svg) { width: 64px; height: 64px; transition: transform 0.5s var(--curva); }
   .producto .t-3 { display: flex; align-items: center; gap: 8px; }
-  .producto .t-3 svg { width: 20px; height: 20px; }
+  .producto .t-3 :global(svg) { width: 20px; height: 20px; }
   .producto p { margin-top: 6px; }
   .productos-lista li:target .t-3 { text-decoration: underline; text-decoration-color: var(--naranja); text-decoration-thickness: 4px; text-underline-offset: 7px; }
-  @media (hover: hover) { .producto:hover > svg { transform: rotate(-8deg) scale(1.08); } }
+  @media (hover: hover) { .producto:hover > :global(svg) { transform: rotate(-8deg) scale(1.08); } }
   @media (min-width: 700px) { .productos-lista { grid-template-columns: repeat(2, 1fr); column-gap: clamp(24px, 4vw, 64px); } }
   @media (min-width: 1100px) {
     .productos-lista { grid-template-columns: repeat(3, 1fr); }
     .producto { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-items: start; gap: 28px; padding-block: 34px 44px; }
-    .producto > svg { width: 92px; height: 92px; }
+    .producto > :global(svg) { width: 92px; height: 92px; }
   }
 
   /* CASO */

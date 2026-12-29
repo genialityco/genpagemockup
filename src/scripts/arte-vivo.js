@@ -79,7 +79,7 @@ export function arteVivo(lienzo, opciones) {
     W = r.width; H = r.height; lienzo.width = Math.round(W * dpr); lienzo.height = Math.round(H * dpr);
     color = getComputedStyle(lienzo).color;
     const [R, G, B] = color.match(/[\d.]+/g).map(Number);
-    textos = despejar.map((el) => { const t = el.getBoundingClientRect(); return { x: t.left - r.left, y: t.top - r.top, x2: t.right - r.left, y2: t.bottom - r.top }; });
+    textos = despejar.map((el) => el.getBoundingClientRect()).filter((t) => t.width).map((t) => ({ x: t.left - r.left, y: t.top - r.top, x2: t.right - r.left, y2: t.bottom - r.top }));
 
     /* 1. Dónde y hacia dónde mira la escena en esta visita */
     const e = escenario.getBoundingClientRect(), z = { x: e.left - r.left, y: e.top - r.top, an: e.width, al: e.height };

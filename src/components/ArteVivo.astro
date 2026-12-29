@@ -30,7 +30,7 @@ const { imagen, alt, figuras, entrada } = escenas[escena];
     arteVivo(zona.querySelector('canvas'), {
       zona, escenario,
       imagen: escenario.querySelector('img'),
-      despejar: [...zona.querySelectorAll('[data-despejar]')],
+      despejar: [...document.querySelectorAll('[data-cabeza] a, [data-cabeza] button'), ...zona.querySelectorAll('[data-despejar]')],
       figuras: escenario.dataset.figuras!.split(',').map(Number),
       entrada: escenario.dataset.entrada,
       semilla: pedida,
