@@ -1,14 +1,9 @@
 # Direcciones del sitio anterior.
-# Las de 302 son temporales: cambian cuando exista la página de cada producto.
 /experiencias-interactivas    https://kinemo.co           301
 /experiencias-interactivas/   https://kinemo.co           301
 /gen-networking               https://magneticevents.co   301
 /gen-networking/              https://magneticevents.co   301
 /politica-privacidad          /politica-de-datos/         301
 /politica-privacidad/         /politica-de-datos/         301
-/congreso-potenciado          /#gen-lab                   302
-/congreso-potenciado/         /#gen-lab                   302
-/gen-campus                   /#gen-campus                302
-/gen-campus/                  /#gen-campus                302
-/gen-live                     /#gen-live                  302
-/gen-live/                    /#gen-live                  302
+/congreso-potenciado          /gen-lab/                   301
+/congreso-potenciado/         /gen-lab/                   301
