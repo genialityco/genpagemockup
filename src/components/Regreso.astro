@@ -1,0 +1,20 @@
+---
+/** El resultado del curso de la ACE: de cada cien personas que lo habían dejado, cuántas volvieron. */
+import Cien from '@/components/Cien.astro';
+const regreso = [
+  { valor: 28.7, cifra: '28,7 %', texto: 'de quienes recibieron los mensajes' },
+  { valor: 2.1, cifra: '2,1 %', texto: 'de quienes no los recibieron' },
+];
+---
+<figure class="regreso" data-ver>
+  <div class="regreso-pares">
+    {regreso.map((r) => <div><Cien valor={r.valor} /><p class="regreso-cifra">{r.cifra}</p><p class="t-nota">{r.texto}</p></div>)}
+  </div>
+  <figcaption class="t-nota">Personas que volvieron al curso en los primeros seis días. Curso en línea de la Asociación Colombiana de Endocrinología, noviembre de 2026.</figcaption>
+</figure>
+<style>
+  .regreso-pares { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 44px); }
+  .regreso-cifra { margin-top: 18px; font-weight: 700; font-size: clamp(2.3rem, 4.6vw, 4.4rem); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
+  .regreso .t-nota { margin-top: 6px; font-size: 1rem; }
+  .regreso figcaption.t-nota { margin-top: 26px; font-size: 0.9rem; max-width: 56ch; }
+</style>

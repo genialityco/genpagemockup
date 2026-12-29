@@ -1,0 +1,24 @@
+---
+/** Cien figuras; se encienden tantas como diga `valor`. Va dentro de algo con `data-ver`. */
+interface Props { valor: number; forma?: 'cuadro' | 'circulo' }
+const { valor, forma = 'cuadro' } = Astro.props;
+const rx = forma === 'circulo' ? 5 : 0;
+---
+<svg class="cien" viewBox="0 0 118 118" aria-hidden="true">
+  {Array.from({ length: 100 }, (_, i) => {
+    const x = (i % 10) * 12, y = 108 - Math.floor(i / 10) * 12, lleno = Math.max(0, Math.min(1, valor - i));
+    return <Fragment>
+      <rect x={x} y={y} width="10" height="10" rx={rx} class="c-vacio" />
+      {lleno > 0 && <rect x={x} y={y} width={Number((10 * lleno).toFixed(2))} height="10" rx={rx} class="c-lleno" style={`--n:${i}`} />}
+    </Fragment>;
+  })}
+</svg>
+<style>
+  .cien { width: 100%; height: auto; overflow: visible; }
+  .c-vacio { fill: var(--vacio, rgba(160, 200, 224, 0.13)); }
+  .c-lleno { fill: var(--lleno, #ffb04a); filter: drop-shadow(0 0 3px rgba(250, 146, 9, 0.85)); }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js [data-ver]:not(.visto)) .c-lleno { opacity: 0; }
+    .c-lleno { transition: opacity 0.4s calc(0.3s + var(--n) * 22ms); }
+  }
+</style>
