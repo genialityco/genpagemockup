@@ -230,7 +230,7 @@ const dibujo: Record<string, string> = { salud: 'rostro', gremios: 'latas', even
   :global(.noche) .portada { background-image: linear-gradient(180deg, var(--noche), var(--azul) 55%, #2a5877); }
   .portada-luz { position: absolute; z-index: 0; left: 78%; top: 62%; width: 40vw; aspect-ratio: 1; transform: translate(-50%, -50%); opacity: 0.32; }
   :global(.js) .portada-luz { opacity: 0; transition: opacity 1.6s; }
-  :global(.js) .portada-luz:global(.lista) { opacity: 0.42; }
+  :global(.js) .portada-luz:global(.lista) { opacity: 0.8; }
   .portada-luz :global(.rocio) { width: 100%; }
   @media (prefers-reduced-motion: no-preference) { .portada-luz :global(.rocio) { animation: respira 7s ease-in-out infinite alternate; } }
   @keyframes respira { to { transform: scale(1.12); opacity: 0.72; } }

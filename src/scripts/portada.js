@@ -105,7 +105,8 @@ document.querySelectorAll('[data-cielo]').forEach((lienzo) => {
 document.querySelectorAll('[data-arte]').forEach((zona) => {
   const luz = zona.querySelector('[data-luz]');
   if (luz) zona.addEventListener('arte-lista', ({ detail: d }) => {
-    luz.style.cssText += `;left:${d.x + d.an * (d.espejo ? 0.83 : 0.17)}px;top:${d.y + d.al * 0.38}px;width:${Math.max(d.al * 1.9, d.an * 0.62)}px`;
+    const z = zona.getBoundingClientRect(), l = zona.querySelector('.arte-lienzo').getBoundingClientRect();
+    luz.style.cssText += `;left:${l.left - z.left + d.x + d.an * (d.espejo ? 0.83 : 0.17)}px;top:${l.top - z.top + d.y + d.al * 0.38}px;width:${Math.max(d.al * 1.9, d.an * 0.62)}px`;
     luz.classList.add('lista');
   });
 });
