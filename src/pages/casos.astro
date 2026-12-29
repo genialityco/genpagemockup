@@ -83,7 +83,7 @@ const usados = productos.filter((p) => casos.some((c) => c.producto === p.id));
   li:nth-child(2) .caso-t { background: linear-gradient(155deg, #fdb75a, var(--naranja) 70%); color: var(--azul); --detalle: #fff; }
   li:nth-child(5) .caso-t { background: linear-gradient(155deg, #e3edf2, #bcd2de); color: var(--azul); } li:nth-child(8) .caso-t { background: linear-gradient(155deg, var(--alba), #ffd09a); color: var(--azul); }
   @media (hover: hover) { .caso-t:hover img { transform: scale(1.05); } .caso-t:hover .caso-marca :global(svg:last-child) { transform: translate(4px, -4px); } }
-  @media (min-width: 860px) { .casos-lista ul { grid-template-columns: repeat(6, 1fr); grid-auto-flow: dense; } .casos-lista li { grid-column: span 2; } .casos-lista li.ancho { grid-column: span 4; } .caso-t { min-height: 520px; } }
-  @media (min-width: 860px) { .casos-lista li:nth-child(7), .casos-lista li:nth-child(8) { grid-column: span 3; } .casos-lista li:nth-child(7) .caso-t, .casos-lista li:nth-child(8) .caso-t { min-height: 360px; } }
+  /* Filas que siempre se llenan, también cuando un filtro deja solo algunos casos. */
+  @media (min-width: 860px) { .casos-lista ul { display: flex; flex-wrap: wrap; } .casos-lista li { flex: 1 1 30%; } .casos-lista li.ancho { flex: 2 1 60%; } .caso-t { min-height: 520px; } .casos-lista li:nth-child(n + 5) { flex-basis: 45%; } .casos-lista li:nth-child(n + 5) .caso-t { min-height: 400px; } }
   .casos-fin { position: relative; background: linear-gradient(180deg, #fff3e2, #ffc985); padding-block: clamp(90px, 10vw, 160px) clamp(130px, 13vw, 200px); } .casos-fin > :global(.borde) { color: #fff3e2; } .casos-fin .caja { display: grid; gap: 32px; justify-items: start; } .casos-fin h2 { max-width: 9em; }
 </style>

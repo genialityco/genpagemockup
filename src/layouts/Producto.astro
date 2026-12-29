@@ -89,6 +89,7 @@ const datos: Record<string, unknown>[] = [
   :global(.js) .abre-luz:global(.lista) { opacity: 0.85; }
   .abre-luz :global(.rocio) { width: 100%; }
   @media (min-width: 900px) {
+    .abre :global(.abre-arte) { contain: size; }
     .abre-texto { padding-bottom: 8px; }
     .abre-texto .t-guia { font-size: clamp(1.1rem, 1.4vw, 1.4rem); }
     .abre--ancha .abre-in { grid-template-columns: minmax(330px, 4fr) 8fr; grid-template-rows: auto minmax(280px, 1fr); column-gap: clamp(24px, 4vw, 72px); }
