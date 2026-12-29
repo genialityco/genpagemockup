@@ -1,5 +1,5 @@
 /** Las líneas vivas de las escenas: hilos que se tensan, una maraña que se ordena, una bufanda al viento. */
-import { ENREDADO, LIBRE, OIDO, PORTADA, SUELTO, TENSO, cinta, curva, entre01, mezcla, suave } from './curvas.js';
+import { ENREDADO, LIBRE, PORTADA, SUELTO, TENSO, cinta, curva, entre01, mezcla, suave } from './curvas.js';
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pinta = (el, d) => el?.setAttribute('d', d);
 const gira = ([x, y], [cx, cy], g) => { const a = g * Math.PI / 180, s = Math.sin(a), c = Math.cos(a); return [cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c]; };
@@ -43,10 +43,6 @@ const escenas = {
       /* solo: lo que dice el niño sale y se apaga en el camino. Acompañado: va y vuelve. */
       luces(hilo, (i) => { const u = (t * (con ? 0.42 : 0.16) + i / 3) % 1; return con ? [i % 2 ? 1 - u : u, aparece(u)] : [1 - u * 0.72, entre01(1 - u * 1.25) * aparece(u) * (1 - e)]; });
     };
-  },
-  rostro(caja, svg) {
-    const hilo = svg.querySelector('[data-hilo]'), luces = pulsos(svg, 3);
-    return (t) => { pinta(hilo, curva(OIDO.map(([x, y], i) => [x, y + Math.sin(t * 2.2 + i) * 7 * (1 - i / 4)]))); luces(hilo, (i) => { const u = (t * 0.45 + i / 3) % 1; return [u, aparece(u)]; }); };
   },
   latas(caja, svg) {
     const hilo = svg.querySelector('[data-hilo]'), luces = pulsos(svg, 4); let desde = 0;
