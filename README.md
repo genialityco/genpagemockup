@@ -18,9 +18,20 @@ Estas piezas se reutilizan en los demás sitios de la familia:
 | `src/scripts/arte-vivo.js` | El arte vivo. No depende de nada: se copia el archivo y la imagen de la escena |
 | `src/data/escenas.ts` y `src/assets/arte/` | La escena, las figuras y la entrada de cada producto |
 | `src/components/Distintivo.astro` | El distintivo pequeño de cada producto |
+| `src/scripts/portada.js` | Lo que se mueve al bajar: avance de cada sección, frases que se encienden, el ruido que se asienta y el cielo con una luz por asistencia |
+| `src/components/Rocio.astro` | Luz de aerosol, distinta en cada visita |
+| `src/components/Capas.astro` y `src/assets/capas/` | Las escenas separadas en tinta y detalle naranja, para darles luz y movimiento |
+| `src/components/Borde.astro` | Borde de pintura entre dos secciones |
+| `.muro` y `.grano` en `base.css` | Texturas de muro y de grano |
 | `src/components/RuidoOrden.astro` | El separador «del ruido al mensaje» |
 
 Para revisar la portada: `?hora=noche` o `?hora=dia` fija el fondo y `?semilla=5` repite siempre la misma entrada.
+
+Todo tiene una versión quieta para quien pidió menos movimiento, y la página se lee completa sin JavaScript.
+
+## Cómo hablamos
+
+De usted, con cercanía: primero lo que la persona vive o siente, después lo que hacemos. Sin eslóganes ni frases de formulario. Las cifras van siempre con su fuente y su fecha.
 
 ## Al crear una página de producto
 

@@ -231,6 +231,7 @@ const dibujo: Record<string, string> = { salud: 'rostro', gremios: 'latas', even
   .portada-luz { position: absolute; z-index: 0; left: 78%; top: 62%; width: 40vw; aspect-ratio: 1; transform: translate(-50%, -50%); opacity: 0.32; }
   :global(.js) .portada-luz { opacity: 0; transition: opacity 1.6s; }
   :global(.js) .portada-luz:global(.lista) { opacity: 0.8; }
+  :global(.no-js) .portada-luz { display: none; }
   .portada-luz :global(.rocio) { width: 100%; }
   @media (prefers-reduced-motion: no-preference) { .portada-luz :global(.rocio) { animation: respira 7s ease-in-out infinite alternate; } }
   @keyframes respira { to { transform: scale(1.12); opacity: 0.72; } }
@@ -407,6 +408,7 @@ const dibujo: Record<string, string> = { salud: 'rostro', gremios: 'latas', even
   .mesas figcaption i { width: 12px; height: 12px; border-radius: 50%; background: #dbe8f0; }
   .mesas figcaption i.nueva { background: var(--naranja); }
   @media (max-width: 899px) {
+    .caso::before { display: none; }
     .caso-foto { align-self: start; height: 72svh; }
     .caso-foto img { object-position: 58% 50%; }
     .caso-foto::after { background: linear-gradient(180deg, var(--noche) 0, rgba(8, 28, 43, 0) 16%, rgba(8, 28, 43, 0) 42%, rgba(8, 28, 43, 0.86) 76%, var(--noche) 97%); }
