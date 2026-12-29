@@ -129,6 +129,9 @@ export function arteVivo(lienzo, opciones) {
       return { x: caja.x + an / 2 + s * (an * 0.3 + q * W * 0.42), y: caja.y - al * 0.12 + al * 1.1 * azar(), t: 1.4 + azar() * (azar() < 0.14 ? (chica ? 4.5 : 9) : chica ? 2.4 : 4), f: forma(), g: azar() * 6.28, fase: azar() * 6.28 };
     }).filter((p) => !tapa(p.x, p.y, p.t * 1.4 + 9));
 
+    /* quien quiera acompañar la escena (una luz, una sombra) sabe dónde quedó */
+    zona.dispatchEvent(new CustomEvent('arte-lista', { detail: { ...caja, espejo } }));
+
     reloj = animar && !quieto ? 0 : 99;
     ultimo = 0; lista = true;
     if (reloj > QUIETO_DESDE) pintar();
