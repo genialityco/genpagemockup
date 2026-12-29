@@ -54,6 +54,7 @@ const conSitio = productos.filter((p) => p.href?.startsWith('http'));
   .cabeza nav a:hover { background-size: 100% 1.5px; }
   .cabeza-boton { min-height: 46px; padding: 10px 22px; display: none; }
   .cabeza-menu { margin-left: auto; width: 48px; height: 48px; margin-right: -10px; display: grid; place-content: center; gap: 7px; }
+  :global(.no-js) .cabeza { position: absolute; }
   :global(.no-js) .cabeza-menu { display: none; }
   .cabeza-menu i { display: block; width: 27px; height: 2px; background: currentColor; transition: transform 0.4s var(--curva); }
   .cabeza-menu[aria-expanded='true'] i:first-of-type { transform: translateY(4.5px) rotate(45deg); }

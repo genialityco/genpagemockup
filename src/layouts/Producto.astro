@@ -109,6 +109,10 @@ const datos: Record<string, unknown>[] = [
   .piel--cielo { background: linear-gradient(180deg, #6ba3bf, #b9d5df 42%, #fdf1e0 82%, var(--alba)); }
   .piel--estrellas { background: linear-gradient(180deg, #04121e, #0a2538 50%, #17415d 78%, #48788f); }
   .piel--amanece { background: linear-gradient(180deg, var(--naranja), #fdb04a 46%, #ffd9a6 86%, #ffe9cf); }
+  /* Sobre naranja, el botón de la cabecera va en azul para que se vea. */
+  :global(body:has(.piel--amanece) .cabeza-boton) { background: var(--azul); color: #fff; --tinta: #fff; --fondo: var(--azul); }
+  /* Sin JavaScript, la lámina oscura se aclara sobre los fondos de noche. */
+  :global(.no-js.noche .arte-escena img), :global(.no-js .noche .arte-escena img) { filter: brightness(0) invert(1); }
   .piel--muro { background: linear-gradient(180deg, #fff 50%, var(--bruma)); }
 
   .preguntas { background: #fff; padding-top: clamp(110px, 12vw, 180px); }
