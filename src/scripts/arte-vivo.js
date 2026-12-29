@@ -11,6 +11,7 @@
  *   despejar   elementos de texto: ningún fragmento se dibuja encima de ellos
  *   figuras    peso de [cuadrado, triángulo, círculo]
  *   entrada    ruido · fila · giro · ondas · abajo · lejos · arriba · lados · viento · calma
+ *   relevo     elemento con la misma escena dibujada en vivo: entra cuando los fragmentos terminan de armarla
  *   semilla    número opcional; la misma semilla da siempre la misma imagen
  *
  * El color de la figura es el `color` CSS del canvas, así cambia con el tema.
@@ -53,7 +54,7 @@ function crearEntrada(nombre, azar, W, H, caja) {
 }
 
 export function arteVivo(lienzo, opciones) {
-  const { imagen, escenario, zona = lienzo.parentElement, despejar = [], figuras = [4, 3, 4], entrada = 'ruido' } = opciones;
+  const { imagen, escenario, zona = lienzo.parentElement, despejar = [], figuras = [4, 3, 4], entrada = 'ruido', relevo = null } = opciones;
   const c = lienzo.getContext('2d');
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const dedo = { x: 0, y: 0, fuerza: 0, meta: 0, movio: 0 };
@@ -131,6 +132,7 @@ export function arteVivo(lienzo, opciones) {
 
     /* quien quiera acompañar la escena (una luz, una sombra) sabe dónde quedó */
     zona.arteLista = { ...caja, espejo };
+    if (relevo) { relevo.style.cssText += `;left:${caja.x}px;top:${caja.y}px;width:${an}px;height:${al}px;transform:scaleX(${espejo ? -1 : 1})`; relevo.classList.remove('entra'); }
     zona.dispatchEvent(new CustomEvent('arte-lista', { detail: zona.arteLista }));
 
     reloj = animar && !quieto ? 0 : 99;
@@ -154,18 +156,21 @@ export function arteVivo(lienzo, opciones) {
     const s = reloj, llena = 0.3 + 0.7 * suave((s - 1.3) / 0.9), hilo = suave((s - 1.9) / 1.2), radio = Math.min(110, W * 0.16), base = () => c.setTransform(dpr, 0, 0, dpr, 0, 0);
     base(); c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, W, H);
 
-    if (llena > 0) {
-      c.globalAlpha = llena; c.drawImage(tinta, caja.x, caja.y, caja.an, caja.al); c.globalAlpha = 1;
+    const entrega = relevo ? suave((s - 2.9) / 0.5) : 0;
+    if (entrega > 0) relevo.classList.add('entra');
+    if (llena > 0 && entrega < 1) {
+      c.globalAlpha = llena * (1 - entrega); c.drawImage(tinta, caja.x, caja.y, caja.an, caja.al);
       if (hilo > 0) c.drawImage(acento, 0, 0, Math.max(1, acento.width * hilo), acento.height, caja.x, caja.y, Math.max(1 / dpr, caja.an * hilo), caja.al);
-      if (dedo.fuerza > 0.02) {                       /* donde se toca, vuelve a ser ruido */
+      c.globalAlpha = 1;
+      if (dedo.fuerza > 0.02 && !relevo) {                       /* donde se toca, vuelve a ser ruido */
         const h = c.createRadialGradient(dedo.x, dedo.y, 0, dedo.x, dedo.y, radio), a = `rgba(0,0,0,${dedo.fuerza})`;
         h.addColorStop(0, a); h.addColorStop(0.7, a); h.addColorStop(1, 'rgba(0,0,0,0)');
         c.globalCompositeOperation = 'destination-out'; c.fillStyle = h; c.fillRect(dedo.x - radio, dedo.y - radio, radio * 2, radio * 2); c.globalCompositeOperation = 'source-over';
       }
     }
     const seVan = 1 - suave((s - 1.9) / 0.9), naranja = `rgb(${NARANJA})`;
-    if (seVan > 0 || dedo.fuerza > 0.02) for (const p of F) {
-      const dx = p.x - dedo.x, dy = p.y - dedo.y, dist = Math.hypot(dx, dy), cerca = dedo.fuerza > 0.02 && dist < radio;
+    if (seVan > 0 || (dedo.fuerza > 0.02 && !relevo)) for (const p of F) {
+      const dx = p.x - dedo.x, dy = p.y - dedo.y, dist = Math.hypot(dx, dy), cerca = !relevo && dedo.fuerza > 0.02 && dist < radio;
       if (seVan <= 0 && !cerca) continue;
       const e = suave((s - p.espera * 0.8) / DURA);
       let x = p.sx + (p.x - p.sx) * e, y = p.sy + (p.y - p.sy) * e, g = p.g + p.v * (1 - e);

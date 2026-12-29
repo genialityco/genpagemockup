@@ -5,11 +5,13 @@
  * Sin JavaScript se ve la ilustración quieta; con menos movimiento, la escena ya armada.
  */
 import { escenas, type EscenaId } from '@/data/escenas';
-interface Props { escena: EscenaId; class?: string }
-const { escena, class: clase } = Astro.props;
+import Escena from '@/components/Escena.astro';
+interface Props { escena: EscenaId; class?: string; viva?: string }
+const { escena, class: clase, viva } = Astro.props;
 const { imagen, alt, figuras, entrada } = escenas[escena];
 ---
 <canvas class="arte-lienzo" aria-hidden="true"></canvas>
+{viva && <div class="arte-relevo" data-arte-relevo aria-hidden="true"><Escena nombre={viva} /></div>}
 <div class:list={['arte-escena', clase]} data-arte-escena data-figuras={figuras.join()} data-entrada={entrada}
   style={`--razon:${imagen.width}/${imagen.height}`}>
   <img src={imagen.src} alt={alt} width={imagen.width} height={imagen.height} decoding="async" />
@@ -17,6 +19,8 @@ const { imagen, alt, figuras, entrada } = escenas[escena];
 
 <style>
   .arte-lienzo { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; color: var(--tinta); pointer-events: none; }
+  .arte-relevo { position: absolute; z-index: 0; color: var(--tinta); opacity: 0; transition: opacity 0.5s; pointer-events: none; }
+  .arte-relevo:global(.entra) { opacity: 1; }
   .arte-escena { position: relative; min-height: 0; }
   .arte-escena img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
   :global(.js.con-arte) .arte-escena img { opacity: 0; }
@@ -33,6 +37,7 @@ const { imagen, alt, figuras, entrada } = escenas[escena];
       despejar: [...document.querySelectorAll('[data-cabeza] a, [data-cabeza] button'), ...zona.querySelectorAll('[data-despejar]')],
       figuras: escenario.dataset.figuras!.split(',').map(Number),
       entrada: escenario.dataset.entrada,
+      relevo: zona.querySelector('[data-arte-relevo]'),
       semilla: pedida,
     });
   });
