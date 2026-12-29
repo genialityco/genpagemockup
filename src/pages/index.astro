@@ -245,8 +245,8 @@ const dibujo: Record<string, string> = { salud: 'rostro', gremios: 'latas', even
   .ruido-in { display: grid; gap: clamp(24px, 3vw, 44px); align-content: center; pointer-events: none; }
   .ruido-texto { font-size: clamp(1.35rem, 2vw, 1.95rem); line-height: 1.38; font-weight: 520; letter-spacing: -0.018em; max-width: 29em; text-wrap: pretty; }
   .ruido-escena { position: relative; order: 2; width: min(88%, 420px); margin: 24px auto 38px; }
-  .ruido-escena::before { content: ''; position: absolute; left: -16%; bottom: 2%; width: 66%; aspect-ratio: 1; background: radial-gradient(closest-side, rgba(255, 215, 163, 0.62), rgba(255, 215, 163, 0.2) 48%, transparent); opacity: calc((var(--p) - 0.55) * 2.4); }
-  .ruido-escena :global(.rocio) { width: 125%; left: 6%; top: -14%; opacity: calc(0.08 + var(--p) * 0.92); }
+  .ruido-escena::before { content: ''; position: absolute; left: -20%; bottom: 0; width: 76%; aspect-ratio: 1; background: radial-gradient(closest-side, rgba(255, 215, 163, 0.85), rgba(255, 215, 163, 0.34) 52%, transparent); opacity: calc(0.45 + var(--p) * 0.55); }
+  .ruido-escena :global(.rocio) { width: 125%; left: 6%; top: -14%; opacity: calc(0.42 + var(--p) * 0.58); }
   @media (min-width: 900px) {
     .ruido-escena { position: absolute; right: max(3vw, calc(50vw - 740px)); bottom: -1.2%; width: min(46vw, 86vh); margin: 0; }
     .ruido-texto { max-width: 21em; }
