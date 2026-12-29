@@ -16,8 +16,8 @@ const datos = [{
 
 /* De cada cien personas que habían dejado el curso, cuántas volvieron. */
 const regreso = [
-  { valor: 28.7, cifra: '28,7 %', texto: 'recibieron los mensajes' },
-  { valor: 2.1, cifra: '2,1 %', texto: 'no los recibieron' },
+  { valor: 28.7, cifra: '28,7 %', texto: 'de quienes recibieron los mensajes' },
+  { valor: 2.1, cifra: '2,1 %', texto: 'de quienes no los recibieron' },
 ];
 const cifras = [
   { cifra: '36.109', texto: 'asistencias en vivo a eventos transmitidos con Gen.Live.' },
@@ -234,7 +234,7 @@ const cifras = [
   .regreso svg { width: 100%; height: auto; }
   .c-vacio { fill: rgba(255, 255, 255, 0.13); }
   .c-lleno { fill: var(--naranja); }
-  .regreso-cifra { margin-top: 18px; font-weight: 700; font-size: clamp(2.3rem, 4.6vw, 4.4rem); line-height: 1; letter-spacing: -0.05em; white-space: nowrap; }
+  .regreso-cifra { margin-top: 18px; font-weight: 700; font-size: clamp(2.3rem, 4.6vw, 4.4rem); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
   .regreso .t-nota { margin-top: 6px; font-size: 1rem; }
   .regreso figcaption.t-nota { margin-top: 26px; font-size: 0.9rem; max-width: 56ch; }
   @media (min-width: 1000px) { .genon-in { grid-template-columns: 6fr 5fr; gap: clamp(56px, 7vw, 130px); align-items: center; } }
