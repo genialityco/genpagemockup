@@ -9,6 +9,7 @@ import Rocio from '@/components/Rocio.astro';
 import Trazos from '@/components/Trazos.astro';
 import buho from '@/assets/marca/simbolo-oscuro-grande.webp';
 import cucuta from '@/assets/fotos/rueda-cucuta.webp';
+import amanece from '@/assets/fotos/ventanas.webp';
 import { productos, sitio, soluciones } from '@/data/sitio';
 
 const titulo = 'Geniality: tecnología y comunicación para las personas';
@@ -91,7 +92,9 @@ const dibujo: Record<string, string> = { salud: 'rostro', gremios: 'latas', even
     </div>
     <div class="genon-escena" data-avance><Rocio densidad={1} /><Escena nombre="domino" alt="Un niño pequeño empuja una ficha diminuta. Al final de la fila hay una ficha naranja enorme, a punto de moverse" /></div>
   </section>
-  <section class="ventanas azul grano">
+  <section class="ventanas azul grano" data-avance>
+    <Borde semilla={20} />
+    <div class="ventanas-foto"><img src={amanece.src} width={amanece.width} height={amanece.height} alt="Un barrio en la montaña antes del amanecer, con unas pocas ventanas encendidas" loading="lazy" decoding="async" /><p class="t-nota">Imagen de referencia, creada con IA</p></div>
     <div class="caja ventanas-in">
       <div class="ventanas-texto" data-ver>
         <p class="t-guia">En un curso médico volvió el 28,7 % de quienes lo habían abandonado y recibieron los mensajes. Sin ellos volvió el 2,1 %.</p>
@@ -336,7 +339,17 @@ const dibujo: Record<string, string> = { salud: 'rostro', gremios: 'latas', even
   }
 
   /* VENTANAS */
-  .ventanas { z-index: 2; padding-block: clamp(72px, 9vw, 140px) clamp(120px, 12vw, 190px); background: linear-gradient(180deg, var(--azul), var(--noche)); }
+  .ventanas { --p: 1; z-index: 2; overflow-x: clip; padding-block: clamp(330px, 88vw, 560px) clamp(120px, 12vw, 190px); background: var(--noche); }
+  .ventanas > :global(.borde) { color: #14253a; }
+  .ventanas-foto { position: absolute; inset: 0 0 auto; height: clamp(400px, 104vw, 680px); overflow: hidden; }
+  .ventanas-foto img { width: 100%; height: 112%; object-fit: cover; object-position: 72% 60%; transform: translateY(calc((0.5 - var(--p)) * 9%)); }
+  .ventanas-foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #14253a, rgba(20, 37, 58, 0) 26%, rgba(8, 28, 43, 0) 56%, var(--noche)); }
+  .ventanas-foto .t-nota { position: absolute; z-index: 1; right: var(--margen); top: 26px; font-size: 0.78rem; color: #c6d6e0; }
+  @media (min-width: 900px) {
+    .ventanas { padding-top: clamp(400px, 43vw, 800px); }
+    .ventanas-foto { height: clamp(520px, 58vw, 1100px); }
+    .ventanas-foto img { object-position: 50% 70%; }
+  }
   .ventanas-in { display: grid; gap: 56px; }
   .ventanas-texto { display: grid; gap: 22px; justify-items: start; align-content: center; }
   .ventanas-texto .t-guia:first-child { font-size: clamp(1.4rem, 2.1vw, 2rem); color: #fff; font-weight: 540; }
