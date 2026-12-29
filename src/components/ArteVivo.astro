@@ -27,7 +27,7 @@ const { imagen, alt, figuras, entrada } = escenas[escena];
   const pedida = Number(new URLSearchParams(location.search).get('semilla')) || undefined;
   document.querySelectorAll<HTMLElement>('[data-arte]').forEach((zona) => {
     const escenario = zona.querySelector<HTMLElement>('[data-arte-escena]')!;
-    arteVivo(zona.querySelector('canvas'), {
+    arteVivo(zona.querySelector('.arte-lienzo'), {
       zona, escenario,
       imagen: escenario.querySelector('img'),
       despejar: [...document.querySelectorAll('[data-cabeza] a, [data-cabeza] button'), ...zona.querySelectorAll('[data-despejar]')],
