@@ -101,7 +101,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* Materia: muro con pintura gastada para lo claro, grano de película para lo oscuro. */
 .muro, .grano { position: relative; }
 .muro::before, .grano::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-.muro::before { background: url('../assets/textura/muro.webp') 0 0 / 560px; }
+.muro::before { background: url('../assets/textura/muro.webp') 0 0 / 560px; mask-image: linear-gradient(transparent, #000 220px, #000 calc(100% - 260px), transparent); }
 .grano::before { background: url('../assets/textura/grano.webp') 0 0 / 220px; }
 .muro > .caja, .grano > .caja { position: relative; z-index: 1; }
 

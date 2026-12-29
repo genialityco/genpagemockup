@@ -94,6 +94,8 @@ document.querySelectorAll('[data-cielo]').forEach((lienzo) => {
     const inicio = performance.now();
     const paso = (ahora) => { const meta = Math.round(total * suave((ahora - inicio) / 2600)); lote(meta - i); cifra.textContent = formato.format(i); if (i < total) cuadro = requestAnimationFrame(paso); };
     cuadro = requestAnimationFrame(paso);
+    /* si el equipo va lento, el cielo se completa igual */
+    setTimeout(() => { if (i < total) { cancelAnimationFrame(cuadro); lote(total); cifra.textContent = formato.format(total); } }, 3600);
   };
   new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); hecho = true; pintar(!quieto); } }, { rootMargin: '0px 0px -25% 0px' }).observe(marco);
   new ResizeObserver(() => { if (hecho && Math.abs(lienzo.clientWidth - ancho) > 2) pintar(false); }).observe(lienzo);
