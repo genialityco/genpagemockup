@@ -5,9 +5,10 @@ import Cabeza from '@/components/Cabeza.astro';
 import Pie from '@/components/Pie.astro';
 import { sitio } from '@/data/sitio';
 
-interface Props { titulo: string; descripcion: string; viva?: boolean; ocultarEnBuscadores?: boolean; datos?: Record<string, unknown>[] }
-/** `viva`: la página abre con una escena que cambia de noche, y el encabezado cambia con ella. */
-const { titulo, descripcion, viva = false, ocultarEnBuscadores = false, datos = [] } = Astro.props;
+interface Props { titulo: string; descripcion: string; viva?: boolean; tono?: 'dia' | 'noche'; ocultarEnBuscadores?: boolean; datos?: Record<string, unknown>[] }
+/** `tono`: fija el fondo de la apertura; sin él, cambia con la hora.
+ *  `viva`: la página abre con una escena que cambia de noche, y el encabezado cambia con ella. */
+const { titulo, descripcion, viva = false, tono, ocultarEnBuscadores = false, datos = [] } = Astro.props;
 const canonica = new URL(Astro.url.pathname, Astro.site);
 const abs = (p: string) => new URL(p, Astro.site).href;
 const organizacion = {
@@ -17,7 +18,7 @@ const organizacion = {
 };
 ---
 <!doctype html>
-<html lang="es-CO" class="no-js">
+<html lang="es-CO" class:list={["no-js", { noche: tono === 'noche' }]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -26,13 +27,13 @@ const organizacion = {
     <link rel="canonical" href={canonica} />
     {ocultarEnBuscadores && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#ffffff" />
-    <script is:inline define:vars={{ viva }}>
+    <script is:inline define:vars={{ viva, tono }}>
       (function () {
         var h = document.documentElement, q = new URLSearchParams(location.search).get('hora'), n = new Date().getHours();
         h.classList.replace('no-js', 'js');
         if (!viva) return;
         h.classList.add('con-arte');
-        if (q ? q === 'noche' : n >= 18 || n < 6) h.classList.add('noche');
+        if (tono ? tono === 'noche' : q ? q === 'noche' : n >= 18 || n < 6) h.classList.add('noche');
         setTimeout(function () { if (!window.arteListo) h.classList.remove('con-arte'); }, 5000);
       })();
     </script>

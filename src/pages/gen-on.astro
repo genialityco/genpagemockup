@@ -1,0 +1,97 @@
+---
+import Producto from '@/layouts/Producto.astro';
+import Tramo from '@/components/pagina/Tramo.astro';
+import Charla from '@/components/pagina/Charla.astro';
+import Quienes from '@/components/pagina/Quienes.astro';
+import Regreso from '@/components/Regreso.astro';
+/* Seis semanas de alguien: 1 el día que siguió, 0 el que se saltó */
+const dias = '111111111101111011101101001010001000000000'.split('').map(Number);
+const canales = ['WhatsApp', 'SMS', 'Correo', 'Su plataforma'];
+---
+<Producto id="gen-on" viva="domino" piel="anochece" tono="noche"
+  titulo="Gen.On: seguimiento que ayuda a las personas a continuar"
+  descripcion="Gen.On acompaña a pacientes, estudiantes y afiliados por WhatsApp, SMS o correo para que completen lo que empezaron: un tratamiento, un curso o un hábito."
+  frase="Para que lo que empieza llegue hasta el final"
+  texto="Hay días en que seguir cuesta. Gen.On acompaña a cada persona para que complete lo que empezó, sea un tratamiento, un curso o un hábito, con mensajes que la entienden y le devuelven las ganas."
+  cierre={{ titulo: 'Empecemos con un grupo pequeño', texto: 'Piense en esas personas que hoy están a punto de irse. Las acompañamos durante tres meses y al final usted verá cuántas volvieron y cuántas habrían vuelto sin los mensajes.' }}
+  preguntas={[
+    { p: '¿Es un programa de recordatorios?', r: 'Un recordatorio avisa y ahí termina. Gen.On espera la respuesta y con ella decide cómo continuar.' },
+    { p: '¿Reemplaza a mi equipo?', r: 'No. Le muestra a quién conviene llamar hoy. En salud, las decisiones siguen siendo del profesional.' },
+    { p: '¿No terminará cansando a la gente?', r: 'En el curso de la Asociación Colombiana de Endocrinología nadie recibió más de dos mensajes por semana.' },
+    { p: '¿Qué pasa con los datos?', r: 'Cada persona autoriza su uso antes del primer mensaje, como lo pide la Ley 1581 de 2012.' },
+  ]}>
+
+  <Tramo semilla={5} titulo="El abandono casi nunca hace ruido"
+    texto="Primero es un día que se salta, después una semana. Cuando la clínica, la universidad o el gremio se dan cuenta, la persona ya se fue y nadie alcanzó a preguntarle qué pasó.">
+    <figure class="dias">
+      <div aria-hidden="true">{dias.map((d, i) => <i class:list={{ si: d }} style={`--t:${(0.12 + (i / dias.length) * 0.72).toFixed(3)}`} />)}</div>
+      <figcaption class="t-nota">Seis semanas de cualquiera. Cada cuadro es un día.</figcaption>
+    </figure>
+    <div class="mitad" slot="texto" data-ver>
+      <p class="mitad-diez" aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <i class:list={{ si: i < 5 }} />)}</p>
+      <p>La Organización Mundial de la Salud lo advirtió hace más de veinte años: en los países desarrollados, <strong>solo la mitad</strong> de las personas con una enfermedad crónica sigue su tratamiento. En los demás son todavía menos.</p>
+    </div>
+  </Tramo>
+
+  <Tramo piel="azul" semilla={12} al="inverso" titulo="Una conversación que se acuerda de cada quien"
+    texto="Gen.On pregunta cómo va la persona y continúa desde su respuesta. Si avanza, lo celebra con ella. Si se detuvo, quiere saber qué se le dificultó y le propone un paso pequeño para volver. Y cuando alguien necesita hablar con una persona, le avisa a su equipo.">
+    <Charla nombre="Su clínica" mensajes={[
+      { de: 'ellos', texto: 'Hola, Marta. La vez pasada me contó que las caminatas se le estaban complicando. ¿Cómo le fue esta semana?' },
+      { de: 'persona', texto: 'No pude ninguna. Salgo muy tarde del trabajo.' },
+      { de: 'ellos', texto: 'Gracias por contármelo. ¿Y si esta semana probamos con diez minutos, el sábado por la mañana?' },
+      { de: 'persona', texto: 'Eso sí lo puedo hacer.' },
+      { de: 'ellos', texto: 'Entonces quedamos así. El domingo le pregunto cómo le fue.' },
+    ]} />
+  </Tramo>
+
+  <Tramo piel="alba" semilla={21} titulo="Donde su gente ya conversa"
+    texto="Puede ser WhatsApp, SMS o correo, o la plataforma que ustedes ya usan, por medio de un conector. Los mensajes llegan de parte de su organización, que es a quien la persona conoce y le tiene confianza.">
+    <svg class="canales" viewBox="0 0 520 440" role="img" aria-label="WhatsApp, SMS, correo y la plataforma de su organización llegan a la misma conversación">
+      {canales.map((c, i) => { const y = 55 + i * 110; return <g style={`--n:${i}`}>
+        <path d={`M196 ${y}C300 ${y} 270 220 372 220`} pathLength="100" /><path class="pasa" d={`M196 ${y}C300 ${y} 270 220 372 220`} pathLength="100" />
+        <rect x="2" y={y - 32} width="196" height="64" rx="32" /><text x="100" y={y + 8} text-anchor="middle">{c}</text></g>; })}
+      <g transform="translate(338 118) scale(1.35 1.42)"><use href="#t-globo-t" class="globo-g" /><circle cx="46" cy="50" r="6" /><circle cx="68" cy="50" r="6" /><circle cx="90" cy="50" r="6" /></g>
+    </svg>
+  </Tramo>
+
+  <Tramo piel="noche" semilla={33} al="inverso" titulo="Respondieron «lo retomo pronto», y casi la mitad ya volvió">
+    <Fragment slot="texto">
+      <p class="t-guia" data-ver>En noviembre acompañamos un curso en línea de la Asociación Colombiana de Endocrinología. Para saber si los mensajes de verdad servían, una parte de los inscritos, elegida al azar, no los recibió.</p>
+      <p class="t-guia" data-ver>En seis días volvió el 28,7 % de quienes habían dejado el curso y recibieron los mensajes. Entre quienes no los recibieron volvió el 2,1 %.</p>
+    </Fragment>
+    <Regreso />
+  </Tramo>
+
+  <Tramo semilla={44} al="debajo" titulo="Para quien sabe que lo importante pasa después"
+    texto="Después de la consulta, después de la matrícula, después de la bienvenida. Ahí es donde a uno lo empiezan a extrañar.">
+    <Quienes sube lista={[
+      { nombre: 'Una clínica', texto: 'Que quiere volver a ver a su paciente en el próximo control.' },
+      { nombre: 'Una universidad', texto: 'Que se alegra más por un curso terminado que por uno vendido.' },
+      { nombre: 'Un gremio', texto: 'Que acompaña a su nuevo afiliado durante el primer año, cuando todavía está decidiendo si se queda.' },
+    ]} />
+  </Tramo>
+</Producto>
+<style>
+  .dias { max-width: 560px; margin-inline: auto; }
+  .dias div { display: grid; grid-template-columns: repeat(7, 1fr); gap: clamp(7px, 1vw, 12px); }
+  .dias i { aspect-ratio: 1; box-shadow: inset 0 0 0 2px rgba(19, 56, 81, 0.2); position: relative; }
+  .dias i.si::after { content: ''; position: absolute; inset: 0; background: linear-gradient(150deg, #1f5675, var(--azul)); opacity: clamp(0, calc((var(--p) - var(--t)) * 14), 1); transform: scale(clamp(0.4, calc((var(--p) - var(--t)) * 14), 1)); }
+  .dias i.si:nth-child(n + 29)::after { background: var(--naranja); }
+  .dias figcaption { margin-top: 18px; }
+  .mitad { display: grid; gap: 16px; border-top: 2px solid var(--azul); padding-top: 22px; max-width: 34rem; }
+  .mitad-diez { display: flex; gap: 8px; }
+  .mitad-diez i { width: 26px; height: 26px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(19, 56, 81, 0.3); }
+  .mitad-diez i.si { background: var(--naranja); box-shadow: none; }
+  .mitad p { color: var(--texto); } .mitad strong { color: var(--azul); }
+  .canales { width: 100%; max-width: 600px; margin-inline: auto; overflow: visible; height: auto; }
+  .canales path { fill: none; stroke: var(--azul); stroke-width: 5; stroke-linecap: round; opacity: 0.28; }
+  .canales .pasa { stroke: var(--naranja); stroke-width: 9; opacity: 1; stroke-dasharray: 10 190; stroke-dashoffset: 10; }
+  .canales rect { fill: var(--azul); } .canales text { fill: #fff; font-size: 23px; font-weight: 620; letter-spacing: -0.02em; }
+  .canales .globo-g { fill: var(--naranja); } .canales circle { fill: var(--azul); }
+  @media (prefers-reduced-motion: no-preference) {
+    .canales .pasa { animation: pasa 3.6s linear calc(var(--n) * -0.9s) infinite; }
+    .canales circle { animation: escribe 1.4s ease-in-out infinite; } .canales circle:nth-of-type(2) { animation-delay: 0.18s; } .canales circle:nth-of-type(3) { animation-delay: 0.36s; }
+  }
+  @keyframes pasa { to { stroke-dashoffset: -110; } }
+  @keyframes escribe { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-7px); } }
+</style>

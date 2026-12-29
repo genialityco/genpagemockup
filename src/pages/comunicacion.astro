@@ -1,0 +1,75 @@
+---
+import Producto from '@/layouts/Producto.astro';
+import Tramo from '@/components/pagina/Tramo.astro';
+---
+<Producto id="comunicacion" viva="globos" piel="muro" tono="dia"
+  titulo="Comunicación para asociaciones y gremios"
+  descripcion="Redes, web, diseño y prensa para asociaciones y gremios, con comunicadoras que son profesionales de la salud. Casos de COLFI y ASCOFAME."
+  frase="Que lo encuentren cuando lo buscan"
+  texto="Su asociación o su gremio trabaja todo el año por su gente. A veces su gente es la última en enterarse. Le ayudamos a contarlo."
+  mensaje="Hola, quiero conversar sobre la comunicación de mi organización"
+  cierre={{ titulo: '¿Qué hicieron este año que casi nadie supo?', texto: 'Empecemos por ahí.' }}>
+
+  <Tramo piel="bruma" semilla={11} titulo="Un buen trabajo que nadie vio"
+    texto="Se logró cambiar una norma, se capacitó a cientos de personas, se defendió a un colega. Y en las redes, ese día, salió una felicitación genérica. Muchas veces lo importante ya pasó y solo falta que alguien lo cuente bien.">
+    <div class="muro-c" aria-hidden="true">{Array.from({ length: 9 }, (_, i) => i === 4
+      ? <p class="importa"><span>Se cambió la norma. Desde hoy, cientos de colegas trabajan más tranquilos.</span></p>
+      : <p style={`--i:${i}`}>¡Feliz día!</p>)}</div>
+  </Tramo>
+
+  <Tramo piel="azul" semilla={23} al="inverso" titulo="Primero entendemos, después publicamos"
+    texto="En salud escriben comunicadoras que también son profesionales de la salud. Leen el estudio, le preguntan al experto y buscan las palabras que un paciente o un residente entendería.">
+    <figure class="traduce">
+      <blockquote class="antes"><span>Como llega</span><p>La baja adherencia terapéutica en patologías crónicas se asocia a la percepción de mejoría sintomática temprana.</p></blockquote>
+      <blockquote class="despues"><span>Como lo contamos</span><p>Muchas personas dejan el tratamiento cuando empiezan a sentirse mejor. Justo ahí es cuando más conviene seguir.</p></blockquote>
+      <figcaption class="t-nota">Ejemplo para mostrar cómo trabajamos.</figcaption>
+    </figure>
+  </Tramo>
+
+  <Tramo piel="naranja" semilla={35} al="debajo" grande titulo="El día en que una profesión se sintió orgullosa">
+    <Fragment slot="texto"><p class="t-guia" data-ver>En septiembre de 2026, la publicación del Colegio Colombiano de Fisioterapeutas por el Día Mundial de la Fisioterapia tuvo 44.916 reproducciones.</p></Fragment>
+    <div class="colfi" data-ver>
+      <p class="colfi-n">44.916</p>
+      <figure><ul>
+        <li style="--a:33.4%"><b>35.041</b><span>septiembre de 2025</span></li><li style="--a:100%"><b>105.033</b><span>septiembre de 2026</span></li>
+      </ul><figcaption>Visualizaciones de su Instagram en el mes.</figcaption></figure>
+    </div>
+  </Tramo>
+
+  <Tramo semilla={46} al="debajo" titulo="Un congreso mundial que se hizo ver"
+    texto="Entre febrero y abril de 2026, la cuenta de Instagram de la Asociación Colombiana de Facultades de Medicina acompañó su congreso, desde los preparativos hasta el último día.">
+    <div class="ascofame" data-ver><p>222.564</p><span>visualizaciones en esos tres meses</span></div>
+  </Tramo>
+
+  <Tramo piel="noche" semilla={57} titulo="¿Qué responde la inteligencia artificial cuando le preguntan por ustedes?"
+    texto="Cada vez más personas le preguntan primero a un asistente. Ayudamos a que la respuesta incluya lo que su organización sabe y ha hecho.">
+    <div class="busca-c" aria-hidden="true"><p class="busca-p"><span>¿Quién me puede orientar sobre esto en Colombia?</span></p>
+      <ul>{[86, 64, 78].map((w, i) => <li style={`--n:${i}`}><i style={`width:${w}%`}></i><i style={`width:${w - 22}%`}></i></li>)}<li class="ustedes"><b>Su organización</b><span>lo que sabe y lo que ha hecho</span></li></ul></div>
+  </Tramo>
+</Producto>
+<style>
+  .muro-c { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 1vw, 14px); max-width: 620px; margin-inline: auto; }
+  .muro-c p { aspect-ratio: 1; display: grid; place-content: center; text-align: center; border-radius: 16px; background: #fff; color: #9db2be; font-weight: 640; font-size: clamp(0.86rem, 1.4vw, 1.2rem); opacity: calc(1 - clamp(0, (var(--p) - 0.55) * 3, 0.55)); }
+  .muro-c .importa { opacity: 1; background: linear-gradient(150deg, #fdb75a, var(--naranja)); color: var(--azul); padding: 8%; font-size: clamp(0.72rem, 1.08vw, 1rem); line-height: 1.22; transform: scale(calc(0.86 + clamp(0, (var(--p) - 0.5) * 2.4, 1) * 0.62)); box-shadow: 0 24px 60px rgba(138, 85, 16, 0.3); z-index: 1; }
+  .traduce { display: grid; gap: 14px; max-width: 580px; margin-inline: auto; }
+  .traduce blockquote { margin: 0; border-radius: 26px; padding: clamp(24px, 2.6vw, 38px); display: grid; gap: 10px; }
+  .traduce span { font-size: 0.95rem; font-weight: 620; }
+  .traduce .antes { background: rgba(255, 255, 255, 0.1); color: #b9cfdb; width: 88%; opacity: calc(1 - clamp(0, (var(--p) - 0.6) * 2, 0.35)); }
+  .traduce .despues { background: #fff; color: var(--azul); justify-self: end; width: 94%; margin-top: -8px; transform: translateY(calc((1 - clamp(0, (var(--p) - 0.4) * 3, 1)) * 60px)) rotate(1.2deg); opacity: clamp(0, calc((var(--p) - 0.4) * 5), 1); box-shadow: 0 30px 70px rgba(4, 18, 30, 0.35); }
+  .traduce .despues p { font-size: clamp(1.35rem, 1.9vw, 1.8rem); line-height: 1.22; letter-spacing: -0.025em; font-weight: 640; } .traduce .despues span { color: var(--naranja-letra); }
+  .colfi { display: grid; gap: 40px; }
+  .colfi-n { font-size: clamp(5rem, 21vw, 21rem); font-weight: 700; line-height: 0.82; letter-spacing: -0.06em; color: #fff; margin-left: -0.03em; }
+  .colfi ul { display: grid; gap: 16px; } .colfi li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+  .colfi li::before { content: ''; flex: 0 0 100%; height: clamp(26px, 3.4vw, 48px); background: linear-gradient(90deg, var(--azul), #1f5675); max-width: var(--a); border-radius: 0 99px 99px 0; }
+  .colfi li b { font-size: 1.7rem; letter-spacing: -0.03em; } .colfi figcaption { margin-top: 18px; }
+  @media (prefers-reduced-motion: no-preference) { :global(.js) .colfi li::before { transform: scaleX(0); transform-origin: 0 0; transition: transform 1.4s var(--curva) 0.4s; } :global(.js) .colfi.visto li::before { transform: none; } }
+  .ascofame p { font-size: clamp(4.4rem, 19.4vw, 19.4rem); font-weight: 700; line-height: 0.9; letter-spacing: -0.06em; background: linear-gradient(100deg, var(--azul) 20%, #3f7797 50%, var(--naranja) 92%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 0.06em; margin-left: -0.03em; }
+  .ascofame span { font-size: 1.3rem; font-weight: 560; }
+  .busca-c { max-width: 560px; margin-inline: auto; display: grid; gap: 22px; }
+  .busca-p { border-radius: 99px; background: #fff; color: var(--azul); padding: 18px 26px; font-weight: 580; } .busca-p span::after { content: ''; display: inline-block; width: 3px; height: 1.1em; margin-left: 4px; vertical-align: -0.2em; background: var(--naranja); }
+  .busca-c ul { display: grid; gap: 14px; padding-left: 14px; } .busca-c li { display: grid; gap: 9px; } .busca-c li i { height: 11px; border-radius: 9px; background: rgba(219, 232, 240, 0.2); }
+  .busca-c .ustedes { padding: 20px 24px; margin-left: -14px; border-radius: 24px; background: linear-gradient(150deg, #fdb75a, var(--naranja)); color: var(--azul); gap: 2px; opacity: clamp(0, calc((var(--p) - 0.6) * 6), 1); transform: scale(calc(0.9 + clamp(0, (var(--p) - 0.6) * 5, 1) * 0.1)); }
+  .ustedes b { font-size: 1.4rem; letter-spacing: -0.03em; }
+  @media (prefers-reduced-motion: no-preference) { .busca-p span::after { animation: cursor 1s steps(1) infinite; } }
+  @keyframes cursor { 50% { opacity: 0; } }
+</style>

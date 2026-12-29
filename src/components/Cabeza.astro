@@ -4,7 +4,7 @@ import Flecha from '@/components/Flecha.astro';
 import { menu, soluciones, productos, sitio } from '@/data/sitio';
 interface Props { viva?: boolean }
 const { viva = false } = Astro.props;
-const conSitio = productos.filter((p) => p.href);
+const conSitio = productos.filter((p) => p.href?.startsWith('http'));
 ---
 <header class:list={['cabeza', { 'cabeza--viva': viva }]} data-cabeza>
   <div class="caja cabeza-in">
@@ -12,7 +12,7 @@ const conSitio = productos.filter((p) => p.href);
     <nav aria-label="Principal">
       <ul>{menu.map((m) => <li><a href={m.href}>{m.nombre}</a></li>)}</ul>
     </nav>
-    <a class="boton cabeza-boton" href="/#hablemos">Hablemos</a>
+    <a class="boton cabeza-boton" href="/contacto/">Hablemos</a>
     <button type="button" class="cabeza-menu" aria-expanded="false" aria-controls="menu" data-menu-boton>
       <span class="solo-lector">Abrir el menú</span><i></i><i></i>
     </button>
@@ -22,6 +22,10 @@ const conSitio = productos.filter((p) => p.href);
 <div class="menu azul" id="menu" data-menu hidden>
   <nav class="caja menu-in" aria-label="Menú">
     <ul class="menu-grande">{menu.map((m) => <li><a href={m.href}>{m.nombre}</a></li>)}</ul>
+    <div class="menu-lista">
+      <p>Lo que hemos creado</p>
+      <ul>{productos.filter((p) => !p.href?.startsWith('http')).map((p) => <li><a href={p.href}>{p.nombre}</a></li>)}</ul>
+    </div>
     <div class="menu-lista">
       <p>Historias que quizá le suenen</p>
       <ul>{soluciones.map((s) => <li><a href={s.href}>{s.nombre}</a></li>)}</ul>

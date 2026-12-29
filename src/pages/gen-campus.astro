@@ -1,0 +1,82 @@
+---
+import Producto from '@/layouts/Producto.astro';
+import Tramo from '@/components/pagina/Tramo.astro';
+import Charla from '@/components/pagina/Charla.astro';
+import Escena from '@/components/Escena.astro';
+import Flecha from '@/components/Flecha.astro';
+const ratos = [
+  { hora: '1:10 p. m.', donde: 'Entre un turno y otro', va: 20, piel: 'dia' },
+  { hora: '6:40 p. m.', donde: 'En el bus, de regreso', va: 45, piel: 'tarde' },
+  { hora: '9:50 p. m.', donde: 'Cuando los niños ya se durmieron', va: 70, piel: 'noche' },
+];
+const cursos = 23;
+---
+<Producto id="gen-campus" viva="avion" piel="cielo" tono="dia"
+  titulo="Gen.Campus: cursos en línea con la marca de su organización"
+  descripcion="Una escuela en línea con el nombre de su organización, un asistente que responde con sus clases, casos para practicar y certificados."
+  frase="Cada paso deja ver un poco más"
+  texto="Gen.Campus es la escuela en línea de su organización, con su nombre y con lo que su gente sabe enseñar."
+  cierre={{ titulo: 'Seguro hay algo que solo ustedes saben enseñar', texto: 'Empecemos por un curso. Cuéntenos cuál es el que siempre le piden.' }}>
+
+  <Tramo semilla={8} al="debajo" titulo="Casi nadie estudia con la tarde libre"
+    texto="Se estudia entre un turno y otro, en el bus o cuando los niños ya se durmieron. Por eso aquí cada persona avanza cuando puede y, al volver, encuentra el curso donde lo dejó.">
+    <ol class="ratos">{ratos.map((r, i) => <li class={`rato rato--${r.piel} grano`} style={`--d:${i * 160}ms;--desde:${i ? ratos[i - 1].va : 0}%;--va:${r.va}%`} data-ver><i aria-hidden="true"></i><b>{r.hora}</b><p class="t-3">{r.donde}</p><span aria-hidden="true"><em></em></span></li>)}</ol>
+  </Tramo>
+
+  <Tramo piel="noche" semilla={19} titulo="Alguien a quien preguntarle"
+    texto="El profesor ya se fue a dormir y la duda acaba de aparecer. Gen.Campus tiene un asistente que responde a partir de lo que se dijo en las clases, para que nadie se quede atascado hasta el lunes.">
+    <Charla nombre="El asistente de su curso" hora="11:00 p. m." rotulo="Ejemplo de una consulta" mensajes={[
+      { de: 'persona', texto: '¿Por qué la profesora insiste en preguntar antes de explicar?' },
+      { de: 'ellos', texto: 'Porque primero hay que saber qué entendió la persona. Ella cuenta el caso de alguien que decía que sí a todo y salía con dudas.', fuente: 'Clase 3, minuto 12' },
+      { de: 'persona', texto: 'Ah, ya. Voy a ver ese pedazo otra vez.' },
+    ]} />
+  </Tramo>
+
+  <Tramo piel="alba" semilla={30} al="inverso" titulo="Casos que se parecen a los de todos los días"
+    texto="Además de ver las clases, la persona practica con casos, simulacros y preguntas. Quien enseña puede ver en qué parte del curso su grupo necesita una mano.">
+    <div class="caso-p" data-caso data-ver>
+      <p class="t-nota">Un caso de ejemplo. Escoja una respuesta.</p>
+      <p class="t-3">Alguien le cuenta que dejó el tratamiento porque ya se sentía bien. ¿Por dónde empezaría?</p>
+      <div>
+        <button type="button" aria-pressed="false" data-respuesta="Es lo primero que a uno le sale. Pero esa persona ya había oído la indicación. Quizá todavía falta entender por qué la dejó.">Le repito la indicación</button>
+        <button type="button" aria-pressed="false" data-buena data-respuesta="Buen comienzo. Al preguntar aparece la razón de verdad, y desde ahí la explicación tiene a qué agarrarse.">Le pregunto qué ha notado y qué le preocupa</button>
+        <button type="button" aria-pressed="false" data-respuesta="Puede servir más adelante. Sin una conversación antes, es probable que el folleto termine en un cajón.">Le doy un folleto</button>
+      </div>
+      <p class="caso-dice" data-dice aria-live="polite"></p>
+    </div>
+  </Tramo>
+
+  <Tramo piel="azul" semilla={40} al="debajo" titulo="23 cursos nuevos en un año" nota="Datos al 1 de octubre de 2026.">
+    <Fragment slot="texto"><p class="t-guia" data-ver>En 2026 se crearon 23 cursos, con 1.480 inscripciones. Aquí hay un escalón por cada curso.</p></Fragment>
+    <svg class="escalera" viewBox="0 0 1150 420" aria-hidden="true">{Array.from({ length: cursos }, (_, i) => <rect x={i * 50} y={420 - 34 - i * 16.6} width="46" height={34 + i * 16.6} style={`--t:${(0.1 + i * 0.03).toFixed(3)}`} class:list={{ ultimo: i === cursos - 1 }} />)}
+      <g transform="translate(618 -52) scale(.5)"><use href="#t-lanza-cuerpo" /><use href="#t-lanza-cabeza" /><use href="#t-lanza-brazo" /></g></svg>
+  </Tramo>
+
+  <Tramo semilla={51} al="debajo" titulo="Lo más difícil es terminar lo que se empezó"
+    texto="En cualquier curso en línea, muchos empiezan y pocos llegan al final. Cuando su organización quiere cambiar eso, Gen.On acompaña a quienes se están quedando atrás.">
+    <Fragment slot="texto"><a class="boton" href="/gen-on/" data-ver>Conozca Gen.On <Flecha /></a></Fragment>
+    <div data-avance class="fichas"><Escena nombre="domino" alt="Un niño empuja una ficha pequeña y al final de la fila se mueve una enorme" /></div>
+  </Tramo>
+</Producto>
+<style>
+  .ratos { display: grid; gap: 14px; }
+  .rato { overflow: hidden; border-radius: 26px; padding: 26px; min-height: 250px; display: grid; align-content: end; gap: 8px; color: var(--azul); }
+  .rato > * { position: relative; z-index: 1; }
+  .rato--dia { background: linear-gradient(180deg, #8dc0d6, #e8f3f6); } .rato--tarde { background: linear-gradient(180deg, #3f7797, #f6b878 70%, #ffd9a6); } .rato--noche { background: linear-gradient(180deg, #04121e, #1c4a68); color: #fff; }
+  .rato i { position: absolute; right: 26px; top: 26px; width: 74px; height: 74px; border-radius: 50%; background: #fff6df; box-shadow: 0 0 60px 20px rgba(255, 246, 223, 0.8); }
+  .rato--tarde i { background: var(--naranja); top: 74px; box-shadow: 0 0 70px 24px rgba(250, 146, 9, 0.6); } .rato--noche i { background: none; box-shadow: inset -17px -9px 0 0 #ffe8cc; }
+  .rato b { font-weight: 600; }
+  .rato span { margin-top: 14px; height: 12px; border-radius: 9px; background: rgba(19, 56, 81, 0.18); overflow: hidden; } .rato--noche span { background: rgba(255, 255, 255, 0.2); }
+  .rato em { display: block; height: 100%; width: var(--va); border-radius: 9px; background: var(--naranja); } .rato--tarde em { background: var(--azul); }
+  @media (min-width: 860px) { .ratos { grid-template-columns: repeat(3, 1fr); } .rato { min-height: 400px; padding: 34px; } .rato .t-3 { font-size: clamp(1.7rem, 2.3vw, 2.4rem); min-height: 2.2em; display: grid; align-content: end; } }
+  @media (prefers-reduced-motion: no-preference) { :global(.js) .rato em { width: var(--desde); transition: width 1.4s var(--curva) calc(var(--d) * 4 + 0.5s); } :global(.js) .rato.visto em { width: var(--va); } }
+  .caso-p { display: grid; gap: 18px; max-width: 600px; margin-inline: auto; background: rgba(255, 255, 255, 0.78); border-radius: 28px; padding: clamp(24px, 3vw, 42px); box-shadow: 0 30px 70px rgba(138, 85, 16, 0.18); }
+  .caso-p div { display: grid; gap: 10px; }
+  .caso-p button { text-align: left; padding: 15px 20px; border-radius: 18px; min-height: 54px; font-weight: 560; box-shadow: inset 0 0 0 1.5px rgba(19, 56, 81, 0.28); transition: background 0.3s, transform 0.3s var(--curva); }
+  .caso-p button:hover { background: var(--bruma); } .caso-p button[aria-pressed='true'] { background: var(--azul); color: #fff; transform: translateX(8px); }
+  .caso-dice { color: var(--gris); min-height: 4.7em; } .acierta .caso-dice { color: var(--azul); font-weight: 560; }
+  .escalera { width: 100%; height: auto; overflow: visible; fill: #dbe8f0; }
+  .escalera rect { transform-origin: 0 420px; transform: scaleY(clamp(0, calc((var(--p) - var(--t)) * 9), 1)); fill: rgba(219, 232, 240, 0.9); } .escalera .ultimo { fill: var(--naranja); }
+  .escalera g { opacity: clamp(0, calc((var(--p) - 0.86) * 12), 1); fill: #fff; }
+  .fichas { max-width: 1100px; margin-inline: auto; }
+</style>
