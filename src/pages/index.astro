@@ -3,11 +3,13 @@ import Base from '@/layouts/Base.astro';
 import ArteVivo from '@/components/ArteVivo.astro';
 import Distintivo from '@/components/Distintivo.astro';
 import Borde from '@/components/Borde.astro';
-import Capas from '@/components/Capas.astro';
+import Escena from '@/components/Escena.astro';
 import Flecha from '@/components/Flecha.astro';
 import Rocio from '@/components/Rocio.astro';
+import Trazos from '@/components/Trazos.astro';
 import buho from '@/assets/marca/simbolo-oscuro-grande.webp';
 import cucuta from '@/assets/fotos/rueda-cucuta.webp';
+import amanece from '@/assets/fotos/ventanas.webp';
 import { productos, sitio, soluciones } from '@/data/sitio';
 
 const titulo = 'Geniality: tecnología y comunicación para las personas';
@@ -23,10 +25,13 @@ const regreso = [
   { valor: 2.1, cifra: '2,1 %', texto: 'de quienes no los recibieron' },
 ];
 const asistencias = 36109;
+/* Las ventanas de la foto que se encienden al bajar: centro, ancho y alto */
+const luces = [[1388, 648, 22, 18], [1424, 649, 20, 18], [1139, 643, 14, 11], [602, 741, 8, 13], [621, 773, 8, 13], [774, 622, 8, 13], [878, 697, 9, 11], [904, 697, 9, 11], [878, 833, 11, 17], [1273, 579, 12, 11], [1492, 791, 15, 20], [1494, 832, 14, 18], [1250, 756, 7, 9], [621, 741, 8, 13], [931, 843, 7, 10], [980, 758, 10, 9], [1064, 832, 10, 13], [1266, 621, 10, 8], [774, 650, 8, 13], [602, 804, 8, 11]];
 /* La escena de cada historia */
-const dibujo: Record<string, string> = { salud: 'rostro', gremios: 'latas', eventos: 'buho', empresas: 'llave', agencias: 'escalones' };
+const dibujo: Record<string, string> = { salud: 'rostro', gremios: 'latas', eventos: 'vuelo', empresas: 'cuerda', agencias: 'avion' };
 ---
 <Base titulo={titulo} descripcion={descripcion} datos={datos} viva>
+  <Trazos />
 
   <!-- Portada: la curiosidad. Hay algo que brilla dentro de la maraña. -->
   <section class="portada cambia-de-noche muro" data-arte>
@@ -37,7 +42,7 @@ const dibujo: Record<string, string> = { salud: 'rostro', gremios: 'latas', even
         <p class="t-guia">Detrás de casi todo lo que logramos hubo alguien que nos explicó, nos escuchó o nos animó a seguir. Con ciencia, ingeniería y comunicación, ayudamos a que ese alguien llegue a más personas.</p>
         <a class="boton" href="#hablemos">Hablemos <Flecha /></a>
       </div>
-      <ArteVivo escena="geniality" class="portada-arte" />
+      <ArteVivo escena="geniality" viva="hilo" class="portada-arte" />
     </div>
   </section>
 
@@ -46,7 +51,7 @@ const dibujo: Record<string, string> = { salud: 'rostro', gremios: 'latas', even
     <Borde semilla={5} />
     <div class="ruido-fijo grano">
       <canvas data-ruido aria-hidden="true"></canvas>
-      <div class="ruido-escena"><Rocio color="#ffd7a3" densidad={0.7} /><Capas nombre="escucha" alt="Un niño escucha con los ojos cerrados por una lata unida a un hilo. La otra lata está en el suelo, sin nadie que hable" /></div>
+      <div class="ruido-escena"><Rocio color="#ffd7a3" densidad={0.7} /><Escena nombre="escucha" alt="Un niño escucha con los ojos cerrados por una lata unida a un hilo. Al otro lado llega una niña que toma la otra lata y le habla" /></div>
       <div class="caja ruido-in">
         <h2 class="t-2" data-palabras data-despejar>Entre tanto ruido, lo importante a veces no llega</h2>
         <p class="ruido-texto" data-encender data-despejar>Preparó el congreso durante meses, invitó a los mejores, y ese día quedaron sillas vacías. O explicó un tratamiento con toda la paciencia, le dijeron que sí, y a las pocas semanas lo dejaron. Usted hizo su parte con cariño. Hacía falta alguien al otro lado. Ahí es donde nos gusta estar.</p>
@@ -65,8 +70,7 @@ const dibujo: Record<string, string> = { salud: 'rostro', gremios: 'latas', even
             <a class={`historia historia--${s.id} grano`} href={s.href} data-linterna>
               <div class="historia-arte">
                 <Rocio color={s.id === 'gremios' ? '#fff1dc' : s.id === 'salud' ? '#ffd7a3' : '#fa9209'} goteo={s.id === 'empresas' ? 4 : 0} densidad={0.7} />
-                {s.id === 'eventos' && <Capas nombre="despedida" class="historia-suelo" />}
-                <Capas nombre={dibujo[s.id]} />
+                <Escena nombre={dibujo[s.id]} />
               </div>
               <div class="historia-texto">
                 <h3 class="t-2">{s.nombre}</h3>
@@ -88,13 +92,18 @@ const dibujo: Record<string, string> = { salud: 'rostro', gremios: 'latas', even
       <h2 class="t-1" data-palabras>Empezar es fácil. Seguir es otra historia</h2>
       <p class="t-guia" data-ver>Todos hemos empezado algo con ganas: un tratamiento, un curso, la promesa de salir a caminar. Y todos conocemos ese martes cualquiera en que las ganas se van. Gen.On está ahí para esos días: le pregunta a la persona cómo va y le propone un paso pequeño para volver.</p>
     </div>
-    <div class="genon-escena"><Rocio densidad={1} /><Capas nombre="domino" alt="Un niño pequeño empuja una ficha diminuta. Al final de la fila hay una ficha naranja enorme, a punto de moverse" /></div>
+    <div class="genon-escena" data-avance><Rocio densidad={1} /><Escena nombre="domino" alt="Un niño pequeño empuja una ficha diminuta. Al final de la fila hay una ficha naranja enorme, a punto de moverse" /></div>
   </section>
-  <section class="ventanas azul grano">
+  <section class="ventanas azul grano" data-avance>
+    <Borde semilla={20} />
+    <div class="ventanas-foto">
+      <img src={amanece.src} width={amanece.width} height={amanece.height} alt="Un barrio en la montaña antes del amanecer. Las ventanas se van encendiendo" loading="lazy" decoding="async" />
+      <svg viewBox="0 0 1638 922" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">{luces.map(([x, y, an, al], i) => <g class="luz-casa" style={`--t:${(0.3 + (i * 0.618 % 1) * 0.52).toFixed(2)}`}><circle cx={x} cy={y} r={an * 2.6} fill="url(#brillo-casa)" /><rect x={x - an / 2} y={y - al / 2} width={an} height={al} rx="1.5" /></g>)}<defs><radialGradient id="brillo-casa"><stop stop-color="#fa9209" stop-opacity=".62" /><stop offset="1" stop-color="#fa9209" stop-opacity="0" /></radialGradient></defs></svg>
+      <p class="t-nota">Imagen de referencia, creada con IA</p></div>
     <div class="caja ventanas-in">
       <div class="ventanas-texto" data-ver>
         <p class="t-guia">En un curso médico volvió el 28,7 % de quienes lo habían abandonado y recibieron los mensajes. Sin ellos volvió el 2,1 %.</p>
-        <p class="t-guia">Cada ventana encendida es una persona que volvió, de cada cien.</p>
+        <p class="t-guia">En estos cuadros, cada ventana encendida es una persona que volvió, de cada cien.</p>
         <a class="boton" href="#hablemos">Hablemos de Gen.On <Flecha /></a>
       </div>
       <figure class="regreso" data-ver>
@@ -178,7 +187,7 @@ const dibujo: Record<string, string> = { salud: 'rostro', gremios: 'latas', even
       </ul>
       <p class="t-nota" data-despejar>Cifras de 2026. Las de Gen.Live van hasta el 18 de noviembre.</p>
     </div>
-    <div class="cielo-escena"><Capas nombre="telescopio" alt="Una persona mira por un telescopio hacia una estrella naranja" /></div>
+    <div class="cielo-escena"><Escena nombre="telescopio" alt="Una persona mira por un telescopio hacia una estrella naranja" /></div>
   </section>
 
   <!-- Quiénes somos -->
@@ -195,7 +204,7 @@ const dibujo: Record<string, string> = { salud: 'rostro', gremios: 'latas', even
 
   <!-- Cierre: el amanecer, y lo que cada quien imagine -->
   <section class="cierre" id="hablemos" data-avance>
-    <div class="cierre-escena"><Rocio densidad={1.1} goteo={5} /><Capas nombre="bufanda" alt="Una niña, de espaldas, abre los brazos frente a un sol enorme. El viento le mueve la bufanda" /></div>
+    <div class="cierre-escena"><Rocio densidad={1.1} goteo={5} /><Escena nombre="bufanda" alt="Una niña, de espaldas, abre los brazos frente a un sol enorme. El viento le mueve la bufanda" /></div>
     <div class="caja cierre-in">
       <h2 class="t-1" data-palabras>¿Qué le gustaría que su gente pudiera hacer?</h2>
       <p class="t-guia" data-ver>Cuéntenoslo como le salga: una idea a medias, una preocupación, una fecha que ya se acerca. Conversemos media hora y, si no somos los indicados, también se lo diremos.</p>
@@ -244,8 +253,8 @@ const dibujo: Record<string, string> = { salud: 'rostro', gremios: 'latas', even
   .ruido-in { display: grid; gap: clamp(24px, 3vw, 44px); align-content: center; pointer-events: none; }
   .ruido-texto { font-size: clamp(1.35rem, 2vw, 1.95rem); line-height: 1.38; font-weight: 520; letter-spacing: -0.018em; max-width: 29em; text-wrap: pretty; }
   .ruido-escena { position: relative; order: 2; width: min(88%, 420px); margin: 24px auto 38px; }
-  .ruido-escena::before { content: ''; position: absolute; left: -14%; bottom: -10%; width: 46%; aspect-ratio: 1; background: radial-gradient(closest-side, rgba(255, 215, 163, 0.62), rgba(255, 215, 163, 0.2) 48%, transparent); opacity: calc((var(--p) - 0.55) * 2.4); }
-  .ruido-escena :global(.rocio) { width: 125%; left: 6%; top: -14%; opacity: calc(0.08 + var(--p) * 0.92); }
+  .ruido-escena::before { content: ''; position: absolute; left: -20%; bottom: 0; width: 76%; aspect-ratio: 1; background: radial-gradient(closest-side, rgba(255, 215, 163, 0.85), rgba(255, 215, 163, 0.34) 52%, transparent); opacity: calc(0.45 + var(--p) * 0.55); }
+  .ruido-escena :global(.rocio) { width: 125%; left: 6%; top: -14%; opacity: calc(0.42 + var(--p) * 0.58); }
   @media (min-width: 900px) {
     .ruido-escena { position: absolute; right: max(3vw, calc(50vw - 740px)); bottom: -1.2%; width: min(46vw, 86vh); margin: 0; }
     .ruido-texto { max-width: 21em; }
@@ -264,52 +273,49 @@ const dibujo: Record<string, string> = { salud: 'rostro', gremios: 'latas', even
   .historias ul { margin-top: clamp(36px, 5vw, 72px); display: grid; gap: 20px; }
   .historia { position: relative; overflow: hidden; display: grid; border-radius: 28px; isolation: isolate; color: #fff; --texto: #dbe7ee; }
   .historia::after { content: ''; position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity 0.4s; pointer-events: none; background: radial-gradient(420px at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.2), transparent); }
-  .historia-texto { position: relative; z-index: 2; display: grid; gap: 18px; align-content: end; justify-items: start; padding: 0 clamp(24px, 4vw, 64px) clamp(28px, 4vw, 60px); }
+  .historia-texto { position: relative; z-index: 2; margin-top: 18px; display: grid; gap: 18px; align-content: end; justify-items: start; padding: 0 clamp(24px, 4vw, 64px) clamp(28px, 4vw, 60px); }
   .historia-texto .t-2 { font-size: clamp(2.1rem, 4.6vw, 4.6rem); }
   .historia-texto .t-guia { max-width: 33em; }
   .historia-pie { margin-top: 8px; display: inline-flex; align-items: center; gap: 9px; font-weight: 640; font-size: 1.1rem; border-bottom: 2px solid currentColor; padding-bottom: 5px; }
   .historia-pie :global(svg) { width: 20px; height: 20px; transition: transform 0.4s var(--curva); }
   .historia-arte { position: relative; height: clamp(230px, 62vw, 400px); }
-  .historia-arte :global(.capas) { position: absolute; transition: transform 1s var(--curva); }
+  .historia-arte :global(.escena) { position: absolute; transition: transform 1s var(--curva); }
   .historia--salud { background: linear-gradient(155deg, var(--noche), var(--azul) 55%, #356b8d); }
-  .historia--salud :global(.capas) { width: 62%; min-width: 270px; right: -4%; top: 14%; }
+  .historia--salud :global(.escena) { width: 62%; min-width: 270px; right: -4%; top: 14%; }
   .historia--salud :global(.rocio) { width: 82%; right: -14%; top: -12%; }
-  .historia--salud :global(.capa-naranja) { mask-image: linear-gradient(90deg, transparent, #000 22%); }
   .historia--gremios { background: linear-gradient(170deg, var(--naranja), #fdb75a 55%, var(--alba)); color: var(--azul); --texto: #133851; }
-  .historia--gremios :global(.capas) { width: 92%; left: 4%; bottom: 8%; }
-  .historia--gremios :global(.capa-naranja) { filter: brightness(0) invert(1); }
+  .historia--gremios :global(.escena) { width: 92%; left: 4%; bottom: 8%; }
+  .historia--gremios :global(.escena) { --acento: #fff; }
   .historia--gremios :global(.rocio) { width: 60%; left: 14%; top: -8%; opacity: 0.8; }
   .historia--eventos { background: linear-gradient(180deg, #4e8aa9, #a9c8d4 38%, #ffdfba 78%, #fdbb68); color: var(--azul); --texto: #133851; }
-  .historia--eventos .historia-arte :global(.capas) { width: 74%; right: 4%; bottom: 0; }
+  .historia--eventos .historia-arte :global(.escena) { width: 74%; right: 4%; bottom: 0; }
   .historia--eventos :global(.rocio) { width: 60%; right: 2%; bottom: -30%; opacity: 0.8; }
   .historia--empresas { background: linear-gradient(160deg, #fff, var(--alba)); color: var(--azul); --texto: var(--gris); }
-  .historia--empresas :global(.capas) { width: 84%; right: 0; top: 10%; }
+  .historia--empresas :global(.escena) { width: 84%; right: 0; top: 10%; }
   .historia--empresas :global(.rocio) { width: 74%; right: 0; top: -4%; }
   .historia--agencias { background: linear-gradient(165deg, var(--noche), #1c4a68 60%, #5f8da6); }
-  .historia--agencias :global(.capas) { width: 86%; right: 0; bottom: -1px; }
-  .historia--agencias :global(.capa-tinta) { filter: brightness(0) invert(1); opacity: 0.95; }
+  .historia--agencias :global(.escena) { width: 86%; right: 0; bottom: -1px; }
+  .historia--agencias :global(.escena) { color: #f4f7f9; }
   .historia--agencias :global(.rocio) { width: 56%; right: -18%; top: -26%; }
   @media (hover: hover) {
     .historia:hover::after { opacity: 1; }
     .historia:hover .historia-pie :global(svg) { transform: translate(4px, -4px); }
-    .historia--eventos:hover :global(.capas:not(.historia-suelo)) { transform: translate(3%, -7%) rotate(3deg); }
-    .historia--agencias:hover :global(.capa-naranja) { transform: translate(6%, -5%); }
-    .historia :global(.capa-naranja) { transition: transform 1s var(--curva); }
+    .historia--eventos:hover :global(.escena) { transform: translate(3%, -7%) rotate(3deg); }
   }
   @media (min-width: 900px) {
     .historia { min-height: min(78vh, 680px); }
     .historia-arte { position: absolute; inset: 0; height: auto; }
-    .historia-texto { width: 50%; align-content: center; padding-block: 56px; }
-    .historia--salud :global(.capas) { width: 54%; right: -1%; top: 7%; }
+    .historia-texto { margin-top: 0; width: 50%; align-content: center; padding-block: 56px; }
+    .historia--salud :global(.escena) { width: 54%; right: -1%; top: 7%; }
     .historia--salud :global(.rocio) { width: 62%; right: -6%; top: -18%; }
     .historia--gremios .historia-texto { width: 62%; align-content: start; }
-    .historia--gremios :global(.capas) { width: 88%; left: 6%; bottom: 5%; max-width: calc(78vh * 1.5); }
-    .historia--gremios .historia-arte :global(.capas) { max-width: 860px; left: auto; right: 4%; width: 62%; }
+    .historia--gremios :global(.escena) { width: 88%; left: 6%; bottom: 5%; max-width: calc(78vh * 1.5); }
+    .historia--gremios .historia-arte :global(.escena) { max-width: 860px; left: auto; right: 4%; width: 62%; }
     .historia--gremios :global(.rocio) { width: 48%; left: auto; right: 12%; top: 4%; }
-    .historia--eventos .historia-arte :global(.capas) { width: auto; height: 96%; right: 4%; }
-    .historia--empresas :global(.capas) { width: auto; height: 88%; right: 4%; top: auto; bottom: 2%; }
+    .historia--eventos .historia-arte :global(.escena) { width: auto; height: 96%; right: 4%; }
+    .historia--empresas :global(.escena) { width: auto; height: 88%; right: 4%; top: auto; bottom: 2%; }
     .historia--empresas :global(.rocio) { width: 50%; right: 2%; top: 2%; }
-    .historia--agencias :global(.capas) { width: 56%; right: 3%; }
+    .historia--agencias :global(.escena) { width: 56%; right: 3%; }
     .historia--agencias :global(.rocio) { width: 40%; right: -14%; top: -30%; }
   }
   @media (min-width: 900px) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
@@ -331,7 +337,6 @@ const dibujo: Record<string, string> = { salud: 'rostro', gremios: 'latas', even
   .nombre :global(svg) { width: 48px; height: 48px; }
   .genon-escena { position: relative; z-index: 1; width: 118%; margin: 24px 0 -1.5% -5%; }
   .genon-escena :global(.rocio) { width: 66%; right: -4%; top: -22%; }
-  .genon-escena :global(.capa-naranja) { transform-origin: 90% 96%; transform: rotate(calc((var(--p) - 0.55) * 13deg)); }
   @media (min-width: 900px) {
     .genon-escena { width: 100%; max-width: 1700px; margin: clamp(-330px, -20vw, -170px) auto -1%; }
     .genon-escena :global(.rocio) { width: 46%; right: 2%; top: -30%; }
@@ -339,7 +344,18 @@ const dibujo: Record<string, string> = { salud: 'rostro', gremios: 'latas', even
   }
 
   /* VENTANAS */
-  .ventanas { z-index: 2; padding-block: clamp(72px, 9vw, 140px) clamp(120px, 12vw, 190px); background: linear-gradient(180deg, var(--azul), var(--noche)); }
+  .ventanas { --p: 1; z-index: 2; overflow-x: clip; padding-block: clamp(400px, 108vw, 680px) clamp(120px, 12vw, 190px); background: var(--noche); }
+  .ventanas > :global(.borde) { color: #0f3148; }
+  .ventanas-foto { position: absolute; inset: 0 0 auto; height: clamp(400px, 104vw, 680px); overflow: hidden; }
+  .ventanas-foto :is(img, svg) { position: absolute; inset: 0; width: 100%; height: 112%; object-fit: cover; object-position: 100% 50%; transform: translateY(calc((0.5 - var(--p)) * 9%)); }
+  .ventanas-foto svg { z-index: 1; mask-image: linear-gradient(#000 70%, transparent 82%); }
+  .luz-casa { fill: #ffd08a; opacity: clamp(0, calc((var(--p) - var(--t)) * 9), 1); }
+  .ventanas-foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #0f3148, rgba(15, 49, 72, 0) 22%, rgba(8, 28, 43, 0) 74%, var(--noche) 98%); }
+  .ventanas-foto .t-nota { position: absolute; z-index: 1; right: var(--margen); top: 26px; font-size: 0.78rem; color: #c6d6e0; }
+  @media (min-width: 900px) {
+    .ventanas { padding-top: clamp(500px, 53vw, 1000px); }
+    .ventanas-foto { height: clamp(500px, 53vw, 1000px); }
+  }
   .ventanas-in { display: grid; gap: 56px; }
   .ventanas-texto { display: grid; gap: 22px; justify-items: start; align-content: center; }
   .ventanas-texto .t-guia:first-child { font-size: clamp(1.4rem, 2.1vw, 2rem); color: #fff; font-weight: 540; }
@@ -432,8 +448,8 @@ const dibujo: Record<string, string> = { salud: 'rostro', gremios: 'latas', even
   .cielo li strong { display: block; font-size: clamp(2.3rem, 4.4vw, 4rem); line-height: 1; letter-spacing: -0.035em; }
   .cielo li span { display: block; margin-top: 8px; font-size: 1.08rem; color: var(--texto); }
   .cielo-escena { position: relative; width: min(66vw, 300px); margin: 8px 6vw 44px auto; }
-  .cielo-escena :global(.capa-tinta) { filter: brightness(0.55); }
-  .cielo-escena :global(.capa-naranja) { filter: drop-shadow(0 0 14px var(--naranja)) drop-shadow(0 0 46px rgba(250, 146, 9, 0.8)); }
+  .cielo-escena :global(.escena) { color: #0a2132; }
+  .cielo-escena :global(.acento) { filter: drop-shadow(0 0 14px var(--naranja)) drop-shadow(0 0 46px rgba(250, 146, 9, 0.8)); }
   :global(.no-js) .solo-js { display: none; }
   @media (min-width: 900px) {
     .cielo-in { padding-bottom: clamp(150px, 15vw, 240px); }
@@ -460,12 +476,12 @@ const dibujo: Record<string, string> = { salud: 'rostro', gremios: 'latas', even
   .cierre-escena { position: relative; z-index: 1; height: 118vw; max-height: 620px; }
   .cierre { display: flex; flex-direction: column-reverse; }
   .cierre-escena :global(.rocio) { width: 112vw; max-width: 700px; left: 50%; bottom: -34%; transform: translate(-50%, calc((1 - var(--p)) * 34%)); background: radial-gradient(closest-side, #fffaf0, #ffdca6 34%, #fb9d22 58%, rgba(250, 146, 9, 0.34) 76%, transparent); }
-  .cierre-escena :global(.capas) { position: absolute; height: 60%; left: 50%; bottom: 34px; transform: translateX(-50%); }
+  .cierre-escena :global(.escena) { position: absolute; height: 60%; left: 50%; bottom: 34px; transform: translateX(-50%); }
   @media (min-width: 900px) {
     .cierre { min-height: min(112vh, 1100px); }
     .cierre-in { padding-bottom: 200px; }
     .cierre-escena { position: absolute; inset: 0; height: auto; max-height: none; }
     .cierre-escena :global(.rocio) { width: min(62vw, 105vh); max-width: none; left: auto; right: -3vw; bottom: -20%; transform: translateY(calc((1 - var(--p)) * 30%)); }
-    .cierre-escena :global(.capas) { height: min(48%, 50vh); left: auto; right: calc(min(31vw, 52vh) - 3vw); transform: translateX(50%); bottom: 16px; }
+    .cierre-escena :global(.escena) { height: min(48%, 50vh); left: auto; right: calc(min(31vw, 52vh) - 3vw); transform: translateX(50%); bottom: 16px; }
   }
 </style>

@@ -1,0 +1,6 @@
+---
+/** Todas las piezas dibujadas, una sola vez. Las escenas las toman de aquí con <use>. */
+import trazos from '@/data/trazos.json';
+const piezas = Object.entries(trazos).flatMap(([f, partes]) => Object.entries(partes).filter(([, d]) => typeof d === 'string' && d).map(([p, d]) => ({ id: `t-${f}-${p}`, d: d as string })));
+---
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{piezas.map((p) => <path id={p.id} d={p.d} fill-rule="evenodd" />)}</defs></svg>
