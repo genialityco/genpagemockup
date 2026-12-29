@@ -33,8 +33,20 @@ Todo tiene una versión quieta para quien pidió menos movimiento, y la página 
 
 De usted, con cercanía: primero lo que la persona vive o siente, después lo que hacemos. Sin eslóganes ni frases de formulario. Las cifras van siempre con su fuente y su fecha.
 
+## Las páginas
+
+| Archivo | Qué es |
+|---|---|
+| `src/layouts/Producto.astro` | Página de un producto: abre con su escena, sigue con sus tramos, responde preguntas e invita a conversar |
+| `src/components/pagina/` | `Tramo` (texto y escena lado a lado), `Charla` (conversación de ejemplo) y `Quienes` (para quién es) |
+| `src/components/Cien.astro` y `Regreso.astro` | Cien puntos para mostrar un porcentaje, y los que volvieron a un curso |
+| `src/scripts/paginas.js` | La cuenta regresiva, el punto por persona, el caso para practicar y el selector de Gen.Lab |
+| `src/data/sitio.ts` | Nombres, enlaces y textos cortos de cada producto. La cabecera, el pie y las listas salen de aquí |
+
+El formulario de Contacto prepara un correo en el equipo de quien escribe: el sitio no recibe ni guarda datos.
+
 ## Al crear una página de producto
 
-1. Abrir con `<ArteVivo escena="…" />` y `<Base viva>`.
+1. Usar `<Producto id="…" viva="…" piel="…">` y poner adentro los tramos.
 2. Agregar su `href` en `src/data/sitio.ts`.
-3. Cambiar su regla temporal en `public/_redirects`.
+3. Revisarla en celular, sin movimiento y sin JavaScript.
