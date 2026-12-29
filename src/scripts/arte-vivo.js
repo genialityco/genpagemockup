@@ -11,13 +11,13 @@
  *   despejar   elementos de texto: ningún fragmento se dibuja encima de ellos
  *   figuras    peso de [cuadrado, triángulo, círculo]
  *   entrada    ruido · fila · giro · ondas · abajo · lejos · arriba · lados · viento · calma
+ *   acento     [r, g, b] del detalle, si el fondo ya es naranja
  *   relevo     elemento con la misma escena dibujada en vivo: entra cuando los fragmentos terminan de armarla
  *   semilla    número opcional; la misma semilla da siempre la misma imagen
  *
  * El color de la figura es el `color` CSS del canvas, así cambia con el tema.
  * El dibujo se detiene cuando ya está armado y mientras no se ve en pantalla.
  */
-const NARANJA = [250, 146, 9];
 const DURA = 0.95;          /* segundos que tarda cada fragmento en llegar */
 const QUIETO_DESDE = 5.4;   /* a partir de aquí ya no se gasta batería */
 
@@ -54,7 +54,7 @@ function crearEntrada(nombre, azar, W, H, caja) {
 }
 
 export function arteVivo(lienzo, opciones) {
-  const { imagen, escenario, zona = lienzo.parentElement, despejar = [], figuras = [4, 3, 4], entrada = 'ruido', relevo = null } = opciones;
+  const { imagen, escenario, zona = lienzo.parentElement, despejar = [], figuras = [4, 3, 4], entrada = 'ruido', relevo = null, acento: NARANJA = [250, 146, 9] } = opciones;
   const c = lienzo.getContext('2d');
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const dedo = { x: 0, y: 0, fuerza: 0, meta: 0, movio: 0 };

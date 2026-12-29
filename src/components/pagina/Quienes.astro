@@ -1,0 +1,20 @@
+---
+/** Tres personas u organizaciones que podrían reconocerse. `sube`: las tarjetas crecen como fichas de dominó. */
+interface Props { lista: { nombre: string; texto: string }[]; sube?: boolean }
+const { lista, sube = false } = Astro.props;
+---
+<ul class:list={['quienes', { sube }]}>{lista.map((q, i) => <li class="grano" style={`--n:${i};--d:${i * 140}ms`} data-ver><h3 class="t-3">{q.nombre}</h3><p>{q.texto}</p></li>)}</ul>
+<style>
+  .quienes { display: grid; gap: 14px; }
+  .quienes li { overflow: hidden; border-radius: 26px; padding: clamp(26px, 2.6vw, 40px); display: grid; align-content: end; gap: 12px; min-height: 230px; color: #fff; background: linear-gradient(160deg, #2b6184, var(--azul) 60%, var(--noche)); }
+  .quienes li > * { position: relative; z-index: 1; }
+  .quienes li:nth-child(2) { background: linear-gradient(160deg, #e3edf2, #bcd2de); color: var(--azul); }
+  .quienes li:nth-child(3) { background: linear-gradient(160deg, #fdb75a, var(--naranja) 70%); color: var(--azul); }
+  .quienes p { font-size: 1.13rem; line-height: 1.45; text-wrap: pretty; }
+  .quienes .t-3 { font-size: clamp(1.7rem, 2.6vw, 2.6rem); }
+  @media (min-width: 860px) {
+    .quienes { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; }
+    .quienes li { min-height: 380px; }
+    .quienes.sube li { min-height: calc(320px + var(--n) * 90px); }
+  }
+</style>
