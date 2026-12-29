@@ -32,7 +32,6 @@ export const TENSO = SUELTO.map((_, i, l) => { const u = i / (l.length - 1); ret
 const nudo = marana(445, 118, 96, 58, 26, 4);
 export const ENREDADO = [[268, 124], [320, 132], ...nudo, [560, 122], [700, 116], [860, 114], [1050, 112], [1242, 112]];
 export const LIBRE = ENREDADO.map((_, i, l) => { const u = i / (l.length - 1); return [mezcla(268, 1242, u), mezcla(124, 112, u) + Math.sin(u * Math.PI) * 30]; });
-export const OIDO = [[560, 420], [640, 350], [700, 300], [765, 236], [828, 208]];
 /** La bufanda: una cinta que se ondea desde el cuello */
 export const cinta = (t) => {
   const arriba = [], abajo = [];

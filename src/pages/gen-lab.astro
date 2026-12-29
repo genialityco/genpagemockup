@@ -1,0 +1,87 @@
+---
+import Producto from '@/layouts/Producto.astro';
+import Tramo from '@/components/pagina/Tramo.astro';
+import Quienes from '@/components/pagina/Quienes.astro';
+import Flecha from '@/components/Flecha.astro';
+const partes = [
+  { v: 'la idea', t: 'La idea', d: 'Encontrar esa razón que la gente no se quiere perder.' },
+  { v: 'la convocatoria', t: 'La convocatoria', d: 'Invitar con tiempo y seguir cerca hasta el día del evento.' },
+  { v: 'los patrocinadores', t: 'Los patrocinadores', d: 'Pensar qué puede regalarle cada aliado a su gente.' },
+];
+/* Cuatro filas de sillas que se van llenando sin orden */
+const sillas = [8, 9, 10, 11].flatMap((n, f) => Array.from({ length: n }, (_, i) => {
+  const o = ((f * 11 + i) * 17) % 38, x = 600 + (i - (n - 1) / 2) * (86 + f * 14);
+  return { donde: `translate(${x.toFixed(0)} ${80 + f * 106}) scale(${(0.72 + f * 0.16).toFixed(2)})`, t: (0.16 + (o / 38) * 0.66).toFixed(3), calido: o === 37 || o % 9 === 4 };
+}));
+/* El dibujo de la servilleta, trazo por trazo */
+const trazos = [
+  'M120 210Q280 120 440 206', 'M120 210V286Q280 220 440 286V206', 'M280 168V118', 'M280 90l9 20 22 2-17 14 6 22-20-12-20 12 6-22-17-14 22-2z',
+  ...Array.from({ length: 13 }, (_, i) => { const f = i < 6 ? 0 : 1, x = f ? 100 + (i - 6) * 60 : 130 + i * 60, y = f ? 408 : 346; return `M${x - 11} ${y}a11 11 0 1 1 22 1a11 11 0 1 1-22-1M${x - 19} ${y + 33}q19-25 38 0`; }),
+  'M452 330C500 300 500 250 462 236', 'M462 236l20-3M462 236l8 18', 'M92 128q30-34 60-6M96 150q24-24 46-6',
+];
+---
+<Producto id="gen-lab" viva="vuelo" forma="alta" piel="amanece" tono="dia" acento="255,250,240" luz="#fff3da"
+  titulo="Gen.Lab: congresos y eventos que la gente quiere vivir"
+  descripcion="Acompañamos a asociaciones, gremios y organizadores con la idea del evento, la convocatoria y los patrocinadores, juntos o por separado."
+  frase="Todo evento empieza cuando alguien se lo imagina"
+  texto="Se imagina a su gente reunida y se pregunta si vendrán, si les gustará y quién ayudará a hacerlo posible. Nos gusta llegar en ese momento, o más adelante si ustedes ya van en camino, y quedarnos hasta el final."
+  mensaje="Hola, quiero contarles de un evento que me estoy imaginando"
+  cierre={{ titulo: '¿Qué se está imaginando?', texto: 'Aunque sean tres frases en una servilleta, ya es un buen comienzo.' }}>
+
+  <Tramo semilla={10} titulo="Una razón para dejarlo todo y venir"
+    texto="Nadie cruza la ciudad por una agenda. Lo hace porque hay algo que no se quiere perder. Nos sentamos con su equipo a encontrar qué es eso, y desde ahí el evento va tomando forma.">
+    <svg class="servilleta" viewBox="0 0 560 520" aria-hidden="true">
+      <g transform="rotate(-4 280 260)"><path class="papel" d="M44 40Q160 28 282 38T520 36Q530 150 521 262T526 486Q400 494 276 486T38 490Q46 370 39 258T44 40Z" /><path class="doblez" d="M281 38V486M40 262H522" />
+        {trazos.map((d, i) => <path class:list={['raya', { fuerte: i === 3 || i === 17 || i === 18 }]} d={d} pathLength="100" style={`--t:${(0.12 + i * 0.034).toFixed(3)}`} />)}
+      </g>
+    </svg>
+  </Tramo>
+
+  <Tramo piel="azul" semilla={22} al="debajo" titulo="Que ninguna silla se quede esperando"
+    texto="Entre inscribirse y llegar pasan muchas cosas: un compromiso, un trancón, un «mejor el otro año». Invitamos con tiempo, respondemos las dudas y seguimos cerca hasta el día del evento.">
+    <svg class="sillas" viewBox="0 0 1200 430" aria-hidden="true">
+      <defs><g id="silla"><path d="M-22-54h44l4 40h-52zM-26-10h52v10h-52zM-22 0h7v26h-7zM15 0h7v26h-7z" /></g><g id="gente"><circle cy="-74" r="15" /><path d="M-23 0q-3-54 23-55t23 55z" /></g></defs>
+      {sillas.map((s) => <g transform={s.donde} style={`--t:${s.t}`}><use href="#silla" /><g class:list={['llega-s', { calido: s.calido }]}><use href="#gente" /></g></g>)}
+    </svg>
+  </Tramo>
+
+  <Tramo semilla={34} al="debajo" piel="alba" titulo="Patrocinadores que la gente agradece"
+    texto="Un patrocinio se recuerda cuando le regaló algo bueno al asistente. Pensamos esos momentos con usted y le ayudamos a presentárselos a sus aliados.">
+    <Quienes lista={[
+      { nombre: 'Una experiencia', texto: 'De esas que se cuentan al llegar a la casa.' },
+      { nombre: 'Un descanso', texto: 'Un café a tiempo y un lugar donde sentarse.' },
+      { nombre: 'Una buena conversación', texto: 'Con alguien a quien valía la pena conocer.' },
+    ]} />
+    <p class="acn t-3" data-ver>Con la Asociación Colombiana de Neurología se superó la meta comercial con la industria.</p>
+  </Tramo>
+
+  <Tramo semilla={45} titulo="Por donde usted quiera empezar"
+    texto="Tal vez ya tiene la idea y le preocupa la asistencia. Tal vez es al revés. Podemos acompañarlo en una sola parte o en todo el camino.">
+    <form class="armar" data-armar data-van="3" data-ver>
+      <fieldset><legend>¿En qué le gustaría compañía?</legend>
+        {partes.map((p, i) => <label class="grano"><input type="checkbox" value={p.v} checked /><svg viewBox="0 0 60 60" aria-hidden="true">{i === 0 ? <path d="M30 6L56 52H4z" /> : i === 1 ? <circle cx="30" cy="30" r="25" /> : <rect x="6" y="6" width="48" height="48" />}</svg><span><b>{p.t}</b>{p.d}</span></label>)}
+      </fieldset>
+      <p data-dice aria-live="polite">Vamos juntos en todo el camino.</p>
+      <a class="boton" href="/contacto/?sobre=gen-lab" data-llevar>Contarles de mi evento <Flecha /></a>
+    </form>
+  </Tramo>
+</Producto>
+<style>
+  .servilleta { width: 100%; max-width: 600px; margin-inline: auto; height: auto; overflow: visible; filter: drop-shadow(0 26px 40px rgba(19, 56, 81, 0.2)); }
+  .servilleta .papel { fill: #fffdf8; } .servilleta .doblez { stroke: rgba(19, 56, 81, 0.09); stroke-width: 3; fill: none; }
+  .servilleta .raya { fill: none; stroke: var(--azul); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100 120; stroke-dashoffset: calc((1 - clamp(0, (var(--p) - var(--t)) * 6, 1)) * 101); }
+  .servilleta .fuerte { stroke: var(--naranja); stroke-width: 6; }
+  .sillas { width: 100%; height: auto; min-height: 250px; overflow: visible; fill: rgba(190, 216, 230, 0.34); }
+  .sillas .llega-s { fill: #eaf2f6; opacity: clamp(0, calc((var(--p) - var(--t)) * 14), 1); transform: translateY(calc((1 - clamp(0, (var(--p) - var(--t)) * 9, 1)) * -34px)); } .sillas .calido { fill: var(--naranja); }
+  .acn { margin-top: clamp(36px, 4vw, 60px); border-top: 2px solid var(--azul); padding-top: 24px; max-width: 24em; font-weight: 620; }
+  .armar { display: grid; gap: 22px; justify-items: start; }
+  .armar fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 12px; width: 100%; } .armar legend { font-weight: 640; margin-bottom: 14px; padding: 0; }
+  .armar label { overflow: hidden; display: grid; grid-template-columns: 62px 1fr; gap: 20px; align-items: center; padding: 20px 24px; border-radius: 24px; cursor: pointer; background: #e6eef2; transition: background 0.4s, color 0.4s, transform 0.5s var(--curva); }
+  .armar label > svg, .armar label > span { position: relative; z-index: 1; }
+  .armar input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; z-index: 2; }
+  .armar svg { width: 62px; fill: #a9c1cf; transition: fill 0.4s, transform 0.6s var(--curva); transform: rotate(-24deg) scale(0.74); }
+  .armar b { display: block; font-size: 1.35rem; letter-spacing: -0.03em; font-weight: 680; }
+  .armar label:has(:checked) { background: linear-gradient(150deg, #235a7c, var(--azul)); color: #fff; } .armar label:has(:checked) svg { fill: var(--naranja); transform: none; }
+  .armar label:has(:focus-visible) { outline: 3px solid var(--naranja); outline-offset: 4px; }
+  .armar p { font-size: 1.25rem; font-weight: 600; }
+</style>

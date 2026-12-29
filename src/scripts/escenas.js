@@ -1,9 +1,12 @@
 /** Las líneas vivas de las escenas: hilos que se tensan, una maraña que se ordena, una bufanda al viento. */
-import { ENREDADO, LIBRE, OIDO, PORTADA, SUELTO, TENSO, cinta, curva, entre01, mezcla, suave } from './curvas.js';
+import { ENREDADO, LIBRE, PORTADA, SUELTO, TENSO, cinta, curva, entre01, mezcla, suave } from './curvas.js';
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pinta = (el, d) => el?.setAttribute('d', d);
 const gira = ([x, y], [cx, cy], g) => { const a = g * Math.PI / 180, s = Math.sin(a), c = Math.cos(a); return [cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c]; };
-const avance = (el) => { const v = el.closest('[data-avance]')?.style.getPropertyValue('--p'); return v ? Number(v) : 0; };
+/* en la apertura no hay avance: la escena se cuenta sola y vuelve a empezar */
+const ciclo = (t, dura = 13) => { const c = t % dura; return suave((c - 1.2) / 3.4) * (1 - suave((c - dura + 1.6) / 1.4)); };
+const abre = (el) => el.closest('[data-apertura]');
+const avance = (el, t = 0) => { if (abre(el)) return quieto ? 1 : ciclo(t); const v = el.closest('[data-avance]')?.style.getPropertyValue('--p'); return v ? Number(v) : 0; };
 
 /* Lucecitas que viajan por el hilo: lo que alguien dice, llegando */
 const pulsos = (svg, cuantos) => {
@@ -36,17 +39,13 @@ const escenas = {
   escucha(caja, svg) {
     const hilo = svg.querySelector('[data-hilo]'), llega = svg.querySelector('.llega'), sola = svg.querySelector('.sola'), luces = pulsos(svg, 3);
     return (t) => {
-      const e = quieto ? 1 : suave((avance(caja) - 0.52) / 0.24), con = e > 0.92;
+      const e = quieto ? 1 : suave((avance(caja, t) - 0.52) / 0.24), con = e > 0.92;
       caja.classList.toggle('acompanado', con);
       llega.style.opacity = suave(e * 1.4); llega.style.transform = `translate(${(1 - e) * -70}px, ${(1 - e) * 24}px)`; sola.style.opacity = 1 - suave(e * 2);
       pinta(hilo, curva(SUELTO.map(([x, y], i) => [mezcla(x, TENSO[i][0], e), mezcla(y, TENSO[i][1], e) + Math.sin(t * 2 + i * 0.8) * (con ? 5 : 3) * Math.sin(i / 11 * Math.PI)])));
       /* solo: lo que dice el niño sale y se apaga en el camino. Acompañado: va y vuelve. */
       luces(hilo, (i) => { const u = (t * (con ? 0.42 : 0.16) + i / 3) % 1; return con ? [i % 2 ? 1 - u : u, aparece(u)] : [1 - u * 0.72, entre01(1 - u * 1.25) * aparece(u) * (1 - e)]; });
     };
-  },
-  rostro(caja, svg) {
-    const hilo = svg.querySelector('[data-hilo]'), luces = pulsos(svg, 3);
-    return (t) => { pinta(hilo, curva(OIDO.map(([x, y], i) => [x, y + Math.sin(t * 2.2 + i) * 7 * (1 - i / 4)]))); luces(hilo, (i) => { const u = (t * 0.45 + i / 3) % 1; return [u, aparece(u)]; }); };
   },
   latas(caja, svg) {
     const hilo = svg.querySelector('[data-hilo]'), luces = pulsos(svg, 4); let desde = 0;
@@ -56,6 +55,7 @@ const escenas = {
       luces(hilo, (i) => { const u = (t * 0.5 + i / 4) % 1; return [i % 2 ? 1 - u : u, aparece(u) * suave((e - 0.9) * 10)]; });
     };
   },
+  domino(caja, svg) { return abre(caja) ? (t) => caja.style.setProperty('--p', quieto ? 1 : ciclo(t).toFixed(3)) : null; },
   bufanda(caja, svg) { const c = svg.querySelector('[data-cinta]'); return (t) => pinta(c, cinta(t)); },
 };
 

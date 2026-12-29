@@ -1,0 +1,88 @@
+---
+import Producto from '@/layouts/Producto.astro';
+import Tramo from '@/components/pagina/Tramo.astro';
+import votando from '@/assets/fotos/acho-votando.webp';
+import aqua from '@/assets/fotos/aquaepi.webp';
+/* 259 trabajos; 241 los abrió por lo menos una persona (93 %) */
+const trabajos = 259, abiertos = 241;
+const cuadros = Array.from({ length: trabajos }, (_, i) => { const o = (i * 101) % trabajos; return { si: o < abiertos, t: (0.12 + (o / trabajos) * 0.62).toFixed(3) }; });
+const estrellas = Array.from({ length: 170 }, (_, i) => ({ x: ((i * 397.7) % 1440).toFixed(0), y: (((i * 241.3) % 700) * (0.35 + (i % 7) / 10)).toFixed(0), r: (0.6 + (i % 5) * 0.36).toFixed(1), n: i % 9 }));
+const formas = [['g', 'l', 'l'], ['l', 'g', 'l'], ['g', 'g', 'l'], ['l', 'l', 'g']];
+---
+<Producto id="gen-posters" viva="telescopio" forma="alta" piel="estrellas" tono="noche" luz="#ffc37a"
+  titulo="Gen.Pósters: pósters digitales para congresos y universidades"
+  descripcion="Pósters académicos en pantallas táctiles y en el celular, con video del autor y votación en vivo. 259 trabajos en el congreso de ACHO 2026."
+  frase="Alguien descubrió algo y merece que lo vean"
+  texto="Detrás de cada póster hay meses de trabajo y una persona con ganas de contarlo. Gen.Pósters le ayuda a encontrar a quien quiera escucharla."
+  cierre={{ titulo: '¿Cuántas investigaciones llegan a su próximo evento?', texto: 'Con ese dato le contamos cómo se vería la sala y cuántas pantallas harían falta.' }}>
+  <svg slot="cielo" class="lluvia" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMin slice" aria-hidden="true">{estrellas.map((s) => <circle cx={s.x} cy={s.y} r={s.r} style={`--n:${s.n}`} />)}</svg>
+
+  <Tramo semilla={9} al="debajo" titulo="Dos años de trabajo, colgados detrás de una columna"
+    texto="Quien ha estado en un congreso ha visto esa escena: el pasillo lleno, los pósters en fila y casi nadie que se detenga. El café se acaba, se desmonta todo y el trabajo vuelve enrollado a la casa de su autor.">
+    <svg class="pasillo" viewBox="0 0 1400 560" aria-hidden="true">
+      <g class="fila">{Array.from({ length: 9 }, (_, i) => <g transform={`translate(${i * 210} 40)`} class:list={{ suyo: i === 4 }}><rect width="170" height="250" /><rect class="t" x="16" y="18" width={90 + (i % 3) * 20} height="14" />{formas[i % 4].map((f, j) => f === 'g' ? <path class="t" d={`M20 ${110 + j * 62}l26-22 24 12 30-30 26 16v24z`} /> : <Fragment>{[0, 1, 2].map((k) => <rect class="r" x="16" y={62 + j * 62 + k * 13} width={138 - k * 26} height="6" />)}</Fragment>)}</g>)}</g>
+      <g class="pasa a"><g transform="translate(0 170) scale(.62)"><use href="#t-lanza-cuerpo" x="-960" /><use href="#t-lanza-cabeza" x="-960" /></g></g>
+      <rect class="columna" x="742" y="0" width="196" height="520" /><rect class="columna b" x="724" y="500" width="232" height="26" />
+      <g class="pasa b"><g transform="translate(0 -122) scale(1.62)"><use href="#t-empuja-cuerpo" x="-130" y="-314" /><use href="#t-empuja-cabeza" x="-130" y="-314" /></g></g>
+      <rect class="piso" y="526" width="1400" height="6" />
+    </svg>
+  </Tramo>
+
+  <section class="sala-p grano" data-avance>
+    <div class="sala-foto"><img src={votando.src} width={votando.width} height={votando.height} alt="Dos asistentes, de espaldas, leen un póster en una pantalla táctil" loading="lazy" decoding="async" /></div>
+    <div class="caja sala-in">
+      <h2 class="t-1" data-palabras>El trabajo sale a buscar a sus lectores</h2>
+      <ol data-ver>
+        <li><b>Encuentra</b> el tema que le interesa, en una pantalla táctil o en el celular.</li>
+        <li><b>Se acerca</b> y amplía la imagen, sin pedir permiso para pasar.</li>
+        <li><b>Escucha</b> al autor explicarlo en video.</li>
+        <li><b>Vota</b> por el que más le gustó. Y lo puede volver a ver cuando el congreso ya terminó.</li>
+      </ol>
+      <p class="t-nota">Congreso de ACHO, 2026.</p>
+    </div>
+  </section>
+
+  <Tramo piel="noche" semilla={31} titulo="518 votos para 259 investigaciones"
+    nota="Congreso de la Asociación Colombiana de Hematología y Oncología, 2026.">
+    <Fragment slot="texto">
+      <p class="t-guia" data-ver>Aquí hay un cuadro por cada trabajo. Los encendidos son los que abrió por lo menos una persona: el 93 %.</p>
+      <div class="cifras" data-ver><p><strong>427</strong><span>médicos votaron</span></p><p><strong>9</strong><span>pantallas en la sala</span></p></div>
+    </Fragment>
+    <div class="muro-p" aria-hidden="true">{cuadros.map((c) => <i class:list={{ si: c.si }} style={`--t:${c.t}`} />)}</div>
+  </Tramo>
+
+  <Tramo semilla={42} al="inverso" piel="alba" titulo="22 trabajos llegados de siete países">
+    <Fragment slot="texto">
+      <p class="t-guia" data-ver>En AquaEpi, un encuentro académico en Medellín, 22 pósters encontraron con quién conversar.</p>
+      <div class="cifras" data-ver><p><strong>1.193</strong><span>veces los abrieron</span></p><p><strong>193</strong><span>votos recibieron</span></p></div>
+    </Fragment>
+    <img class="aqua" src={aqua.src} width={aqua.width} height={aqua.height} alt="Una asistente, de espaldas, lee un póster en una pantalla encendida" loading="lazy" decoding="async" />
+  </Tramo>
+</Producto>
+<style>
+  .lluvia { position: absolute; inset: 0; width: 100%; height: 100%; fill: #fff; opacity: 0.75; }
+  @media (prefers-reduced-motion: no-preference) { .lluvia circle { animation: titila-p 3.4s calc(var(--n) * -0.7s) ease-in-out infinite alternate; } }
+  @keyframes titila-p { from { opacity: 0.25; } to { opacity: 1; } }
+  .pasillo { width: 100%; height: auto; min-height: 260px; overflow: hidden; border-radius: 28px; background: linear-gradient(180deg, #e8eff3, #cbdae3); }
+  .pasillo .fila { transform: translateX(calc((0.5 - var(--p)) * 60px)); fill: #fff; }
+  .pasillo .t { fill: #9db6c4; } .pasillo .r { fill: #cfdde5; } .pasillo .suyo > rect:first-child { fill: #ffe2bd; } .pasillo .suyo .t { fill: var(--naranja); } .pasillo .suyo .r { fill: #f7c78d; }
+  .pasillo .columna { fill: #6d93a8; } .pasillo .columna.b { fill: #58829a; } .pasillo .piso { fill: var(--azul); }
+  .pasillo .pasa { fill: var(--azul); } .pasillo .a { transform: translate(360px, 0); opacity: 0.55; } .pasillo .b.pasa { transform: translate(1100px, 0); }
+  @media (max-width: 700px) { .pasillo { height: 300px; width: 100%; } }
+  @media (prefers-reduced-motion: no-preference) { .pasillo .a { animation: camina-a 17s linear infinite; } .pasillo .b.pasa { animation: camina 11s linear infinite; } }
+  @keyframes camina { from { transform: translate(-260px, 0); } to { transform: translate(1500px, 0); } }
+  @keyframes camina-a { from { transform: translate(-200px, 0); } to { transform: translate(1500px, 0); } }
+  .sala-p { --p: 1; --texto: #c6d6e0; overflow: hidden; color: #fff; background: var(--noche); display: grid; }
+  .sala-p > * { grid-area: 1 / 1; min-width: 0; }
+  .sala-foto { position: relative; } .sala-foto img { position: absolute; inset: -5% 0; width: 100%; height: 112%; object-fit: cover; object-position: 30% 30%; transform: translateY(calc((0.5 - var(--p)) * 6%)); }
+  .sala-foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 28, 43, 0) 30%, rgba(8, 28, 43, 0.88) 68%, var(--noche) 96%); }
+  .sala-in { display: grid; align-content: end; gap: 34px; padding-block: 74vh clamp(90px, 9vw, 150px); }
+  .sala-in h2 { max-width: 9em; text-shadow: 0 2px 40px rgba(8, 28, 43, 0.8); }
+  .sala-in ol { display: grid; gap: 22px 34px; } .sala-in li { border-top: 2px solid var(--naranja); padding-top: 14px; color: #dbe7ee; } .sala-in b { display: block; color: #fff; font-size: 1.5rem; letter-spacing: -0.03em; font-weight: 680; }
+  @media (max-width: 700px) { .sala-foto { height: 88vh; } .sala-in { padding-top: 60vh; } .sala-foto img { object-position: 22% 30%; } }
+  @media (min-width: 800px) { .sala-in ol { grid-template-columns: repeat(4, 1fr); } }
+  .muro-p { display: grid; grid-template-columns: repeat(17, 1fr); gap: clamp(3px, 0.45vw, 7px); }
+  .muro-p i { aspect-ratio: 3 / 4; background: rgba(160, 200, 224, 0.14); position: relative; }
+  .muro-p .si::after { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, #ffd9a0, #ffb04a); box-shadow: 0 0 10px rgba(250, 146, 9, 0.5); opacity: clamp(0, calc((var(--p) - var(--t)) * 12), 1); }
+  .aqua { width: 100%; height: auto; border-radius: 28px; }
+</style>

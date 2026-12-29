@@ -1,0 +1,102 @@
+---
+import Producto from '@/layouts/Producto.astro';
+import Tramo from '@/components/pagina/Tramo.astro';
+import Quienes from '@/components/pagina/Quienes.astro';
+import Cien from '@/components/Cien.astro';
+import Rocio from '@/components/Rocio.astro';
+const dudas = ['¿Dónde quedó el acta?', '¿Por qué se decidió así?', '¿A quién le pregunto?', '¿Cómo lo resolvimos la vez pasada?', '¿Cuál es la versión buena?', '¿Esto ya lo habíamos hecho?'];
+---
+<Producto id="gen-oma" viva="cuerda" caja="0 0 1260 963" forma="alta" piel="papel" tono="dia"
+  titulo="Gen.oma: el conocimiento de su organización, con IA"
+  descripcion="Gen.oma responde las preguntas de su equipo con los documentos y las charlas de su organización, y muestra la fuente. Puede funcionar en sus propios equipos."
+  frase="Todo lo que su equipo sabe, a la mano"
+  texto="Su equipo lleva años aprendiendo. Gen.oma reúne lo que ha aprendido y responde con ello, mostrando siempre de dónde sale cada respuesta."
+  cierre={{ titulo: 'Tráiganos tres videos y una pregunta', texto: 'Con ese material le mostramos cómo Gen.oma encuentra el momento exacto en que su experto lo explicó.' }}
+  preguntas={[
+    { p: '¿Se puede equivocar?', r: 'Sí, como cualquier herramienta. Por eso muestra la fuente, y por eso quienes conocen el tema lo prueban antes de abrirlo a los demás.' },
+    { p: '¿Lo nuestro se mezcla con lo de otras organizaciones?', r: 'No. Cada organización tiene su propio Gen.oma.' },
+    { p: '¿Qué necesitamos para empezar?', r: 'Unos cuantos documentos o grabaciones, y alguien que conozca bien el tema.' },
+  ]}>
+
+  <Tramo semilla={6} titulo="Siempre hay alguien que se acuerda"
+    texto="En casi todas las organizaciones hay una persona a la que todos le preguntan. Sabe por qué se tomó aquella decisión, dónde quedó el documento y cómo se resolvió la última vez. Cuando sale a vacaciones, el equipo espera. Cuando se va, hay que empezar de nuevo.">
+    <div class="memoria" aria-hidden="true">
+      {dudas.map((d, i) => <p style={`--t:${(0.1 + i * 0.07).toFixed(2)};--i:${i}`}>{d}</p>)}
+      <svg viewBox="190 0 300 470"><use href="#t-da-cabeza" /><use href="#t-da-cuerpo" /><use href="#t-da-brazo" /></svg>
+    </div>
+  </Tramo>
+
+  <Tramo piel="naranja" semilla={15} al="inverso" titulo="Su equipo ya le pregunta a la inteligencia artificial"
+    texto="Esas herramientas no conocen lo que su organización ha aprendido. Gen.oma parte justamente de ahí: de sus documentos y de lo que sus expertos han explicado en charlas y clases.">
+    <figure class="ochenta" data-ver>
+      <Cien valor={82} forma="circulo" />
+      <figcaption><strong>82 %</strong><span>de los empleados consultados en Colombia dijo apoyarse, de forma usual u ocasional, en herramientas personales de inteligencia artificial para su trabajo. Encuesta de EY, publicada en febrero de 2026.</span></figcaption>
+    </figure>
+  </Tramo>
+
+  <Tramo piel="azul" semilla={26} titulo="Cada respuesta dice de dónde viene"
+    texto="La persona pregunta con sus palabras y recibe la respuesta con el documento, el año y la página. Así puede confiar en ella o ir a revisar el original.">
+    <figure class="fuente">
+      <p class="fuente-p">¿Cuántas personas hacen falta para aprobar un cambio en los estatutos?</p>
+      <div class="hoja"><span>Estatutos · 2019</span><i></i><i></i><i style="--w:72%"></i>
+        <p><mark>Dos terceras partes de los afiliados que estén al día</mark></p><i></i><i style="--w:88%"></i><i style="--w:40%"></i><b>14</b></div>
+      <p class="fuente-r">Dos terceras partes de los afiliados que estén al día. <em>Estatutos, 2019, página 14</em></p>
+      <figcaption class="t-nota">Ejemplo de una consulta</figcaption>
+    </figure>
+  </Tramo>
+
+  <Tramo piel="noche" semilla={37} al="inverso" titulo="Su conocimiento puede quedarse en casa"
+    texto="Gen.oma puede funcionar en los equipos de su propia organización, sin enviar los documentos a un servicio externo. Y ustedes deciden quién lo consulta.">
+    <div class="casa" aria-hidden="true">
+      <Rocio color="#ffd7a3" densidad={0.9} />
+      <svg viewBox="0 0 600 520"><path class="techo" d="M300 18L574 214 540 252 508 230V506H92V230L60 252 26 214Z" /><path class="luz-c" d="M168 506V286Q168 178 300 178T432 286V506Z" />
+        {[0, 1, 2, 3, 4].map((i) => <rect class="papel" x="-13" y="-17" width="26" height="34" rx="2" style={`--n:${i}`} />)}
+        <g transform="translate(-37 208) scale(.34)"><use href="#t-sentado-cuerpo" /><use href="#t-sentado-alaI" /><use href="#t-sentado-alaD" /><g class="cab"><use href="#t-sentado-cabeza" /><use href="#t-sentado-antena" /><g class="ojos"><use href="#t-sentado-ojoI" /><use href="#t-sentado-ojoD" /></g></g></g>
+      </svg>
+    </div>
+  </Tramo>
+
+  <Tramo semilla={48} al="debajo" titulo="Para quienes han construido algo que vale la pena conservar">
+    <Quienes lista={[
+      { nombre: 'Una asociación médica', texto: 'Cuyos especialistas llevan décadas escribiendo guías.' },
+      { nombre: 'Un gremio', texto: 'Que responde cada semana las mismas dudas sobre normas y convenios.' },
+      { nombre: 'Una empresa', texto: 'Que quiere que quien llega hoy aprenda de quienes llevan veinte años.' },
+    ]} />
+    <div class="luego" data-ver><h3 class="t-3">Y después, que adelante trabajo</h3><p class="t-guia">Ese mismo conocimiento puede ayudar a preparar un informe o a dejar listo un primer borrador. Es el paso siguiente, y lo damos con cada organización a partir de una tarea concreta.</p></div>
+  </Tramo>
+</Producto>
+<style>
+  .memoria { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-bottom: 300px; max-width: 580px; margin-inline: auto; }
+  .memoria p { padding: 13px 17px; border-radius: 22px 22px 22px 5px; background: linear-gradient(150deg, #e3edf2, #cfdfe8); font-weight: 560; line-height: 1.25; align-self: end; opacity: clamp(0, calc((var(--p) - var(--t)) * 9), 1); transform: translateY(calc((1 - clamp(0, (var(--p) - var(--t)) * 6, 1)) * 24px)); }
+  .memoria p:nth-child(even) { border-radius: 22px 22px 5px 22px; translate: 0 22px; }
+  .memoria p:nth-child(3) { background: var(--naranja); }
+  .memoria svg { position: absolute; left: 50%; bottom: -30px; height: 330px; width: 220px; margin-left: -110px; fill: var(--azul); mask-image: linear-gradient(#000 70%, transparent); opacity: calc(1 - clamp(0, (var(--p) - 0.8) * 5, 0.8)); }
+  .ochenta { display: grid; gap: 28px; max-width: 520px; margin-inline: auto; --vacio: rgba(19, 56, 81, 0.16); --lleno: #133851; }
+  .ochenta :global(.c-lleno) { filter: none; }
+  .ochenta strong { display: block; font-size: clamp(4rem, 9vw, 8rem); line-height: 0.95; letter-spacing: -0.045em; }
+  .ochenta span { display: block; margin-top: 10px; max-width: 40ch; }
+  .fuente { max-width: 520px; margin-inline: auto; display: grid; gap: 16px; }
+  .fuente-p, .fuente-r { padding: 16px 20px; border-radius: 22px 22px 6px 22px; font-weight: 560; background: var(--naranja); color: var(--azul); justify-self: end; max-width: 88%; }
+  .fuente-r { justify-self: start; border-radius: 22px 22px 22px 6px; background: #fff; font-weight: 440; }
+  .fuente-r em { display: block; margin-top: 8px; font-style: normal; font-weight: 640; color: var(--naranja-letra); }
+  .hoja { position: relative; background: #fffaf2; color: var(--azul); padding: 30px 30px 46px; display: grid; gap: 13px; transform: rotate(-2.4deg); box-shadow: 0 30px 70px rgba(4, 18, 30, 0.45); margin-inline: 6%; }
+  .hoja i { height: 7px; width: var(--w, 100%); background: rgba(19, 56, 81, 0.15); }
+  .hoja span { font-weight: 660; } .hoja b { position: absolute; right: 24px; bottom: 16px; font-weight: 600; }
+  .hoja mark { color: inherit; font-weight: 600; background: linear-gradient(#ffc676, #ffc676) 0 0 / calc(clamp(0, (var(--p) - 0.45) * 3, 1) * 100%) 100% no-repeat; padding-block: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .fuente .t-nota { text-align: center; }
+  .casa { position: relative; max-width: 600px; margin-inline: auto; }
+  .casa :global(.rocio) { width: 96%; left: 2%; top: 8%; opacity: calc(0.35 + var(--p) * 0.5); }
+  .casa svg { position: relative; width: 100%; height: auto; overflow: visible; fill: #0c2a40; }
+  .casa .techo { fill: #1f5675; } .casa .luz-c { fill: #ffd9a8; } .casa .papel { fill: #fff; opacity: 0; } .casa .papel:nth-of-type(3n) { fill: var(--naranja); }
+  @media (prefers-reduced-motion: no-preference) {
+    .casa .papel { offset-path: path('M-60 90C60 -40 190 60 300 330'); animation: entra 7s ease-in-out calc(var(--n) * -1.4s) infinite; }
+    .casa .cab { transform-origin: 990px 455px; animation: mira 5s ease-in-out infinite alternate; }
+    .casa .ojos { transform-origin: 990px 278px; animation: pestanea 4.6s infinite; }
+  }
+  @keyframes entra { 0% { offset-distance: 0%; opacity: 0; } 12% { opacity: 1; } 70% { opacity: 1; } 88%, 100% { offset-distance: 100%; opacity: 0; } }
+  @keyframes mira { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
+  @keyframes pestanea { 0%, 45%, 51%, 100% { transform: none; } 48% { transform: scaleY(0.08); } }
+  .luego { margin-top: clamp(48px, 6vw, 90px); display: grid; gap: 14px; border-top: 2px solid var(--azul); padding-top: 26px; }
+  .luego .t-guia { max-width: 60ch; }
+  @media (min-width: 900px) { .luego { grid-template-columns: 5fr 7fr; } .luego .t-3 { font-size: 2.2rem; } }
+</style>

@@ -1,7 +1,7 @@
 ---
 import Borde from '@/components/Borde.astro';
 import Marca from '@/components/Marca.astro';
-import { familia, menu, sitio } from '@/data/sitio';
+import { familia, menu, productos, sitio } from '@/data/sitio';
 const anio = new Date().getFullYear();
 ---
 <footer class="pie azul">
@@ -9,7 +9,8 @@ const anio = new Date().getFullYear();
   <div class="caja">
     <div class="pie-mapa">
       <div class="pie-marca"><Marca /><p class="t-texto">Bogotá, Colombia</p></div>
-      <div><p class="pie-t">Geniality</p><ul>{menu.map((m) => <li><a href={m.href}>{m.nombre}</a></li>)}<li><a href="/politica-de-datos/">Política de datos</a></li></ul></div>
+      <div><p class="pie-t">Geniality</p><ul>{menu.map((m) => <li><a href={m.href}>{m.nombre}</a></li>)}<li><a href="/contacto/">Contacto</a></li><li><a href="/politica-de-datos/">Política de datos</a></li></ul></div>
+      <div><p class="pie-t">Productos</p><ul>{productos.filter((p) => !p.href?.startsWith('http')).map((p) => <li><a href={p.href}>{p.nombre}</a></li>)}</ul></div>
       <div><p class="pie-t">Nuestros otros sitios</p><ul>
         <li><a href={familia.genhealth}>Gen.Health</a></li><li><a href={familia.magnetic}>Magnetic</a></li><li><a href={familia.kinemo}>KINEMO</a></li>
       </ul></div>
@@ -29,7 +30,7 @@ const anio = new Date().getFullYear();
   .pie-marca { grid-column: 1 / -1; display: grid; gap: 10px; align-content: start; justify-items: start; }
   .pie-mapa > div:last-child { grid-column: 1 / -1; }
   @media (min-width: 900px) {
-    .pie-mapa { grid-template-columns: 1.5fr 1fr 1fr 1.4fr; }
+    .pie-mapa { grid-template-columns: 1.3fr 1fr 1fr 1fr 1.4fr; }
     .pie-mapa > div { grid-column: auto !important; }
   }
   .pie-t { font-weight: 660; margin-bottom: 6px; }

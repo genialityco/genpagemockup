@@ -1,0 +1,75 @@
+---
+import Base from '@/layouts/Base.astro';
+import Borde from '@/components/Borde.astro';
+import Escena from '@/components/Escena.astro';
+import Flecha from '@/components/Flecha.astro';
+import Rocio from '@/components/Rocio.astro';
+import Trazos from '@/components/Trazos.astro';
+import { sitio, soluciones } from '@/data/sitio';
+---
+<Base titulo="Contacto: cuéntenos en qué está pensando · Geniality" descripcion="Un evento con fecha, una idea que apenas empieza o algo que hoy no está saliendo como quisiera. Le responde una persona de nuestro equipo.">
+  <Trazos />
+  <section class="contacto muro">
+    <div class="contacto-luz" aria-hidden="true"><Rocio color="#fdbb68" densidad={0.9} /></div>
+    <div class="caja contacto-in">
+      <div class="contacto-dice">
+        <h1 class="t-1">Cuéntenos en qué está pensando</h1>
+        <p class="t-guia">Puede ser un evento con fecha, una idea que apenas empieza o algo que hoy no está saliendo como quisiera. Le responde una persona de nuestro equipo.</p>
+        <div class="contacto-escena"><Escena nombre="latas" alt="Una niña y un niño conversan con dos latas unidas por un hilo" /></div>
+      </div>
+      <form data-contacto novalidate action={`mailto:${sitio.correo}`} method="post" enctype="text/plain">
+        <label>Su nombre<input name="nombre" autocomplete="name" required /></label>
+        <label>Su organización<input name="organizacion" autocomplete="organization" /></label>
+        <label>¿A qué se dedica su organización?<select name="solucion"><option value="">Escoja una opción</option>{soluciones.map((s) => <option>{s.nombre}</option>)}</select></label>
+        <label>¿Qué le gustaría lograr?<textarea name="mensaje" rows="5" required></textarea></label>
+        <label>Su correo o WhatsApp<input name="contacto" required /></label>
+        <label class="acepta"><input type="checkbox" name="autoriza" required /><span>Autorizo a Geniality S.A.S. a usar estos datos para responder mi mensaje, de acuerdo con su <a class="enlace" href="/politica-de-datos/">Política de datos</a>.</span></label>
+        <p class="aviso" role="alert" data-aviso></p>
+        <button class="boton" type="submit">Preparar mi mensaje <Flecha /></button>
+        <p class="t-nota">El mensaje se abre en su correo para que usted lo envíe. Aquí no se guarda nada.</p>
+        <p class="listo" role="status" data-listo hidden>Su mensaje quedó listo en su correo. Solo falta enviarlo.</p>
+      </form>
+    </div>
+  </section>
+  <section class="directo grano"><Borde semilla={19} />
+    <div class="caja"><h2 class="t-2" data-palabras>O escríbanos como a un conocido</h2>
+      <div class="directo-b" data-ver><a class="boton" href={sitio.whatsappHref} target="_blank" rel="noopener">WhatsApp {sitio.whatsapp} <Flecha fuera /></a><a class="boton boton--linea" href={`mailto:${sitio.correo}`}>{sitio.correo}</a></div></div>
+  </section>
+</Base>
+<script>
+  import '@/scripts/portada.js';
+  const forma = document.querySelector<HTMLFormElement>('[data-contacto]')!, aviso = forma.querySelector<HTMLElement>('[data-aviso]')!, listo = forma.querySelector<HTMLElement>('[data-listo]')!;
+  const nombres: Record<string, string> = { 'gen-on': 'Gen.On', 'gen-oma': 'Gen.oma', 'gen-live': 'Gen.Live', 'gen-campus': 'Gen.Campus', 'gen-posters': 'Gen.Pósters', 'gen-lab': 'Gen.Lab', comunicacion: 'Comunicación' };
+  const q = new URLSearchParams(location.search), sobre = nombres[q.get('sobre') ?? ''], con = (q.get('con') ?? '').replace(/[^\p{L}, ]/gu, '').slice(0, 80);
+  const campo = (n: string) => forma.elements.namedItem(n) as HTMLInputElement;
+  if (sobre) campo('mensaje').value = con ? `Quiero conversar sobre ${con} de un evento.` : `Quiero conversar sobre ${sobre}.`;
+  const falta: Record<string, string> = { nombre: 'Nos falta su nombre.', mensaje: 'Cuéntenos, aunque sea en una frase, qué le gustaría lograr.', contacto: 'Déjenos un correo o un WhatsApp para responderle.', autoriza: 'Para responderle necesitamos su autorización.' };
+  forma.addEventListener('submit', (e) => {
+    e.preventDefault(); listo.hidden = true;
+    const vacio = Object.keys(falta).find((n) => !campo(n).checkValidity() || (n !== 'autoriza' && !campo(n).value.trim()));
+    for (const n of Object.keys(falta)) campo(n).setAttribute('aria-invalid', String(n === vacio));
+    aviso.textContent = vacio ? falta[vacio] : '';
+    if (vacio) { campo(vacio).focus(); return; }
+    const v = (n: string) => campo(n).value.trim(), asunto = `Mensaje de ${v('nombre')}${v('organizacion') ? `, ${v('organizacion')}` : ''}`;
+    const cuerpo = [v('mensaje'), '', `Nombre: ${v('nombre')}`, v('organizacion') && `Organización: ${v('organizacion')}`, v('solucion') && `Se dedica a: ${v('solucion')}`, `Me pueden responder en: ${v('contacto')}`, '', 'Autorizo a Geniality S.A.S. a usar estos datos para responder mi mensaje, de acuerdo con su Política de datos.'].map((l) => l || '').join('\n').replace(/\n{3,}/g, '\n\n');
+    location.href = `mailto:contacto@geniality.com.co?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+    listo.hidden = false;
+  });
+</script>
+<style>
+  .contacto { overflow: hidden; background: linear-gradient(180deg, #fff, var(--alba)); padding-block: calc(var(--cabeza) + clamp(32px, 6vh, 80px)) clamp(110px, 11vw, 170px); }
+  .contacto-luz :global(.rocio) { width: 70vw; left: -14vw; bottom: -20vw; opacity: 0.7; }
+  .contacto-in { display: grid; gap: clamp(36px, 6vw, 100px); }
+  .contacto-dice { display: grid; gap: 26px; align-content: start; min-width: 0; } .contacto h1 { font-size: clamp(2.7rem, 6vw, 6.2rem); max-width: 7em; }
+  .contacto-escena { margin-top: 18px; max-width: 560px; }
+  form { display: grid; gap: 20px; align-content: start; background: #fff; border-radius: 30px; padding: clamp(24px, 3vw, 46px); box-shadow: 0 40px 100px rgba(138, 85, 16, 0.2); }
+  label { display: grid; gap: 8px; font-weight: 600; min-width: 0; }
+  input:not([type='checkbox']), select, textarea { width: 100%; font: 440 1.06rem/1.4 var(--letra); color: var(--azul); background: var(--bruma); border: 2px solid transparent; border-radius: 16px; padding: 14px 16px; min-height: 54px; }
+  textarea { resize: vertical; } :is(input, select, textarea):focus { outline: none; border-color: var(--naranja); background: #fff; } [aria-invalid='true'] { border-color: #b3261e !important; }
+  .acepta { grid-template-columns: 26px 1fr; gap: 12px; font-weight: 440; font-size: 0.98rem; line-height: 1.45; color: var(--gris); } .acepta input { width: 24px; height: 24px; margin: 0; accent-color: var(--azul); }
+  .aviso { color: #9c1f18; font-weight: 600; } .aviso:empty { display: none; }
+  form .boton { justify-self: start; } .listo { padding: 16px 20px; border-radius: 16px; background: var(--alba); font-weight: 600; }
+  .directo { background: linear-gradient(180deg, var(--azul), #1f5675); color: #fff; --tinta: #fff; --fondo: var(--azul); --raya: rgba(255, 255, 255, 0.4); padding-block: clamp(80px, 9vw, 140px) clamp(110px, 11vw, 170px); } .directo > :global(.borde) { color: var(--azul); }
+  .directo .caja { display: grid; gap: 30px; } .directo-b { display: flex; flex-wrap: wrap; gap: 12px; }
+  @media (min-width: 980px) { .contacto-in { grid-template-columns: 6fr 5fr; } }
+</style>

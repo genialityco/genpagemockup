@@ -1,0 +1,89 @@
+---
+import Base from '@/layouts/Base.astro';
+import Borde from '@/components/Borde.astro';
+import Distintivo from '@/components/Distintivo.astro';
+import Flecha from '@/components/Flecha.astro';
+import Rocio from '@/components/Rocio.astro';
+import RuidoOrden from '@/components/RuidoOrden.astro';
+import cucuta from '@/assets/fotos/rueda-cucuta.webp';
+import fenalco from '@/assets/fotos/fenalco.webp';
+import acho from '@/assets/fotos/acho-votando.webp';
+import andicom from '@/assets/fotos/andicom.webp';
+import { familia, productos } from '@/data/sitio';
+const grupos = [{ id: 'salud', nombre: 'Salud' }, { id: 'gremios', nombre: 'Gremios y cámaras' }, { id: 'eventos', nombre: 'Organizadores de eventos' }, { id: 'empresas', nombre: 'Empresas' }];
+const casos = [
+  { quien: 'Cámara Colombo Venezolana', cuando: 'octubre de 2026', titulo: 'Faltaron mesas, y fue una gran noticia', texto: '308 personas de 230 empresas se encontraron en Cúcuta. Para esos dos días se pidieron 1.256 reuniones, y hubo que pasar de 15 a 22 mesas.', producto: 'magnetic', de: ['gremios'], href: familia.magnetic, foto: cucuta, alt: 'Un salón lleno de mesas con personas conversando', ancho: true },
+  { quien: 'Asociación Colombiana de Endocrinología', cuando: 'noviembre de 2026', titulo: '«Lo retomo pronto»', texto: 'Volvió el 28,7 % de quienes habían dejado un curso y recibieron los mensajes. Sin ellos volvió el 2,1 %.', producto: 'gen-on', de: ['salud'], href: '/gen-on/' },
+  { quien: 'ACHO', cuando: 'noviembre de 2026', titulo: '259 investigaciones con público', texto: '427 médicos votaron por los trabajos que más les gustaron. Al 93 % de los pósters lo abrió por lo menos una persona.', producto: 'gen-posters', de: ['salud', 'eventos'], href: '/gen-posters/', foto: acho, alt: 'Dos asistentes, de espaldas, leen un póster en una pantalla táctil' },
+  { quien: 'Fenalco Norte de Santander', cuando: 'septiembre de 2026', titulo: 'Una feria que Cúcuta no tenía', texto: '1.360 personas de 618 empresas se registraron en la 1.ª Feria Binacional de la Construcción y Ferretería. Se sentaron a conversar en 226 citas.', producto: 'magnetic', de: ['gremios', 'eventos'], href: familia.magnetic, foto: fenalco, alt: 'Una sala de citas con el reloj del turno en la pantalla', ancho: true },
+  { quien: 'COLFI', cuando: 'septiembre de 2026', titulo: 'El día en que una profesión se sintió orgullosa', texto: '44.916 reproducciones de una sola publicación, la del Día Mundial de la Fisioterapia.', producto: 'comunicacion', de: ['salud', 'gremios'], href: '/comunicacion/' },
+  { quien: 'ANDICOM', cuando: 'septiembre de 2026', titulo: 'Dos días y medio de fotos', texto: '574 personas se registraron para verse transformadas en las pantallas que recorrían el evento.', producto: 'kinemo', de: ['empresas', 'eventos'], href: familia.kinemo, foto: andicom, alt: 'Una visitante, de espaldas, usa su celular frente a la pantalla que alguien lleva en la espalda' },
+  { quien: 'ASCOFAME', cuando: 'febrero a abril de 2026', titulo: 'Un congreso mundial que se hizo ver', texto: '222.564 visualizaciones en Instagram mientras preparaba y vivía su congreso.', producto: 'comunicacion', de: ['salud', 'gremios'], href: '/comunicacion/' },
+  { quien: 'Asociación Colombiana de Neurología', titulo: 'Aliados que dijeron que sí', texto: 'Se superó la meta comercial con la industria.', producto: 'gen-lab', de: ['salud', 'eventos'], href: '/gen-lab/' },
+].map((c) => ({ ...c, p: productos.find((p) => p.id === c.producto)! }));
+const usados = productos.filter((p) => casos.some((c) => c.producto === p.id));
+---
+<Base titulo="Casos: lo que la gente alcanzó a hacer · Geniality" descripcion="Ruedas de negocios, congresos, cursos y campañas de 2026, contados con sus cifras: Cámara Colombo Venezolana, Fenalco, ACHO, ACE, COLFI, ASCOFAME y ANDICOM." viva tono="noche">
+  <section class="casos-abre grano">
+    <Rocio color="#fa9209" densidad={0.8} />
+    <div class="caja">
+      <h1 class="t-1">Lo que la gente alcanzó a hacer</h1>
+      <p class="t-guia">Detrás de cada cifra hay alguien que llegó, preguntó, encontró a otra persona o terminó lo que había dejado a medias.</p>
+    </div>
+    <RuidoOrden semilla={8} />
+  </section>
+  <section class="casos-lista muro">
+    <Borde semilla={13} />
+    <div class="caja">
+      <div class="filtros solo-js" data-filtros>
+        <div role="group" aria-label="Por quién lo vivió"><button type="button" aria-pressed="true" data-ve="todos">Todos</button>{grupos.map((g) => <button type="button" aria-pressed="false" data-ve={g.id}>{g.nombre}</button>)}</div>
+        <div role="group" aria-label="Por producto">{usados.map((p) => <button type="button" aria-pressed="false" data-ve={p.id}><Distintivo id={p.id} />{p.nombre}</button>)}</div>
+        <p class="solo-lector" aria-live="polite" data-cuantos></p>
+      </div>
+      <ul>{casos.map((c) => (
+        <li class:list={[{ ancho: c.ancho, foto: c.foto }]} data-es={[...c.de, c.producto].join(' ')}>
+          <a class="caso-t grano arma" href={c.href} data-linterna data-ver>
+            {c.foto && <img src={c.foto.src} width={c.foto.width} height={c.foto.height} alt={c.alt} loading="lazy" decoding="async" />}
+            <span class="caso-marca"><Distintivo id={c.producto} /> {c.p.nombre}<Flecha fuera={c.href.startsWith('http')} /></span>
+            <div><p class="caso-quien">{c.quien}{c.cuando && `, ${c.cuando}`}</p><h2 class="t-3">{c.titulo}</h2><p>{c.texto}</p></div>
+          </a>
+        </li>))}</ul>
+    </div>
+  </section>
+  <section class="casos-fin"><Borde semilla={27} />
+    <div class="caja"><h2 class="t-2" data-palabras>El siguiente podría ser el suyo</h2><a class="boton boton--azul" href="/contacto/" data-ver>Cuéntenos en qué está pensando <Flecha /></a></div>
+  </section>
+</Base>
+<script>
+  import '@/scripts/portada.js';
+  const botones = [...document.querySelectorAll<HTMLButtonElement>('[data-filtros] button')], fichas = [...document.querySelectorAll<HTMLElement>('[data-es]')], cuantos = document.querySelector('[data-cuantos]')!;
+  botones.forEach((b) => b.addEventListener('click', () => {
+    const ve = b.dataset.ve!; botones.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    const cambiar = () => { let n = 0; for (const f of fichas) { const si = ve === 'todos' || f.dataset.es!.split(' ').includes(ve); f.hidden = !si; if (si) { n++; f.firstElementChild!.classList.add('visto'); } } cuantos.textContent = `${n} ${n === 1 ? 'caso' : 'casos'}`; };
+    const d = document as any; if (d.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.startViewTransition(cambiar); else cambiar();
+  }));
+</script>
+<style>
+  .casos-abre { overflow: hidden; color: #fff; --texto: #dbe7ee; background: linear-gradient(180deg, var(--noche), var(--azul)); padding-top: calc(var(--cabeza) + clamp(48px, 9vh, 120px)); }
+  .casos-abre .caja { display: grid; gap: 28px; } .casos-abre h1 { max-width: 8.5em; }
+  .casos-abre > :global(.rocio) { width: 62vw; right: -20vw; top: -10vw; opacity: 0.7; }
+  .casos-abre > :global(.orden) { position: relative; width: 100%; height: clamp(130px, 17vw, 260px); margin-top: 20px; margin-bottom: 40px; }
+  .casos-lista { background: #fff; padding-block: clamp(70px, 8vw, 120px) clamp(120px, 12vw, 190px); }
+  .casos-lista > :global(.borde) { color: #fff; }
+  :global(.no-js) .solo-js { display: none; }
+  .filtros { display: grid; gap: 12px; margin-bottom: 36px; } .filtros div { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filtros button { display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 9px 18px; border-radius: 99px; font-weight: 580; box-shadow: inset 0 0 0 1.5px rgba(19, 56, 81, 0.24); transition: background 0.3s; }
+  .filtros button:hover { background: var(--bruma); } .filtros button[aria-pressed='true'] { background: var(--azul); color: #fff; } .filtros :global(svg) { width: 26px; height: 26px; }
+  .casos-lista ul { display: grid; gap: 16px; } .casos-lista li { display: grid; min-width: 0; } .casos-lista li[hidden] { display: none; }
+  .caso-t { overflow: hidden; border-radius: 28px; display: grid; grid-template-rows: auto 1fr; gap: 40px; min-height: 400px; padding: clamp(24px, 2.6vw, 40px); color: #fff; background: linear-gradient(155deg, #2b6184, var(--azul) 55%, var(--noche)); }
+  .caso-t > * { position: relative; z-index: 2; } .caso-t img { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--curva); }
+  .foto .caso-t::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(8, 28, 43, 0.5), rgba(8, 28, 43, 0.1) 34%, rgba(8, 28, 43, 0.93) 78%); }
+  .caso-marca { display: flex; align-items: center; gap: 12px; font-weight: 640; font-size: 1.15rem; } .caso-marca :global(svg) { width: 40px; height: 40px; overflow: visible; } .caso-marca :global(svg:last-child) { width: 22px; height: 22px; margin-left: auto; transition: transform 0.4s var(--curva); }
+  .caso-t div { align-self: end; display: grid; gap: 10px; } .caso-t .t-3 { font-size: clamp(1.8rem, 2.7vw, 2.9rem); line-height: 1.03; } .caso-t p { line-height: 1.45; max-width: 46ch; } .caso-quien { font-weight: 600; opacity: 0.9; }
+  li:nth-child(2) .caso-t { background: linear-gradient(155deg, #fdb75a, var(--naranja) 70%); color: var(--azul); --detalle: #fff; }
+  li:nth-child(5) .caso-t { background: linear-gradient(155deg, #e3edf2, #bcd2de); color: var(--azul); } li:nth-child(8) .caso-t { background: linear-gradient(155deg, var(--alba), #ffd09a); color: var(--azul); }
+  @media (hover: hover) { .caso-t:hover img { transform: scale(1.05); } .caso-t:hover .caso-marca :global(svg:last-child) { transform: translate(4px, -4px); } }
+  /* Filas que siempre se llenan, también cuando un filtro deja solo algunos casos. */
+  @media (min-width: 860px) { .casos-lista ul { display: flex; flex-wrap: wrap; } .casos-lista li { flex: 1 1 30%; } .casos-lista li.ancho { flex: 2 1 60%; } .caso-t { min-height: 520px; } .casos-lista li:nth-child(n + 5) { flex-basis: 45%; } .casos-lista li:nth-child(n + 5) .caso-t { min-height: 400px; } }
+  .casos-fin { position: relative; background: linear-gradient(180deg, #fff3e2, #ffc985); padding-block: clamp(90px, 10vw, 160px) clamp(130px, 13vw, 200px); } .casos-fin > :global(.borde) { color: #fff3e2; } .casos-fin .caja { display: grid; gap: 32px; justify-items: start; } .casos-fin h2 { max-width: 9em; }
+</style>

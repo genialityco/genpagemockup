@@ -1,0 +1,97 @@
+---
+import Producto from '@/layouts/Producto.astro';
+import Tramo from '@/components/pagina/Tramo.astro';
+import Flecha from '@/components/Flecha.astro';
+import Rocio from '@/components/Rocio.astro';
+import { familia } from '@/data/sitio';
+---
+<Producto id="gen-live" viva="escucha" caja="0 0 1335 1140" forma="alta" piel="escucha" tono="noche" luz="#ffd7a3"
+  titulo="Gen.Live: transmisiones en vivo con la marca de su organización"
+  descripcion="Eventos en vivo con registro, chat, certificados y un equipo que lo acompaña. 61 eventos y 36.109 asistencias en 2026."
+  frase="Lejos, y a la vez en el mismo lugar"
+  texto="Una experta habla en Bogotá y alguien, en Pasto, le hace la pregunta que llevaba semanas pensando. Gen.Live reúne en vivo a las personas que no caben en una sala o que no alcanzaban a llegar."
+  cierre={{ titulo: '¿A quién le gustaría reunir?', texto: 'Cuéntenos quiénes son y qué les quiere decir. Con eso empezamos a imaginar la transmisión.' }}>
+
+  <Tramo semilla={7} titulo="Esa inquietud antes de empezar"
+    texto="Quien ha organizado una transmisión la conoce: ¿se irán a conectar?, ¿se oirá bien?, ¿y si el conferencista no logra entrar? Nuestro equipo lo acompaña desde la invitación hasta que se apaga la última cámara, para que usted pueda dedicarse a sus invitados.">
+    <div class="reloj" data-reloj aria-hidden="true">
+      <svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="184" /><circle class="va" cx="200" cy="200" r="184" pathLength="100" /></svg>
+      <p data-estado>Estamos en vivo</p><b data-hora>00:00</b>
+    </div>
+  </Tramo>
+
+  <Tramo piel="azul" semilla={18} al="inverso" titulo="Una sala que lleva su nombre"
+    texto="La gente entra a un espacio con la imagen de su organización, sin anuncios de nadie más. Escucha, pregunta en el chat y, al terminar, recibe su certificado. A quien no pudo llegar lo espera la grabación.">
+    <figure class="sala" data-ver>
+      <div class="sala-marco">
+        <p class="sala-alto"><i></i>El nombre de su organización <b>En vivo</b></p>
+        <div class="sala-escena"><Rocio color="#ffd7a3" densidad={0.8} /><svg viewBox="0 0 300 260" aria-hidden="true"><g transform="translate(24 8) scale(1.5)"><g class="habla"><use href="#t-nina-trenza" /><use href="#t-nina-cabeza" /></g><use href="#t-nina-cuerpo" /></g>{[0, 1, 2].map((i) => <path class="voz" style={`--n:${i}`} d={`M${362 + i * 26} ${150 - i * 20}q${22 + i * 8} ${36 + i * 6} 0 ${72 + i * 12}`} transform="translate(0 -40)" />)}</svg></div>
+        <ul><li>Saludos desde Pasto</li><li class="pregunta">¿Qué haría usted si la persona vive lejos del hospital?</li><li>Yo tenía la misma pregunta</li></ul>
+      </div>
+      <figcaption class="t-nota">Así se vería una sala. Los mensajes son de ejemplo.</figcaption>
+    </figure>
+  </Tramo>
+
+  <section class="volvio" data-avance>
+    <canvas data-gente="12032" data-vuelven="5723" aria-hidden="true"></canvas>
+    <div class="caja volvio-in">
+      <h2 class="t-1" data-palabras>Casi la mitad volvió</h2>
+      <p class="t-guia" data-ver>12.032 personas asistieron en vivo a alguno de los 61 eventos del año. Aquí hay un punto por cada una, y en naranja están las que regresaron para otro.</p>
+      <div class="cifras" data-ver>
+        <p><strong>36.109</strong><span>asistencias en vivo, casi el doble que en 2025</span></p>
+        <p><strong>61</strong><span>eventos transmitidos en 2026</span></p>
+      </div>
+      <p class="t-nota" data-ver>Datos del 1 de enero al 18 de noviembre de 2026. La cuenta de 2025 va de abril a diciembre.</p>
+    </div>
+  </section>
+
+  <Tramo semilla={29} titulo="Cuando toda una especialidad se encuentra" piel="alba"
+    texto="Las asociaciones médicas lo usan para sus simposios y sus clases. Quien atiende en un pueblo puede escuchar la misma charla que quien trabaja en un gran hospital.">
+    <Fragment slot="texto"><a class="boton boton--azul" href={familia.genhealth} data-ver>Gen.Health cuenta cómo <Flecha fuera /></a></Fragment>
+    <svg class="mapa" viewBox="0 0 520 420" aria-hidden="true">
+      {[[70, 80], [150, 330], [40, 210], [260, 380], [420, 340], [480, 190], [390, 60], [240, 40]].map(([x, y], i) => <g style={`--n:${i};--t:${(0.15 + i * 0.07).toFixed(2)}`}><path d={`M265 205Q${(265 + x) / 2 + (y - 205) * 0.2} ${(205 + y) / 2 - (x - 265) * 0.2} ${x} ${y}`} pathLength="100" /><circle cx={x} cy={y} r={11 + (i % 3) * 4} /></g>)}
+      <circle class="centro" cx="265" cy="205" r="52" /><circle class="onda" cx="265" cy="205" r="52" /><circle class="onda" cx="265" cy="205" r="52" style="--n:1" />
+    </svg>
+  </Tramo>
+</Producto>
+<style>
+  .reloj { position: relative; width: min(100%, 520px); aspect-ratio: 1; margin-inline: auto; display: grid; place-content: center; text-align: center; border-radius: 50%; transition: background 0.8s; }
+  .reloj svg { position: absolute; inset: 0; width: 100%; transform: rotate(-90deg); fill: none; stroke-width: 14; }
+  .reloj circle { stroke: rgba(19, 56, 81, 0.12); } .reloj .va { stroke: var(--naranja); stroke-linecap: butt; stroke-dasharray: 100 100; stroke-dashoffset: calc((1 - var(--v, 1)) * 100); }
+  .reloj b { font-size: clamp(4.6rem, 10.5vw, 9.6rem); line-height: 1; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+  .reloj p { font-size: 1.3rem; font-weight: 620; }
+  .reloj.aire { background: radial-gradient(closest-side, var(--alba), transparent); }
+  .reloj.aire p::before { content: ''; display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: var(--naranja); margin-right: 10px; box-shadow: 0 0 0 6px rgba(250, 146, 9, 0.25); }
+  .sala { max-width: 640px; margin-inline: auto; }
+  .sala-marco { overflow: hidden; border-radius: 26px; background: #fff; color: var(--azul); box-shadow: 0 40px 100px rgba(4, 18, 30, 0.45); }
+  .sala-alto { display: flex; align-items: center; gap: 12px; padding: 16px 20px; font-weight: 660; }
+  .sala-alto i { width: 24px; height: 24px; background: var(--azul); border-radius: 50% 50% 50% 0; }
+  .sala-alto b { margin-left: auto; font-size: 0.86rem; font-weight: 640; padding: 5px 12px; border-radius: 99px; background: var(--naranja); white-space: nowrap; }
+  .sala-escena { position: relative; overflow: hidden; height: clamp(220px, 26vw, 340px); background: linear-gradient(160deg, var(--noche), #2b6184); }
+  .sala-escena :global(.rocio) { width: 78%; left: 8%; top: -24%; opacity: 0.8; }
+  .sala-escena svg { position: absolute; left: 14%; bottom: 0; height: 100%; width: auto; overflow: visible; fill: #0c2a40; }
+  .sala .voz { fill: none; stroke: #ffe8cc; stroke-width: 6; stroke-linecap: round; opacity: 0.7; }
+  .sala ul { display: grid; gap: 9px; padding: 18px 20px 22px; }
+  .sala li { justify-self: start; max-width: 90%; padding: 9px 15px; border-radius: 16px 16px 16px 4px; background: #e3edf2; line-height: 1.35; }
+  .sala .pregunta { background: var(--naranja); font-weight: 560; }
+  .sala figcaption { margin-top: 14px; text-align: center; }
+  .volvio { position: relative; overflow: hidden; color: #fff; --texto: #e4edf2; background: linear-gradient(180deg, var(--noche), #0f3148); }
+  .volvio canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .volvio-in { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 3vw, 40px); padding-block: clamp(100px, 13vw, 200px); }
+  .volvio-in > * { justify-self: start; min-width: 0; }
+  .volvio h2 { max-width: 6em; text-shadow: 0 0 50px var(--noche), 0 0 20px var(--noche); }
+  .volvio .t-guia, .volvio .t-nota, .volvio .cifras { background: rgba(8, 28, 43, 0.84); padding: 14px 18px; border-radius: 16px; box-shadow: 0 0 40px 20px rgba(8, 28, 43, 0.4); }
+  .volvio .t-guia { max-width: 36ch; } .volvio .cifras { max-width: 720px; }
+  .mapa { width: 100%; max-width: 620px; margin-inline: auto; height: auto; overflow: visible; }
+  .mapa path { fill: none; stroke: var(--azul); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc((1 - clamp(0, (var(--p) - var(--t)) * 5, 1)) * 100); }
+  .mapa g circle { fill: var(--azul); opacity: clamp(0, calc((var(--p) - var(--t) - 0.12) * 12), 1); }
+  .mapa .centro { fill: var(--naranja); } .mapa .onda { fill: none; stroke: var(--naranja); stroke-width: 5; opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .sala .habla { transform-origin: 148px 150px; animation: habla 2.2s ease-in-out infinite alternate; }
+    .sala .voz { animation: voz 1.8s calc(var(--n) * 0.3s) infinite; }
+    .mapa .onda { transform-origin: 265px 205px; animation: crece 3.4s calc(var(--n, 0) * -1.7s) linear infinite; }
+  }
+  @keyframes habla { from { transform: rotate(-2deg); } to { transform: rotate(3deg); } }
+  @keyframes voz { 0% { opacity: 0; } 40% { opacity: 0.9; } 100% { opacity: 0; } }
+  @keyframes crece { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(3.6); opacity: 0; } }
+</style>

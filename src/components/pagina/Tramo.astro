@@ -1,0 +1,45 @@
+---
+/** Una idea de la página: título, texto y, al lado, lo que la hace visible. */
+import Borde from '@/components/Borde.astro';
+interface Props { titulo: string; texto?: string; piel?: 'muro' | 'bruma' | 'noche' | 'azul' | 'alba' | 'naranja' | 'cielo'; semilla?: number; al?: 'lado' | 'inverso' | 'debajo'; grande?: boolean; nota?: string; id?: string; class?: string }
+const { titulo, texto, piel = 'muro', semilla = 3, al = 'lado', grande = false, nota, id, class: clase } = Astro.props;
+const oscuro = piel === 'noche' || piel === 'azul';
+---
+<section class:list={['tramo', `tramo--${piel}`, `tramo-${al}`, oscuro || piel === 'naranja' ? 'grano' : 'muro', { 'tramo-oscuro': oscuro, 'tramo-solo': !Astro.slots.has('default') }, clase]} data-avance id={id}>
+  <Borde semilla={semilla} />
+  <div class="caja tramo-in">
+    <div class="tramo-texto">
+      <h2 class={grande ? 't-1' : 't-2'} data-palabras>{titulo}</h2>
+      {texto && <p class="t-guia" data-ver>{texto}</p>}
+      <slot name="texto" />
+      {nota && <p class="t-nota" data-ver>{nota}</p>}
+    </div>
+    {Astro.slots.has('default') && <div class="tramo-arte"><slot /></div>}
+  </div>
+</section>
+<style is:global>
+  .tramo { --p: 1; --cima: #fff; position: relative; overflow-x: clip; padding-block: clamp(112px, 13vw, 200px) clamp(110px, 13vw, 200px); background: var(--cima); }
+  .tramo > .borde { color: var(--cima); }
+  .tramo--bruma { --cima: var(--bruma); }
+  .tramo--noche { --cima: var(--noche); }
+  .tramo--azul { --cima: var(--azul); background: linear-gradient(180deg, var(--azul), #1f5675); }
+  .tramo--alba { --cima: #fff3e2; background: linear-gradient(180deg, #fff3e2, #ffdcb0); }
+  .tramo--naranja { --cima: var(--naranja); --texto: #133851; background: linear-gradient(170deg, var(--naranja), #fdb75a); }
+  .tramo--cielo { --cima: #cfe2ea; --texto: #2c4553; background: linear-gradient(180deg, #cfe2ea, #eef5f7); }
+  .tramo-oscuro { color: #fff; --texto: #dbe7ee; --tinta: #fff; --fondo: var(--azul); --raya: rgba(255, 255, 255, 0.22); }
+  .tramo-in { display: grid; gap: clamp(40px, 6vw, 96px); }
+  .tramo-texto { display: grid; gap: clamp(20px, 2.4vw, 32px); justify-items: start; align-content: start; min-width: 0; }
+  .tramo-arte { min-width: 0; }
+  .tramo .t-1 { max-width: 9em; }
+  .tramo .t-2 { max-width: 11em; }
+  .tramo-solo .t-guia { max-width: 46ch; }
+  @media (min-width: 960px) {
+    .tramo-lado .tramo-in, .tramo-inverso .tramo-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+    .tramo-inverso .tramo-texto { order: 2; }
+    .tramo-lado .t-2, .tramo-inverso .t-2 { font-size: clamp(2.6rem, 4.6vw, 4.8rem); }
+    .tramo-debajo .tramo-texto { grid-template-columns: 7fr 5fr; column-gap: 64px; align-items: end; }
+  }
+  .cifras { display: grid; gap: 26px clamp(24px, 4vw, 64px); grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); width: 100%; }
+  .cifras strong { display: block; font-size: clamp(2.7rem, 5vw, 4.8rem); line-height: 1; letter-spacing: -0.04em; font-weight: 700; white-space: nowrap; }
+  .cifras span { display: block; margin-top: 8px; color: var(--texto); max-width: 24ch; }
+</style>

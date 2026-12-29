@@ -1,0 +1,33 @@
+---
+/** Una conversación de ejemplo que va llegando mensaje por mensaje. */
+interface Props { nombre: string; mensajes: { de: 'ellos' | 'persona'; texto: string; fuente?: string }[]; hora?: string; rotulo?: string }
+const { nombre, mensajes, hora, rotulo = 'Conversación de ejemplo' } = Astro.props;
+---
+<figure class="charla" data-ver>
+  <div class="charla-marco">
+    <p class="charla-quien"><i aria-hidden="true"></i><span>{nombre}</span>{hora && <b>{hora}</b>}</p>
+    <ol>{mensajes.map((m, i) => <li class={m.de} style={`--n:${i}`}><p><span class="solo-lector">{m.de === 'persona' ? 'La persona: ' : `${nombre}: `}</span>{m.texto}</p>{m.fuente && <small>{m.fuente}</small>}</li>)}</ol>
+  </div>
+  <figcaption class="t-nota">{rotulo}</figcaption>
+</figure>
+<style>
+  .charla { max-width: 520px; margin-inline: auto; width: 100%; }
+  .charla-marco { border-radius: 30px; padding: 20px; background: rgba(255, 255, 255, 0.1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 30px 80px rgba(4, 18, 30, 0.35); backdrop-filter: blur(6px); }
+  :global(.tramo:not(.tramo-oscuro)) .charla-marco { background: rgba(255, 255, 255, 0.72); box-shadow: inset 0 0 0 1px rgba(19, 56, 81, 0.12), 0 30px 70px rgba(19, 56, 81, 0.18); }
+  .charla-quien { display: flex; align-items: center; gap: 12px; font-weight: 640; padding: 2px 4px 16px; border-bottom: 1px solid var(--raya); }
+  .charla-quien i { width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 50% 38%, var(--alba) 24%, transparent 26%), radial-gradient(circle at 50% 92%, var(--alba) 38%, transparent 40%), var(--naranja); }
+  .charla-quien b { white-space: nowrap; margin-left: auto; font-weight: 560; color: var(--texto); }
+  .charla ol { display: grid; gap: 12px; padding-top: 18px; }
+  .charla li { max-width: 86%; justify-self: start; }
+  .charla li p { padding: 13px 18px; border-radius: 22px 22px 22px 6px; background: #fff; color: var(--azul); line-height: 1.42; text-wrap: pretty; }
+  :global(.tramo:not(.tramo-oscuro)) .charla li.ellos p { background: #e3edf2; }
+  .charla li.persona { justify-self: end; }
+  .charla li.persona p { background: var(--naranja); border-radius: 22px 22px 6px 22px; }
+  .charla small { display: inline-flex; margin: 8px 0 0 8px; padding: 6px 12px; border-radius: 99px; background: var(--alba); color: var(--azul); font-size: 0.86rem; font-weight: 560; }
+  .charla figcaption { margin-top: 14px; text-align: center; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .charla li { opacity: 0; transform: translateY(16px) scale(0.94); transform-origin: 0 100%; transition: opacity 0.5s, transform 0.7s var(--curva); transition-delay: calc(0.35s + var(--n) * 0.75s); }
+    .charla li.persona { transform-origin: 100% 100%; }
+    :global(.js) .charla.visto li { opacity: 1; transform: none; }
+  }
+</style>
