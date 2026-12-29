@@ -20,7 +20,7 @@ Estas piezas se reutilizan en los demás sitios de la familia:
 | `src/components/Distintivo.astro` | El distintivo pequeño de cada producto |
 | `src/scripts/portada.js` | Lo que se mueve al bajar: avance de cada sección, frases que se encienden, el ruido que se asienta y el cielo con una luz por asistencia |
 | `src/components/Rocio.astro` | Luz de aerosol, distinta en cada visita |
-| `src/components/Capas.astro` y `src/assets/capas/` | Las escenas separadas en tinta y detalle naranja, para darles luz y movimiento |
+| `src/components/Escena.astro`, `src/data/trazos.json` y `src/scripts/escenas.js` | Las escenas dibujadas con código: figuras por piezas que se mueven, hilos y maraña vivos |
 | `src/components/Borde.astro` | Borde de pintura entre dos secciones |
 | `.muro` y `.grano` en `base.css` | Texturas de muro y de grano |
 | `src/components/RuidoOrden.astro` | El separador «del ruido al mensaje» |
