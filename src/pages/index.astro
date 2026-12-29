@@ -1,0 +1,302 @@
+---
+import Base from '@/layouts/Base.astro';
+import ArteVivo from '@/components/ArteVivo.astro';
+import Distintivo from '@/components/Distintivo.astro';
+import Flecha from '@/components/Flecha.astro';
+import RuidoOrden from '@/components/RuidoOrden.astro';
+import buho from '@/assets/marca/simbolo-oscuro-grande.webp';
+import { productos, sitio, soluciones } from '@/data/sitio';
+
+const titulo = 'Geniality: tecnología y comunicación para las personas';
+const descripcion = 'Ayudamos a asociaciones, gremios, empresas y clínicas a que su gente aprenda, se encuentre, participe y siga adelante. Conozca Gen.On y Gen.oma.';
+const datos = [{
+  '@context': 'https://schema.org', '@type': 'WebSite', name: sitio.nombre, url: new URL('/', Astro.site).href,
+  inLanguage: 'es-CO', publisher: { '@id': new URL('/#organizacion', Astro.site).href },
+}];
+
+/* De cada cien personas que habían dejado el curso, cuántas volvieron. */
+const regreso = [
+  { valor: 28.7, cifra: '28,7 %', texto: 'recibieron los mensajes' },
+  { valor: 2.1, cifra: '2,1 %', texto: 'no los recibieron' },
+];
+const cifras = [
+  { cifra: '36.109', texto: 'asistencias en vivo a eventos transmitidos con Gen.Live.' },
+  { cifra: '5.048', texto: 'solicitudes de reunión en diez encuentros con Magnetic.' },
+  { cifra: '259', texto: 'investigaciones en pósters digitales en el congreso de ACHO.' },
+];
+---
+<Base titulo={titulo} descripcion={descripcion} datos={datos} viva>
+
+  <!-- Portada -->
+  <section class="portada cambia-de-noche" data-arte>
+    <div class="caja portada-in">
+      <h1 class="t-1" data-despejar>Ampliar lo que las personas pueden hacer</h1>
+      <div class="portada-texto" data-despejar>
+        <p class="t-guia">Combinamos ciencia, ingeniería y comunicación para crear soluciones que ayudan a las personas y organizaciones a superar límites, desarrollar capacidades y hacer cosas que antes no podían hacer.</p>
+        <a class="boton" href="#hablemos">Hablemos <Flecha /></a>
+      </div>
+      <ArteVivo escena="geniality" class="portada-arte" />
+    </div>
+  </section>
+
+  <!-- El punto de partida -->
+  <section class="seccion partida">
+    <div class="caja">
+      <h2 class="t-2" data-palabras>Entre tanto ruido, lo importante a veces no llega</h2>
+      <div class="partida-orden" data-ver><RuidoOrden /></div>
+      <p class="t-guia" data-ver>Un congreso puede tener los mejores conferencistas y quedarse con sillas vacías. Un paciente puede salir de la consulta con todo claro y dejar el tratamiento a las pocas semanas. Nos gusta trabajar justo ahí, en la distancia entre lo que una organización quiere lograr y lo que su gente alcanza a vivir.</p>
+    </div>
+  </section>
+
+  <!-- Soluciones -->
+  <section class="seccion soluciones" id="soluciones">
+    <div class="caja">
+      <h2 class="t-2" data-palabras>¿Dónde se reconoce usted?</h2>
+      <ul class="tarjetas">
+        {soluciones.map((s, i) => (
+          <li data-ver style={`--d:${(i % 3) * 80}ms`}>
+            <a class="tarjeta" href={s.href}>
+              <h3 class="t-3">{s.nombre}</h3>
+              <p>{s.frase}</p>
+              <span class="tarjeta-pie">{s.destino} <Flecha fuera={s.href.startsWith('http')} /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Gen.On -->
+  <section class="seccion genon azul">
+    <div class="caja genon-in">
+      <div class="genon-texto">
+        <p class="nombre"><Distintivo id="gen-on" /> Gen.On</p>
+        <h2 class="t-2" data-palabras>Empezar es fácil. Seguir es otra historia</h2>
+        <p class="t-guia" data-ver>Todos hemos empezado algo con ganas: un tratamiento, un curso, una rutina de ejercicio. Gen.On acompaña a las personas cuando esas ganas bajan, con mensajes que entienden cómo va cada una. En un curso médico volvió el 28,7 % de quienes lo habían abandonado y recibieron los mensajes. Sin ellos volvió el 2,1 %.</p>
+        <a class="boton" href="#hablemos" data-ver>Hablemos de Gen.On <Flecha /></a>
+      </div>
+      <figure class="regreso" data-ver>
+        <div class="regreso-pares">
+          {regreso.map((r) => (
+            <div>
+              <svg viewBox="0 0 118 118" aria-hidden="true">
+                {Array.from({ length: 100 }, (_, i) => {
+                  const x = (i % 10) * 12, y = 108 - Math.floor(i / 10) * 12, lleno = Math.max(0, Math.min(1, r.valor - i));
+                  return <Fragment>
+                    <rect x={x} y={y} width="10" height="10" class="c-vacio" />
+                    {lleno > 0 && <rect x={x} y={y} width={Number((10 * lleno).toFixed(2))} height="10" class="c-lleno" style={`--n:${i}`} />}
+                  </Fragment>;
+                })}
+              </svg>
+              <p class="regreso-cifra">{r.cifra}</p>
+              <p class="t-nota">{r.texto}</p>
+            </div>
+          ))}
+        </div>
+        <figcaption class="t-nota">Personas que volvieron al curso en los primeros seis días. Curso en línea de la Asociación Colombiana de Endocrinología, noviembre de 2026.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Productos -->
+  <section class="seccion productos" id="productos">
+    <div class="caja">
+      <div class="productos-cabeza">
+        <h2 class="t-2" data-palabras>Lo que hemos creado para lograrlo</h2>
+        <p class="t-guia" data-ver>Con Gen.Live, Gen.Campus, Gen.Pósters y Gen.oma, el conocimiento circula y se aprovecha. Con Magnetic se encuentran las personas correctas. Con KINEMO el público participa y se acuerda. Y con Gen.On nadie tiene que seguir solo. Para los eventos está Gen.Lab y, para asociaciones y gremios, nuestro equipo de Comunicación.</p>
+      </div>
+      <ul class="productos-lista">
+        {productos.map((p) => {
+          const Caja = p.href ? 'a' : 'div';
+          return (
+            <li id={p.id}>
+              <Caja class="producto" href={p.href}>
+                <Distintivo id={p.id} />
+                <div>
+                  <h3 class="t-3">{p.nombre}{p.href && <Flecha fuera />}</h3>
+                  <p class="t-texto">{p.que}</p>
+                </div>
+              </Caja>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Un caso -->
+  <section class="seccion caso" id="casos">
+    <div class="caja caso-in">
+      <div class="caso-texto">
+        <h2 class="t-2" data-palabras>Una agenda que se quedó corta</h2>
+        <p class="t-guia" data-ver>En octubre, la Cámara Colombo Venezolana reunió en Cúcuta a 308 personas de 230 empresas. En dos días se pidieron 1.256 reuniones, y hubo que pasar de 15 a 22 mesas para que más gente alcanzara a encontrarse.</p>
+      </div>
+      <figure class="mesas" data-ver>
+        <ul aria-hidden="true">
+          {Array.from({ length: 22 }, (_, i) => (
+            <li class:list={{ nueva: i >= 15 }} style={`--n:${i}`}>
+              <svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="15" /><circle cx="7" cy="30" r="5" /><circle cx="53" cy="30" r="5" /></svg>
+            </li>
+          ))}
+        </ul>
+        <figcaption class="t-nota"><span><i></i>Las 15 mesas del comienzo</span><span><i class="nueva"></i>Las 7 que se agregaron</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Cifras de 2026 -->
+  <section class="seccion cifras">
+    <div class="caja">
+      <h2 class="t-2" data-palabras>Un año de personas encontrándose</h2>
+      <ul>
+        {cifras.map((c, i) => <li data-ver style={`--d:${i * 90}ms`}><strong class="t-num">{c.cifra}</strong> <span class="t-guia">{c.texto}</span></li>)}
+      </ul>
+      <p class="t-nota">Cifras de 2026. Las de Gen.Live van hasta el 18 de noviembre.</p>
+    </div>
+  </section>
+
+  <!-- Quiénes somos -->
+  <section class="seccion nosotros" id="nosotros">
+    <div class="caja nosotros-in">
+      <img src={buho.src} width={buho.width} height={buho.height} alt="Símbolo de Geniality: fragmentos sueltos que se juntan hasta formar un búho dentro de un globo de diálogo" loading="lazy" decoding="async" data-ver />
+      <div>
+        <h2 class="t-2" data-palabras>Dos miradas que se encontraron</h2>
+        <p class="t-guia" data-ver>A Juan Carlos le fascina comprender cómo funcionan las cosas y construir otras nuevas. A Lina le fascinan las personas y lo que pasa cuando logran comunicarse. De esa conversación nació Geniality.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cierre -->
+  <section class="seccion cierre azul" id="hablemos">
+    <div class="caja">
+      <h2 class="t-1" data-palabras>¿Qué le gustaría que su gente pudiera hacer?</h2>
+      <div class="cierre-lado">
+        <p class="t-guia" data-ver>Cuéntenoslo como le salga: una idea, una preocupación o una fecha que ya se acerca. Conversemos media hora y, si no somos los indicados, también se lo diremos.</p>
+        <div class="cierre-botones" data-ver>
+          <a class="boton" href={sitio.whatsappHref} target="_blank" rel="noopener">Escribir por WhatsApp <Flecha fuera /></a>
+          <a class="boton boton--linea" href={`mailto:${sitio.correo}`}>{sitio.correo}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* PORTADA: el título primero, la escena con aire alrededor */
+  .portada { position: relative; overflow: hidden; min-height: 100svh; display: grid; padding-block: calc(var(--cabeza) + clamp(16px, 3.4vh, 44px)) clamp(24px, 4vh, 48px); }
+  .portada-in { display: grid; grid-template-rows: auto minmax(150px, 1fr) auto; gap: clamp(20px, 3.4vh, 36px); align-items: end; }
+  .portada h1 { position: relative; z-index: 1; max-width: 12.5em; justify-self: start; }
+  .portada-texto { position: relative; z-index: 1; display: grid; gap: 22px; justify-items: start; grid-row: 3; }
+  .portada :global(.portada-arte) { grid-row: 2; align-self: stretch; width: 100%; max-height: 44svh; }
+  @media (max-width: 899px) { .portada :global(.portada-arte) { height: clamp(150px, 42vw, 300px); align-self: center; } }
+  @media (min-width: 900px) {
+    .portada-in { grid-template-columns: minmax(320px, 4fr) 8fr; grid-template-rows: auto minmax(280px, 1fr); column-gap: clamp(24px, 4vw, 72px); }
+    .portada h1 { grid-column: 1 / -1; }
+    .portada-texto { grid-row: 2; padding-bottom: 8px; }
+    .portada :global(.portada-arte) { grid-column: 2; max-height: none; height: 100%; }
+    .portada .t-guia { font-size: clamp(1.1rem, 1.35vw, 1.35rem); }
+  }
+
+  /* PARTIDA */
+  .partida .caja { display: grid; gap: clamp(28px, 4vw, 56px); }
+  .partida h2 { max-width: 15em; }
+  .partida .t-guia { max-width: 52ch; }
+  .partida-orden { margin-left: calc(50% - 50vw); }
+  @media (min-width: 900px) { .partida .t-guia { justify-self: end; } }
+
+  /* SOLUCIONES */
+  .soluciones { padding-top: 0; }
+  .tarjetas { margin-top: clamp(32px, 4.5vw, 64px); display: grid; gap: 14px; }
+  .tarjetas li { display: grid; }
+  .tarjeta { display: flex; flex-direction: column; gap: 14px; padding: clamp(24px, 2.4vw, 36px); border-radius: 20px; background: var(--bruma); transition: background-color 0.35s, color 0.35s; }
+  .tarjeta p { max-width: 34ch; color: var(--texto); transition: color 0.35s; }
+  .tarjeta .t-3 { font-size: clamp(1.6rem, 2.3vw, 2.3rem); }
+  .tarjeta-pie { margin-top: auto; padding-top: 18px; display: inline-flex; align-items: center; gap: 8px; font-weight: 620; }
+  .tarjeta-pie svg { width: 20px; height: 20px; transition: transform 0.4s var(--curva); }
+  @media (hover: hover) {
+    .tarjeta:hover { background: var(--azul); color: #fff; }
+    .tarjeta:hover p { color: #c6d6e0; }
+    .tarjeta:hover svg { transform: translate(3px, -3px); color: var(--naranja); }
+  }
+  @media (min-width: 700px) { .tarjetas { grid-template-columns: repeat(6, 1fr); } .tarjetas li { grid-column: span 3; } .tarjetas li:first-child { grid-column: 1 / -1; } }
+  @media (min-width: 1000px) {
+    .tarjetas li, .tarjetas li:first-child { grid-column: span 2; }
+    .tarjetas li:nth-child(-n + 2) { grid-column: span 3; }
+    .tarjeta { min-height: 280px; }
+  }
+
+  /* GEN.ON */
+  .genon-in { display: grid; gap: 56px; }
+  .genon-texto { display: grid; gap: 28px; justify-items: start; align-content: center; }
+  .nombre { display: flex; align-items: center; gap: 14px; font-weight: 660; font-size: 1.35rem; letter-spacing: -0.03em; }
+  .nombre svg { width: 48px; height: 48px; }
+  .regreso-pares { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 44px); }
+  .regreso svg { width: 100%; height: auto; }
+  .c-vacio { fill: rgba(255, 255, 255, 0.13); }
+  .c-lleno { fill: var(--naranja); }
+  .regreso-cifra { margin-top: 18px; font-weight: 700; font-size: clamp(2.3rem, 4.6vw, 4.4rem); line-height: 1; letter-spacing: -0.05em; white-space: nowrap; }
+  .regreso .t-nota { margin-top: 6px; font-size: 1rem; }
+  .regreso figcaption.t-nota { margin-top: 26px; font-size: 0.9rem; max-width: 56ch; }
+  @media (min-width: 1000px) { .genon-in { grid-template-columns: 6fr 5fr; gap: clamp(56px, 7vw, 130px); align-items: center; } }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .c-lleno { opacity: 0; transition: opacity 0.25s calc(0.4s + var(--n) * 45ms); }
+    :global(.js) .visto .c-lleno { opacity: 1; }
+  }
+
+  /* PRODUCTOS */
+  .productos-cabeza { display: grid; gap: 28px; }
+  @media (min-width: 1000px) { .productos-cabeza { grid-template-columns: 1fr 1fr; gap: 64px; align-items: end; } }
+  .productos-lista { margin-top: clamp(40px, 5vw, 80px); display: grid; border-bottom: 1px solid var(--raya); }
+  .productos-lista li { border-top: 1px solid var(--raya); }
+  .producto { height: 100%; display: grid; grid-template-columns: 64px 1fr; gap: 20px; align-items: center; padding-block: 24px; }
+  .producto > svg { width: 64px; height: 64px; transition: transform 0.5s var(--curva); }
+  .producto .t-3 { display: flex; align-items: center; gap: 8px; }
+  .producto .t-3 svg { width: 20px; height: 20px; }
+  .producto p { margin-top: 6px; }
+  .productos-lista li:target .t-3 { text-decoration: underline; text-decoration-color: var(--naranja); text-decoration-thickness: 4px; text-underline-offset: 7px; }
+  @media (hover: hover) { .producto:hover > svg { transform: rotate(-8deg) scale(1.08); } }
+  @media (min-width: 700px) { .productos-lista { grid-template-columns: repeat(2, 1fr); column-gap: clamp(24px, 4vw, 64px); } }
+  @media (min-width: 1100px) {
+    .productos-lista { grid-template-columns: repeat(3, 1fr); }
+    .producto { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-items: start; gap: 28px; padding-block: 34px 44px; }
+    .producto > svg { width: 92px; height: 92px; }
+  }
+
+  /* CASO */
+  .caso { padding-top: 0; }
+  .caso-in { display: grid; gap: 48px; }
+  .caso-texto { display: grid; gap: 28px; align-content: center; }
+  .mesas ul { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(6px, 1.1vw, 18px); }
+  .mesas svg { width: 100%; height: auto; fill: var(--azul); }
+  .mesas .nueva svg { fill: var(--naranja); }
+  .mesas figcaption { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 1rem; }
+  .mesas figcaption span { display: inline-flex; align-items: center; gap: 9px; }
+  .mesas figcaption i { width: 13px; height: 13px; border-radius: 50%; background: var(--azul); }
+  .mesas figcaption i.nueva { background: var(--naranja); }
+  @media (min-width: 1000px) { .caso-in { grid-template-columns: 5fr 6fr; gap: clamp(56px, 7vw, 130px); align-items: center; } .mesas { order: -1; } .caso-in { grid-template-columns: 6fr 5fr; } }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .mesas .nueva svg { transform: scale(0); transition: transform 0.6s var(--curva) calc(0.7s + (var(--n) - 15) * 110ms); }
+    :global(.js) .mesas.visto .nueva svg { transform: none; }
+  }
+
+  /* CIFRAS */
+  .cifras { padding-top: 0; }
+  .cifras ul { margin-top: clamp(36px, 4.5vw, 72px); display: grid; }
+  .cifras li { display: grid; gap: 14px; align-content: start; padding-block: 26px 34px; border-top: 1px solid var(--raya); }
+  .cifras .t-guia { font-size: 1.15rem; max-width: 26ch; }
+  .cifras .t-nota { margin-top: 10px; }
+  @media (min-width: 900px) { .cifras ul { grid-template-columns: 1.35fr 1.1fr 0.9fr; column-gap: clamp(24px, 3vw, 56px); } .cifras .t-num { font-size: clamp(3.4rem, 7vw, 7.4rem); } }
+
+  /* NOSOTROS */
+  .nosotros { padding-top: 0; }
+  .nosotros-in { display: grid; gap: 36px; }
+  .nosotros-in > div { display: grid; gap: 28px; }
+  .nosotros img { width: min(100%, 560px); height: auto; justify-self: center; }
+  @media (min-width: 1000px) { .nosotros-in { grid-template-columns: 5fr 6fr; gap: clamp(48px, 6vw, 110px); align-items: center; } }
+
+  /* CIERRE */
+  .cierre .caja { display: grid; gap: clamp(32px, 4vw, 60px); }
+  .cierre h2 { max-width: 11em; }
+  .cierre-lado { display: grid; gap: 30px; }
+  .cierre-botones { display: flex; flex-wrap: wrap; gap: 12px; }
+</style>

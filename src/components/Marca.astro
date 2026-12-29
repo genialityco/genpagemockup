@@ -1,0 +1,19 @@
+---
+/** El símbolo no se redibuja: es el archivo original, recortado al borde. */
+import oscuro from '@/assets/marca/simbolo-oscuro.webp';
+import claro from '@/assets/marca/simbolo-claro.webp';
+---
+<span class="marca">
+  <img class="marca-oscuro" src={oscuro.src} alt="" width="56" height="50" />
+  <img class="marca-claro" src={claro.src} alt="" width="56" height="50" />
+  <span>Geniality</span>
+</span>
+<style>
+  .marca { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.45rem; letter-spacing: -0.045em; line-height: 1; }
+  .marca img { width: 56px; height: 50px; }
+  .marca-claro { display: none; }
+  :global(.azul) .marca-claro, :global(.sobre-azul) .marca-claro { display: block; }
+  :global(.azul) .marca-oscuro, :global(.sobre-azul) .marca-oscuro { display: none; }
+  :global(.noche) :global(.cabeza--viva:not(.bajo)) .marca-claro { display: block; }
+  :global(.noche) :global(.cabeza--viva:not(.bajo)) .marca-oscuro { display: none; }
+</style>

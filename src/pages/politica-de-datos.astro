@@ -1,0 +1,54 @@
+---
+import Base from '@/layouts/Base.astro';
+import { sitio } from '@/data/sitio';
+/* El texto numerado es el que ya estaba publicado. El definitivo lo entrega un abogado: aquí no se redactan cláusulas. */
+---
+<Base titulo="Política de datos · Geniality" descripcion="Para qué usamos sus datos, quién los cuida y cómo pedirnos que los corrijamos o los borremos.">
+  <article class="caja politica">
+    <h1 class="t-1">Política de datos</h1>
+    <p class="t-guia">Sus datos siguen siendo suyos. Aquí le contamos, en palabras sencillas, para qué los usamos, quién los cuida y cómo pedirnos que los corrijamos o los borremos.</p>
+    <div class="politica-texto">
+      <p><strong>Políticas de Privacidad. Gen.iality, Ley 1581 de 2012</strong></p>
+      <p>En <strong>Gen.iality</strong>, nos comprometemos a proteger la privacidad y la seguridad de los datos personales de nuestros clientes. Esta Política describe cómo recopilamos, utilizamos, divulgamos y protegemos su información personal.</p>
+      <p>Al acceder o utilizar nuestros servicios, usted acepta los términos de esta Política de Privacidad.</p>
+      <h2>1. Información que Recopilamos</h2>
+      <ul>
+        <li><strong>Información Personal:</strong> nombre, email, teléfono, dirección física.</li>
+        <li><strong>Información de la plataforma:</strong> datos de inicio de sesión y detalles de cuenta.</li>
+        <li><strong>Información de Uso:</strong> actividad y preferencias en la plataforma.</li>
+        <li><strong>Información Técnica:</strong> dirección IP, navegador y registros de fecha/hora.</li>
+      </ul>
+      <h2>2. Uso de la Información</h2>
+      <p>Utilizamos la información para:</p>
+      <ul>
+        <li>Proveer y mantener nuestros servicios.</li>
+        <li>Procesar transacciones y facturación.</li>
+        <li>Enviar comunicaciones de soporte y marketing (con consentimiento).</li>
+        <li>Prevenir fraudes y problemas de seguridad.</li>
+      </ul>
+      <h2>3. Divulgación de la Información</h2>
+      <p>Compartimos información solo con proveedores de servicios esenciales, por requisitos legales o cuando usted otorgue su consentimiento expreso.</p>
+      <h2>4. Seguridad y Retención</h2>
+      <p>Implementamos medidas de seguridad para proteger sus datos. Los retendremos solo durante el tiempo necesario para cumplir con fines legales o de servicio.</p>
+      <h2>5. Sus Derechos</h2>
+      <p>Usted puede acceder, corregir, actualizar o solicitar la eliminación de su información contactándonos directamente.</p>
+      <h2>6. Cambios en la Política</h2>
+      <p>Podemos actualizar esta política. Los cambios significativos serán notificados en esta página.</p>
+      <h2>7. Contacto</h2>
+      <address>
+        <strong>Gen.iality</strong><br />Cra. 68 # 98 A - 41<br />
+        <a class="enlace" href={`mailto:${sitio.correo}`}>{sitio.correo}</a><br />www.geniality.com.co<br />+57 300 216 2757
+      </address>
+    </div>
+  </article>
+</Base>
+<style>
+  .politica { padding-block: calc(var(--cabeza) + clamp(48px, 8vw, 120px)) clamp(84px, 10vw, 150px); display: grid; gap: 28px; }
+  .politica-texto { max-width: 68ch; margin-top: 24px; display: grid; gap: 14px; color: var(--texto); }
+  .politica-texto h2 { margin-top: 22px; font-size: 1.35rem; letter-spacing: -0.025em; line-height: 1.2; color: var(--azul); }
+  .politica-texto ul { display: grid; gap: 8px; }
+  .politica-texto li { position: relative; padding-left: 24px; }
+  .politica-texto li::before { content: ''; position: absolute; left: 2px; top: 0.6em; width: 8px; height: 8px; background: var(--azul); }
+  .politica-texto strong { color: var(--azul); font-weight: 640; }
+  address { font-style: normal; line-height: 1.8; }
+</style>

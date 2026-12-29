@@ -1,0 +1,19 @@
+---
+import Base from '@/layouts/Base.astro';
+import Flecha from '@/components/Flecha.astro';
+import RuidoOrden from '@/components/RuidoOrden.astro';
+---
+<Base titulo="No encontramos esa página · Geniality" descripcion="La página que buscaba ya no está en esta dirección." ocultarEnBuscadores>
+  <section class="seccion perdida">
+    <div class="caja">
+      <h1 class="t-1">Esta página se quedó en el ruido</h1>
+      <p class="t-guia">Puede que haya cambiado de dirección. Desde el inicio encuentra todo lo demás.</p>
+      <a class="boton" href="/">Ir al inicio <Flecha /></a>
+      <RuidoOrden semilla={21} />
+    </div>
+  </section>
+</Base>
+<style>
+  .perdida { padding-top: calc(var(--cabeza) + 72px); }
+  .caja { display: grid; gap: 28px; justify-items: start; }
+</style>

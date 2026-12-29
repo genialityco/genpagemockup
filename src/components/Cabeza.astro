@@ -1,0 +1,70 @@
+---
+import Marca from '@/components/Marca.astro';
+import Flecha from '@/components/Flecha.astro';
+import { menu, soluciones, productos, sitio } from '@/data/sitio';
+interface Props { viva?: boolean }
+const { viva = false } = Astro.props;
+const conSitio = productos.filter((p) => p.href);
+---
+<header class:list={['cabeza', { 'cabeza--viva': viva }]} data-cabeza>
+  <div class="caja cabeza-in">
+    <a href="/" class="cabeza-marca" aria-label="Geniality, inicio"><Marca /></a>
+    <nav aria-label="Principal">
+      <ul>{menu.map((m) => <li><a href={m.href}>{m.nombre}</a></li>)}</ul>
+    </nav>
+    <a class="boton cabeza-boton" href="/#hablemos">Hablemos</a>
+    <button type="button" class="cabeza-menu" aria-expanded="false" aria-controls="menu" data-menu-boton>
+      <span class="solo-lector">Abrir el menú</span><i></i><i></i>
+    </button>
+  </div>
+</header>
+
+<div class="menu azul" id="menu" data-menu hidden>
+  <nav class="caja menu-in" aria-label="Menú">
+    <ul class="menu-grande">{menu.map((m) => <li><a href={m.href}>{m.nombre}</a></li>)}</ul>
+    <div class="menu-lista">
+      <p>¿Dónde se reconoce usted?</p>
+      <ul>{soluciones.map((s) => <li><a href={s.href}>{s.nombre}</a></li>)}</ul>
+    </div>
+    <div class="menu-lista">
+      <p>Nuestros otros sitios</p>
+      <ul><li><a href="https://genhealth.geniality.com.co/">Gen.Health</a></li>{conSitio.map((p) => <li><a href={p.href}>{p.nombre}</a></li>)}</ul>
+    </div>
+    <a class="boton" href={sitio.whatsappHref} target="_blank" rel="noopener">Escribir por WhatsApp <Flecha fuera /></a>
+  </nav>
+</div>
+
+<style>
+  .cabeza { position: fixed; inset: 0 0 auto; z-index: 100; height: var(--cabeza); color: var(--azul); transition: transform 0.5s var(--curva), background-color 0.3s; }
+  .cabeza.bajo { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--raya); }
+  .cabeza.oculta:not(:focus-within) { transform: translateY(-100%); }
+  :global(.noche) .cabeza--viva:not(.bajo) { color: #fff; }
+  :global(.menu-abierto) .cabeza { color: #fff; background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  :global(.menu-abierto) .cabeza :global(.marca-claro) { display: block !important; }
+  :global(.menu-abierto) .cabeza :global(.marca-oscuro) { display: none !important; }
+  .cabeza-in { height: 100%; display: flex; align-items: center; gap: 28px; }
+  .cabeza-marca { margin-left: -4px; }
+  .cabeza nav { margin-left: auto; display: none; }
+  .cabeza nav ul { display: flex; gap: clamp(20px, 2.6vw, 40px); }
+  .cabeza nav a { display: block; padding-block: 12px; font-weight: 540; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 9px) / 0 1.5px no-repeat; transition: background-size 0.4s var(--curva); }
+  .cabeza nav a:hover { background-size: 100% 1.5px; }
+  .cabeza-boton { min-height: 46px; padding: 10px 22px; display: none; }
+  .cabeza-menu { margin-left: auto; width: 48px; height: 48px; margin-right: -10px; display: grid; place-content: center; gap: 7px; }
+  :global(.no-js) .cabeza-menu { display: none; }
+  .cabeza-menu i { display: block; width: 27px; height: 2px; background: currentColor; transition: transform 0.4s var(--curva); }
+  .cabeza-menu[aria-expanded='true'] i:first-of-type { transform: translateY(4.5px) rotate(45deg); }
+  .cabeza-menu[aria-expanded='true'] i:last-of-type { transform: translateY(-4.5px) rotate(-45deg); }
+  @media (min-width: 1000px) {
+    .cabeza nav, .cabeza-boton { display: inline-flex; }
+    .cabeza-menu { display: none; }
+  }
+  .menu { position: fixed; inset: 0; z-index: 99; overflow-y: auto; padding-block: calc(var(--cabeza) + 24px) 36px; }
+  .menu-in { display: grid; gap: 32px; justify-items: start; align-content: start; }
+  .menu-grande { display: grid; }
+  .menu-grande a { display: block; padding-block: 7px; font-weight: 700; font-size: clamp(2.3rem, 11vw, 3.4rem); line-height: 1; letter-spacing: -0.045em; }
+  .menu-lista { width: 100%; border-top: 1px solid var(--raya); padding-top: 16px; }
+  .menu-lista p { font-size: 0.95rem; color: var(--texto); margin-bottom: 4px; }
+  .menu-lista ul { display: flex; flex-wrap: wrap; gap: 0 22px; }
+  .menu-lista a { display: block; padding-block: 9px; font-weight: 560; }
+  :global(html.menu-abierto) { overflow: hidden; }
+</style>
