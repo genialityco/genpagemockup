@@ -25,6 +25,8 @@ const regreso = [
   { valor: 2.1, cifra: '2,1 %', texto: 'de quienes no los recibieron' },
 ];
 const asistencias = 36109;
+/* Las ventanas de la foto que se encienden al bajar: centro, ancho y alto */
+const luces = [[1388, 648, 22, 18], [1424, 649, 20, 18], [1139, 643, 14, 11], [602, 741, 8, 13], [621, 773, 8, 13], [774, 622, 8, 13], [878, 697, 9, 11], [904, 697, 9, 11], [878, 833, 11, 17], [1273, 579, 12, 11], [1492, 791, 15, 20], [1494, 832, 14, 18], [1250, 756, 7, 9], [621, 741, 8, 13], [931, 843, 7, 10], [980, 758, 10, 9], [1064, 832, 10, 13], [1266, 621, 10, 8], [774, 650, 8, 13], [602, 804, 8, 11]];
 /* La escena de cada historia */
 const dibujo: Record<string, string> = { salud: 'rostro', gremios: 'latas', eventos: 'vuelo', empresas: 'cuerda', agencias: 'avion' };
 ---
@@ -94,7 +96,10 @@ const dibujo: Record<string, string> = { salud: 'rostro', gremios: 'latas', even
   </section>
   <section class="ventanas azul grano" data-avance>
     <Borde semilla={20} />
-    <div class="ventanas-foto"><img src={amanece.src} width={amanece.width} height={amanece.height} alt="Un barrio en la montaña antes del amanecer, con unas pocas ventanas encendidas" loading="lazy" decoding="async" /><p class="t-nota">Imagen de referencia, creada con IA</p></div>
+    <div class="ventanas-foto">
+      <img src={amanece.src} width={amanece.width} height={amanece.height} alt="Un barrio en la montaña antes del amanecer. Las ventanas se van encendiendo" loading="lazy" decoding="async" />
+      <svg viewBox="0 0 1638 922" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">{luces.map(([x, y, an, al], i) => <g class="luz-casa" style={`--t:${(0.4 + (i * 0.618 % 1) * 0.5).toFixed(2)}`}><circle cx={x} cy={y} r={an * 2.6} fill="url(#brillo-casa)" /><rect x={x - an / 2} y={y - al / 2} width={an} height={al} rx="1.5" /></g>)}<defs><radialGradient id="brillo-casa"><stop stop-color="#fa9209" stop-opacity=".62" /><stop offset="1" stop-color="#fa9209" stop-opacity="0" /></radialGradient></defs></svg>
+      <p class="t-nota">Imagen de referencia, creada con IA</p></div>
     <div class="caja ventanas-in">
       <div class="ventanas-texto" data-ver>
         <p class="t-guia">En un curso médico volvió el 28,7 % de quienes lo habían abandonado y recibieron los mensajes. Sin ellos volvió el 2,1 %.</p>
@@ -268,7 +273,7 @@ const dibujo: Record<string, string> = { salud: 'rostro', gremios: 'latas', even
   .historias ul { margin-top: clamp(36px, 5vw, 72px); display: grid; gap: 20px; }
   .historia { position: relative; overflow: hidden; display: grid; border-radius: 28px; isolation: isolate; color: #fff; --texto: #dbe7ee; }
   .historia::after { content: ''; position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity 0.4s; pointer-events: none; background: radial-gradient(420px at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.2), transparent); }
-  .historia-texto { position: relative; z-index: 2; display: grid; gap: 18px; align-content: end; justify-items: start; padding: 0 clamp(24px, 4vw, 64px) clamp(28px, 4vw, 60px); }
+  .historia-texto { position: relative; z-index: 2; margin-top: 18px; display: grid; gap: 18px; align-content: end; justify-items: start; padding: 0 clamp(24px, 4vw, 64px) clamp(28px, 4vw, 60px); }
   .historia-texto .t-2 { font-size: clamp(2.1rem, 4.6vw, 4.6rem); }
   .historia-texto .t-guia { max-width: 33em; }
   .historia-pie { margin-top: 8px; display: inline-flex; align-items: center; gap: 9px; font-weight: 640; font-size: 1.1rem; border-bottom: 2px solid currentColor; padding-bottom: 5px; }
@@ -300,7 +305,7 @@ const dibujo: Record<string, string> = { salud: 'rostro', gremios: 'latas', even
   @media (min-width: 900px) {
     .historia { min-height: min(78vh, 680px); }
     .historia-arte { position: absolute; inset: 0; height: auto; }
-    .historia-texto { width: 50%; align-content: center; padding-block: 56px; }
+    .historia-texto { margin-top: 0; width: 50%; align-content: center; padding-block: 56px; }
     .historia--salud :global(.escena) { width: 54%; right: -1%; top: 7%; }
     .historia--salud :global(.rocio) { width: 62%; right: -6%; top: -18%; }
     .historia--gremios .historia-texto { width: 62%; align-content: start; }
@@ -340,15 +345,15 @@ const dibujo: Record<string, string> = { salud: 'rostro', gremios: 'latas', even
 
   /* VENTANAS */
   .ventanas { --p: 1; z-index: 2; overflow-x: clip; padding-block: clamp(330px, 88vw, 560px) clamp(120px, 12vw, 190px); background: var(--noche); }
-  .ventanas > :global(.borde) { color: #14253a; }
+  .ventanas > :global(.borde) { color: #0f3148; }
   .ventanas-foto { position: absolute; inset: 0 0 auto; height: clamp(400px, 104vw, 680px); overflow: hidden; }
-  .ventanas-foto img { width: 100%; height: 112%; object-fit: cover; object-position: 72% 60%; transform: translateY(calc((0.5 - var(--p)) * 9%)); }
-  .ventanas-foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #14253a, rgba(20, 37, 58, 0) 26%, rgba(8, 28, 43, 0) 56%, var(--noche)); }
+  .ventanas-foto :is(img, svg) { position: absolute; inset: 0; width: 100%; height: 112%; object-fit: cover; object-position: 100% 50%; transform: translateY(calc((0.5 - var(--p)) * 9%)); }
+  .luz-casa { fill: #ffc06a; opacity: clamp(0, calc((var(--p) - var(--t)) * 9), 1); }
+  .ventanas-foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #0f3148, rgba(15, 49, 72, 0) 26%, rgba(8, 28, 43, 0) 56%, var(--noche)); }
   .ventanas-foto .t-nota { position: absolute; z-index: 1; right: var(--margen); top: 26px; font-size: 0.78rem; color: #c6d6e0; }
   @media (min-width: 900px) {
     .ventanas { padding-top: clamp(400px, 43vw, 800px); }
     .ventanas-foto { height: clamp(520px, 58vw, 1100px); }
-    .ventanas-foto img { object-position: 50% 70%; }
   }
   .ventanas-in { display: grid; gap: 56px; }
   .ventanas-texto { display: grid; gap: 22px; justify-items: start; align-content: center; }
