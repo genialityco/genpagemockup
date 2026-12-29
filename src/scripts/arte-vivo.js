@@ -113,11 +113,21 @@ export function arteVivo(lienzo, opciones) {
     }
     t.putImageData(pix, 0, 0); n.putImageData(otra, 0, 0);
 
-    /* 4. Lo que queda suelto: siempre hay algo de ruido alrededor */
-    sueltas = Array.from({ length: Math.round((W < 700 ? 18 : 34) + azar() * (W < 700 ? 20 : 46)) }, () => {
+    /* 4. Lo que queda suelto: siempre hay algo de ruido alrededor, pero nunca encima de la figura */
+    const chica = W < 700;
+    const tapa = (x, y, r) => {
+      for (let i = 0; i < 9; i++) {
+        const a = i * 0.785, l = i === 8 ? 0 : r, ix = ((x - caja.x + Math.cos(a) * l) * dpr) | 0, iy = ((y - caja.y + Math.sin(a) * l) * dpr) | 0;
+        if (ix < 0 || iy < 0 || ix >= tw || iy >= th) continue;
+        const j = (iy * tw + ix) * 4 + 3;
+        if (d[j] > 60 || o[j] > 60) return true;
+      }
+      return false;
+    };
+    sueltas = Array.from({ length: Math.round((chica ? 22 : 40) + azar() * (chica ? 20 : 46)) }, () => {
       const q = Math.pow(azar(), 1.7), s = azar() < 0.5 ? -1 : 1;
-      return { x: caja.x + an / 2 + s * (an * 0.3 + q * W * 0.42), y: caja.y - al * 0.12 + al * 1.1 * azar(), t: 1.4 + azar() * (azar() < 0.14 ? 9 : 4), f: forma(), g: azar() * 6.28, fase: azar() * 6.28 };
-    });
+      return { x: caja.x + an / 2 + s * (an * 0.3 + q * W * 0.42), y: caja.y - al * 0.12 + al * 1.1 * azar(), t: 1.4 + azar() * (azar() < 0.14 ? (chica ? 4.5 : 9) : chica ? 2.4 : 4), f: forma(), g: azar() * 6.28, fase: azar() * 6.28 };
+    }).filter((p) => !tapa(p.x, p.y, p.t * 1.4 + 9));
 
     reloj = animar && !quieto ? 0 : 99;
     ultimo = 0; lista = true;
