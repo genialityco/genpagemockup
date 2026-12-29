@@ -211,7 +211,7 @@ const dibujo: Record<string, string> = { salud: 'rostro', gremios: 'latas', even
 
 <style>
   /* PORTADA: el título primero, la escena con aire alrededor */
-  .portada { position: relative; overflow: hidden; min-height: 100svh; display: grid; padding-block: calc(var(--cabeza) + clamp(16px, 3.4vh, 44px)) clamp(24px, 4vh, 48px); }
+  .portada { position: relative; overflow: hidden; min-height: 100svh; display: grid; padding-block: calc(var(--cabeza) + clamp(16px, 3.4vh, 44px)) clamp(72px, 11vh, 110px); }
   .portada-in { display: grid; grid-template-rows: auto minmax(150px, 1fr) auto; gap: clamp(20px, 3.4vh, 36px); align-items: end; }
   .portada h1 { position: relative; z-index: 1; max-width: 12.5em; justify-self: start; }
   .portada-texto { position: relative; z-index: 1; display: grid; gap: 22px; justify-items: start; grid-row: 3; }
@@ -229,7 +229,7 @@ const dibujo: Record<string, string> = { salud: 'rostro', gremios: 'latas', even
   .portada { background-image: linear-gradient(180deg, transparent 45%, var(--alba)); }
   :global(.noche) .portada { background-image: linear-gradient(180deg, var(--noche), var(--azul) 55%, #2a5877); }
   .portada-luz { position: absolute; z-index: 0; left: 78%; top: 62%; width: 40vw; aspect-ratio: 1; transform: translate(-50%, -50%); opacity: 0.32; }
-  :global(.js) .portada-luz { opacity: 0; transition: opacity 2.4s 1.6s; }
+  :global(.js) .portada-luz { opacity: 0; transition: opacity 1.6s; }
   :global(.js) .portada-luz:global(.lista) { opacity: 0.42; }
   .portada-luz :global(.rocio) { width: 100%; }
   @media (prefers-reduced-motion: no-preference) { .portada-luz :global(.rocio) { animation: respira 7s ease-in-out infinite alternate; } }
@@ -243,6 +243,7 @@ const dibujo: Record<string, string> = { salud: 'rostro', gremios: 'latas', even
   .ruido-in { display: grid; gap: clamp(24px, 3vw, 44px); align-content: center; pointer-events: none; }
   .ruido-texto { font-size: clamp(1.35rem, 2vw, 1.95rem); line-height: 1.38; font-weight: 520; letter-spacing: -0.018em; max-width: 29em; text-wrap: pretty; }
   .ruido-escena { position: relative; order: 2; width: min(88%, 420px); margin: 24px auto 0; }
+  .ruido-escena::before { content: ''; position: absolute; left: -14%; bottom: -10%; width: 46%; aspect-ratio: 1; background: radial-gradient(closest-side, rgba(255, 215, 163, 0.62), rgba(255, 215, 163, 0.2) 48%, transparent); opacity: calc((var(--p) - 0.55) * 2.4); }
   .ruido-escena :global(.rocio) { width: 125%; left: 6%; top: -14%; opacity: calc(0.08 + var(--p) * 0.92); }
   @media (min-width: 900px) {
     .ruido-escena { position: absolute; right: max(3vw, calc(50vw - 740px)); bottom: -1.2%; width: min(46vw, 86vh); margin: 0; }
@@ -272,6 +273,7 @@ const dibujo: Record<string, string> = { salud: 'rostro', gremios: 'latas', even
   .historia--salud { background: linear-gradient(155deg, var(--noche), var(--azul) 55%, #356b8d); }
   .historia--salud :global(.capas) { width: 62%; min-width: 270px; right: -4%; top: 14%; }
   .historia--salud :global(.rocio) { width: 82%; right: -14%; top: -12%; }
+  .historia--salud :global(.capa-naranja) { mask-image: linear-gradient(90deg, transparent, #000 22%); }
   .historia--gremios { background: linear-gradient(170deg, var(--naranja), #fdb75a 55%, var(--alba)); color: var(--azul); --texto: #133851; }
   .historia--gremios :global(.capas) { width: 92%; left: 4%; bottom: 8%; }
   .historia--gremios :global(.capa-naranja) { filter: brightness(0) invert(1); }
