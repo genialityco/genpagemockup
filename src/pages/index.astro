@@ -2,9 +2,12 @@
 import Base from '@/layouts/Base.astro';
 import ArteVivo from '@/components/ArteVivo.astro';
 import Distintivo from '@/components/Distintivo.astro';
+import Borde from '@/components/Borde.astro';
+import Capas from '@/components/Capas.astro';
 import Flecha from '@/components/Flecha.astro';
-import RuidoOrden from '@/components/RuidoOrden.astro';
+import Rocio from '@/components/Rocio.astro';
 import buho from '@/assets/marca/simbolo-oscuro-grande.webp';
+import cucuta from '@/assets/fotos/rueda-cucuta.webp';
 import { productos, sitio, soluciones } from '@/data/sitio';
 
 const titulo = 'Geniality: tecnología y comunicación para las personas';
@@ -19,46 +22,57 @@ const regreso = [
   { valor: 28.7, cifra: '28,7 %', texto: 'de quienes recibieron los mensajes' },
   { valor: 2.1, cifra: '2,1 %', texto: 'de quienes no los recibieron' },
 ];
-const cifras = [
-  { cifra: '36.109', texto: 'asistencias en vivo a eventos transmitidos con Gen.Live.' },
-  { cifra: '5.048', texto: 'solicitudes de reunión en diez encuentros con Magnetic.' },
-  { cifra: '259', texto: 'investigaciones en pósters digitales en el congreso de ACHO.' },
-];
+const asistencias = 36109;
+/* La escena de cada historia */
+const dibujo: Record<string, string> = { salud: 'rostro', gremios: 'latas', eventos: 'buho', empresas: 'llave', agencias: 'escalones' };
 ---
 <Base titulo={titulo} descripcion={descripcion} datos={datos} viva>
 
-  <!-- Portada -->
-  <section class="portada cambia-de-noche" data-arte>
+  <!-- Portada: la curiosidad. Hay algo que brilla dentro de la maraña. -->
+  <section class="portada cambia-de-noche muro" data-arte>
+    <div class="portada-luz" data-luz><Rocio densidad={0.8} /></div>
     <div class="caja portada-in">
       <h1 class="t-1" data-despejar>Ampliar lo que las personas pueden hacer</h1>
       <div class="portada-texto" data-despejar>
-        <p class="t-guia">Combinamos ciencia, ingeniería y comunicación para crear soluciones que ayudan a las personas y organizaciones a superar límites, desarrollar capacidades y hacer cosas que antes no podían hacer.</p>
+        <p class="t-guia">Detrás de casi todo lo que logramos hubo alguien que nos explicó, nos escuchó o nos animó a seguir. Con ciencia, ingeniería y comunicación, ayudamos a que ese alguien llegue a más personas.</p>
         <a class="boton" href="#hablemos">Hablemos <Flecha /></a>
       </div>
       <ArteVivo escena="geniality" class="portada-arte" />
     </div>
   </section>
 
-  <!-- El punto de partida -->
-  <section class="seccion partida">
-    <div class="caja">
-      <h2 class="t-2" data-palabras>Entre tanto ruido, lo importante a veces no llega</h2>
-      <div class="partida-orden" data-ver><RuidoOrden /></div>
-      <p class="t-guia" data-ver>Un congreso puede tener los mejores conferencistas y quedarse con sillas vacías. Un paciente puede salir de la consulta con todo claro y dejar el tratamiento a las pocas semanas. Nos gusta trabajar justo ahí, en la distancia entre lo que una organización quiere lograr y lo que su gente alcanza a vivir.</p>
+  <!-- El ruido: la soledad de escuchar y que no haya nadie al otro lado -->
+  <section class="ruido" data-avance="fijo">
+    <Borde semilla={5} />
+    <div class="ruido-fijo grano">
+      <canvas data-ruido aria-hidden="true"></canvas>
+      <div class="ruido-escena"><Rocio color="#ffd7a3" densidad={0.7} /><Capas nombre="escucha" alt="Un niño escucha con los ojos cerrados por una lata unida a un hilo. La otra lata está en el suelo, sin nadie que hable" /></div>
+      <div class="caja ruido-in">
+        <h2 class="t-2" data-palabras data-despejar>Entre tanto ruido, lo importante a veces no llega</h2>
+        <p class="ruido-texto" data-encender data-despejar>Preparó el congreso durante meses, invitó a los mejores, y ese día quedaron sillas vacías. O explicó un tratamiento con toda la paciencia, le dijeron que sí, y a las pocas semanas lo dejaron. Usted hizo su parte con cariño. Hacía falta alguien al otro lado. Ahí es donde nos gusta estar.</p>
+      </div>
     </div>
   </section>
 
-  <!-- Soluciones -->
-  <section class="seccion soluciones" id="soluciones">
+  <!-- Historias: cada quien encuentra la suya -->
+  <section class="seccion historias muro" id="soluciones">
+    <Borde semilla={9} />
     <div class="caja">
-      <h2 class="t-2" data-palabras>¿Dónde se reconoce usted?</h2>
-      <ul class="tarjetas">
+      <h2 class="t-2" data-palabras>¿Alguna de estas historias le resulta familiar?</h2>
+      <ul>
         {soluciones.map((s, i) => (
-          <li data-ver style={`--d:${(i % 3) * 80}ms`}>
-            <a class="tarjeta" href={s.href}>
-              <h3 class="t-3">{s.nombre}</h3>
-              <p>{s.frase}</p>
-              <span class="tarjeta-pie">{s.destino} <Flecha fuera={s.href.startsWith('http')} /></span>
+          <li style={`--i:${i}`}>
+            <a class={`historia historia--${s.id} grano`} href={s.href} data-linterna>
+              <div class="historia-arte">
+                {s.id === 'eventos' && <Capas nombre="despedida" class="historia-suelo" />}
+                <Rocio color={s.id === 'gremios' ? '#fff1dc' : s.id === 'salud' ? '#ffd7a3' : '#fa9209'} goteo={s.id === 'empresas' ? 4 : 0} densidad={0.7} />
+                <Capas nombre={dibujo[s.id]} />
+              </div>
+              <div class="historia-texto">
+                <h3 class="t-2">{s.nombre}</h3>
+                <p class="t-guia">{s.frase}</p>
+                <span class="historia-pie">Conozca {s.destino} <Flecha fuera={s.href.startsWith('http')} /></span>
+              </div>
             </a>
           </li>
         ))}
@@ -66,14 +80,22 @@ const cifras = [
     </div>
   </section>
 
-  <!-- Gen.On -->
-  <section class="seccion genon azul">
+  <!-- Gen.On: el valor de un empujón pequeño -->
+  <section class="genon grano" data-avance>
+    <Borde semilla={14} />
     <div class="caja genon-in">
-      <div class="genon-texto">
-        <p class="nombre"><Distintivo id="gen-on" /> Gen.On</p>
-        <h2 class="t-2" data-palabras>Empezar es fácil. Seguir es otra historia</h2>
-        <p class="t-guia" data-ver>Todos hemos empezado algo con ganas: un tratamiento, un curso, una rutina de ejercicio. Gen.On acompaña a las personas cuando esas ganas bajan, con mensajes que entienden cómo va cada una. En un curso médico volvió el 28,7 % de quienes lo habían abandonado y recibieron los mensajes. Sin ellos volvió el 2,1 %.</p>
-        <a class="boton" href="#hablemos" data-ver>Hablemos de Gen.On <Flecha /></a>
+      <p class="nombre"><Distintivo id="gen-on" /> Gen.On</p>
+      <h2 class="t-1" data-palabras>Empezar es fácil. Seguir es otra historia</h2>
+      <p class="t-guia" data-ver>Todos hemos empezado algo con ganas: un tratamiento, un curso, la promesa de salir a caminar. Y todos conocemos ese martes cualquiera en que las ganas se van. Gen.On está ahí para esos días: le pregunta a la persona cómo va y le propone un paso pequeño para volver.</p>
+    </div>
+    <div class="genon-escena"><Rocio densidad={1} /><Capas nombre="domino" alt="Un niño pequeño empuja una ficha diminuta. Al final de la fila hay una ficha naranja enorme, a punto de moverse" /></div>
+  </section>
+  <section class="ventanas azul grano">
+    <div class="caja ventanas-in">
+      <div class="ventanas-texto" data-ver>
+        <p class="t-guia">En un curso médico volvió el 28,7 % de quienes lo habían abandonado y recibieron los mensajes. Sin ellos volvió el 2,1 %.</p>
+        <p class="t-guia">Cada ventana encendida es una persona que volvió, de cada cien.</p>
+        <a class="boton" href="#hablemos">Hablemos de Gen.On <Flecha /></a>
       </div>
       <figure class="regreso" data-ver>
         <div class="regreso-pares">
@@ -99,22 +121,23 @@ const cifras = [
   </section>
 
   <!-- Productos -->
-  <section class="seccion productos" id="productos">
+  <section class="seccion productos muro" id="productos">
+    <Borde semilla={17} />
     <div class="caja">
       <div class="productos-cabeza">
-        <h2 class="t-2" data-palabras>Lo que hemos creado para lograrlo</h2>
-        <p class="t-guia" data-ver>Con Gen.Live, Gen.Campus, Gen.Pósters y Gen.oma, el conocimiento circula y se aprovecha. Con Magnetic se encuentran las personas correctas. Con KINEMO el público participa y se acuerda. Y con Gen.On nadie tiene que seguir solo. Para los eventos está Gen.Lab y, para asociaciones y gremios, nuestro equipo de Comunicación.</p>
+        <h2 class="t-2" data-palabras>Lo que hemos creado para que nadie se quede por fuera</h2>
+        <p class="t-guia" data-ver>Unos hacen que el conocimiento llegue más lejos. Otros presentan a dos personas que debían conocerse, ponen a jugar a un salón entero o acompañan a quien estaba por rendirse.</p>
       </div>
       <ul class="productos-lista">
         {productos.map((p) => {
           const Caja = p.href ? 'a' : 'div';
           return (
             <li id={p.id}>
-              <Caja class="producto" href={p.href}>
+              <Caja class="producto grano arma" href={p.href} data-linterna data-ver>
                 <Distintivo id={p.id} />
                 <div>
                   <h3 class="t-3">{p.nombre}{p.href && <Flecha fuera />}</h3>
-                  <p class="t-texto">{p.que}</p>
+                  <p>{p.que}</p>
                 </div>
               </Caja>
             </li>
@@ -124,62 +147,67 @@ const cifras = [
     </div>
   </section>
 
-  <!-- Un caso -->
-  <section class="seccion caso" id="casos">
+  <!-- Un caso: la gente de verdad -->
+  <section class="caso grano" id="casos" data-avance>
+    <Borde semilla={23} />
+    <div class="caso-foto"><img src={cucuta.src} width={cucuta.width} height={cucuta.height} alt="Un salón lleno de mesas con personas conversando durante la rueda de negocios en Cúcuta" loading="lazy" decoding="async" /></div>
     <div class="caja caso-in">
-      <div class="caso-texto">
-        <h2 class="t-2" data-palabras>Una agenda que se quedó corta</h2>
-        <p class="t-guia" data-ver>En octubre, la Cámara Colombo Venezolana reunió en Cúcuta a 308 personas de 230 empresas. En dos días se pidieron 1.256 reuniones, y hubo que pasar de 15 a 22 mesas para que más gente alcanzara a encontrarse.</p>
+      <h2 class="t-1" data-palabras>Faltaron mesas, y fue una gran noticia</h2>
+      <div class="caso-lado">
+        <p class="t-guia" data-ver>En octubre, la Cámara Colombo Venezolana reunió en Cúcuta a 308 personas de 230 empresas. Para esos dos días se pidieron 1.256 reuniones, y las 15 mesas del comienzo se quedaron cortas. Hubo que llegar a 22 para que más gente alcanzara a sentarse a conversar.</p>
+        <figure class="mesas" data-ver>
+          <ul aria-hidden="true">{Array.from({ length: 22 }, (_, i) => <li class:list={{ nueva: i >= 15 }} style={`--n:${i}`}>{i + 1}</li>)}</ul>
+          <figcaption class="t-nota"><span><i></i>Las 15 mesas del comienzo</span><span><i class="nueva"></i>Las 7 que se agregaron</span></figcaption>
+        </figure>
       </div>
-      <figure class="mesas" data-ver>
-        <ul aria-hidden="true">
-          {Array.from({ length: 22 }, (_, i) => (
-            <li class:list={{ nueva: i >= 15 }} style={`--n:${i}`}>
-              <svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="15" /><circle cx="7" cy="30" r="5" /><circle cx="53" cy="30" r="5" /></svg>
-            </li>
-          ))}
-        </ul>
-        <figcaption class="t-nota"><span><i></i>Las 15 mesas del comienzo</span><span><i class="nueva"></i>Las 7 que se agregaron</span></figcaption>
-      </figure>
     </div>
   </section>
 
-  <!-- Cifras de 2026 -->
-  <section class="seccion cifras">
-    <div class="caja">
-      <h2 class="t-2" data-palabras>Un año de personas encontrándose</h2>
+  <!-- Cifras de 2026: un cielo con una luz por cada asistencia -->
+  <section class="cielo">
+    <canvas data-cielo={asistencias} aria-hidden="true"></canvas>
+    <div class="caja cielo-in">
+      <h2 class="t-2" data-palabras data-despejar>Mire cuánta gente se encontró este año</h2>
+      <div class="cielo-grande" data-despejar>
+        <strong class="t-num"><span class="solo-lector">36.109</span><span data-cuenta aria-hidden="true">36.109</span></strong>
+        <p class="t-guia">asistencias en vivo a eventos transmitidos con Gen.Live. <span class="solo-js">En este cielo hay una luz por cada una.</span></p>
+      </div>
       <ul>
-        {cifras.map((c, i) => <li data-ver style={`--d:${i * 90}ms`}><strong class="t-num">{c.cifra}</strong> <span class="t-guia">{c.texto}</span></li>)}
+        <li data-despejar><strong>5.048</strong> <span>veces alguien pidió reunirse con otra persona, en diez encuentros con Magnetic.</span></li>
+        <li data-despejar><strong>259</strong> <span>investigaciones encontraron su lugar en los pósters digitales del congreso de ACHO.</span></li>
       </ul>
-      <p class="t-nota">Cifras de 2026. Las de Gen.Live van hasta el 18 de noviembre.</p>
+      <p class="t-nota" data-despejar>Cifras de 2026. Las de Gen.Live van hasta el 18 de noviembre.</p>
     </div>
+    <div class="cielo-escena"><Capas nombre="telescopio" alt="Una persona mira por un telescopio hacia una estrella naranja" /></div>
   </section>
 
   <!-- Quiénes somos -->
-  <section class="seccion nosotros" id="nosotros">
+  <section class="seccion nosotros muro" id="nosotros">
+    <Borde semilla={31} />
     <div class="caja nosotros-in">
-      <img src={buho.src} width={buho.width} height={buho.height} alt="Símbolo de Geniality: fragmentos sueltos que se juntan hasta formar un búho dentro de un globo de diálogo" loading="lazy" decoding="async" data-ver />
+      <div class="nosotros-simbolo" data-ver><Rocio densidad={0.6} /><img src={buho.src} width={buho.width} height={buho.height} alt="Símbolo de Geniality: fragmentos sueltos que se juntan hasta formar un búho dentro de un globo de diálogo" loading="lazy" decoding="async" /></div>
       <div>
         <h2 class="t-2" data-palabras>Dos miradas que se encontraron</h2>
-        <p class="t-guia" data-ver>A Juan Carlos le fascina comprender cómo funcionan las cosas y construir otras nuevas. A Lina le fascinan las personas y lo que pasa cuando logran comunicarse. De esa conversación nació Geniality.</p>
+        <p class="t-guia" data-ver>A Juan Carlos le fascina entender cómo funcionan las cosas e inventar otras nuevas. A Lina le fascinan las personas y lo que pasa cuando por fin logran comunicarse. Se pusieron a conversar, y de esa conversación nació Geniality.</p>
       </div>
     </div>
   </section>
 
-  <!-- Cierre -->
-  <section class="seccion cierre azul" id="hablemos">
-    <div class="caja">
+  <!-- Cierre: el amanecer, y lo que cada quien imagine -->
+  <section class="cierre" id="hablemos" data-avance>
+    <div class="cierre-escena"><Rocio densidad={1.1} goteo={5} /><Capas nombre="bufanda" alt="Una niña, de espaldas, abre los brazos frente a un sol enorme. El viento le mueve la bufanda" /></div>
+    <div class="caja cierre-in">
       <h2 class="t-1" data-palabras>¿Qué le gustaría que su gente pudiera hacer?</h2>
-      <div class="cierre-lado">
-        <p class="t-guia" data-ver>Cuéntenoslo como le salga: una idea, una preocupación o una fecha que ya se acerca. Conversemos media hora y, si no somos los indicados, también se lo diremos.</p>
-        <div class="cierre-botones" data-ver>
-          <a class="boton" href={sitio.whatsappHref} target="_blank" rel="noopener">Escribir por WhatsApp <Flecha fuera /></a>
-          <a class="boton boton--linea" href={`mailto:${sitio.correo}`}>{sitio.correo}</a>
-        </div>
+      <p class="t-guia" data-ver>Cuéntenoslo como le salga: una idea a medias, una preocupación, una fecha que ya se acerca. Conversemos media hora y, si no somos los indicados, también se lo diremos.</p>
+      <div class="cierre-botones" data-ver>
+        <a class="boton boton--azul" href={sitio.whatsappHref} target="_blank" rel="noopener">Escribir por WhatsApp <Flecha fuera /></a>
+        <a class="boton boton--linea" href={`mailto:${sitio.correo}`}>{sitio.correo}</a>
       </div>
     </div>
   </section>
 </Base>
+
+<script>import '@/scripts/portada.js';</script>
 
 <style>
   /* PORTADA: el título primero, la escena con aire alrededor */
@@ -197,106 +225,237 @@ const cifras = [
     .portada .t-guia { font-size: clamp(1.1rem, 1.35vw, 1.35rem); }
   }
 
-  /* PARTIDA */
-  .partida .caja { display: grid; gap: clamp(28px, 4vw, 56px); }
-  .partida h2 { max-width: 15em; }
-  .partida .t-guia { max-width: 52ch; }
-  .partida-orden { margin-left: calc(50% - 50vw); }
-  @media (min-width: 900px) { .partida .t-guia { justify-self: end; } }
 
-  /* SOLUCIONES */
-  .soluciones { padding-top: 0; }
-  .tarjetas { margin-top: clamp(32px, 4.5vw, 64px); display: grid; gap: 14px; }
-  .tarjetas li { display: grid; }
-  .tarjeta { display: flex; flex-direction: column; gap: 14px; padding: clamp(24px, 2.4vw, 36px); border-radius: 20px; background: var(--bruma); transition: background-color 0.35s, color 0.35s; }
-  .tarjeta p { max-width: 34ch; color: var(--texto); transition: color 0.35s; }
-  .tarjeta .t-3 { font-size: clamp(1.6rem, 2.3vw, 2.3rem); }
-  .tarjeta-pie { margin-top: auto; padding-top: 18px; display: inline-flex; align-items: center; gap: 8px; font-weight: 620; }
-  .tarjeta-pie :global(svg) { width: 20px; height: 20px; transition: transform 0.4s var(--curva); }
+  .portada { background-image: linear-gradient(180deg, transparent 45%, var(--alba)); }
+  :global(.noche) .portada { background-image: linear-gradient(180deg, var(--noche), var(--azul) 55%, #2a5877); }
+  .portada-luz { position: absolute; z-index: 0; left: 78%; top: 62%; width: 40vw; aspect-ratio: 1; transform: translate(-50%, -50%); opacity: 0.32; }
+  :global(.js) .portada-luz { opacity: 0; transition: opacity 2.4s 1.6s; }
+  :global(.js) .portada-luz:global(.lista) { opacity: 0.42; }
+  .portada-luz :global(.rocio) { width: 100%; }
+  @media (prefers-reduced-motion: no-preference) { .portada-luz :global(.rocio) { animation: respira 7s ease-in-out infinite alternate; } }
+  @keyframes respira { to { transform: scale(1.12); opacity: 0.72; } }
+
+  /* RUIDO */
+  .ruido { position: relative; color: #fff; background: var(--noche); --p: 1; }
+  .ruido > :global(.borde) { color: var(--noche); }
+  .ruido-fijo { position: relative; overflow: hidden; display: grid; padding-block: 96px 0; background: radial-gradient(80% 60% at 70% 92%, #28597a, var(--azul) 45%, var(--noche)); }
+  .ruido canvas[data-ruido] { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ruido-in { display: grid; gap: clamp(24px, 3vw, 44px); align-content: center; pointer-events: none; }
+  .ruido-texto { font-size: clamp(1.35rem, 2vw, 1.95rem); line-height: 1.38; font-weight: 520; letter-spacing: -0.018em; max-width: 29em; text-wrap: pretty; }
+  .ruido-escena { position: relative; order: 2; width: min(88%, 420px); margin: 24px auto 0; }
+  .ruido-escena :global(.rocio) { width: 125%; left: 6%; top: -14%; opacity: calc(0.08 + var(--p) * 0.92); }
+  @media (min-width: 900px) {
+    .ruido-escena { position: absolute; right: max(3vw, calc(50vw - 740px)); bottom: -1.2%; width: min(46vw, 86vh); margin: 0; }
+    .ruido-texto { max-width: 21em; }
+    .ruido h2 { max-width: 9.5em; }
+    .ruido-fijo { min-height: 100svh; padding-block: 90px; }
+  }
+  @media (min-width: 900px) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
+    :global(.js) .ruido { height: 230vh; }
+    :global(.js) .ruido-fijo { position: sticky; top: 0; height: 100vh; }
+  }
+
+  /* HISTORIAS */
+  .historias { background: linear-gradient(180deg, #fff, var(--bruma)); padding-top: clamp(110px, 12vw, 180px); }
+  .historias > :global(.borde) { color: #fff; }
+  .historias h2 { max-width: 12em; }
+  .historias ul { margin-top: clamp(36px, 5vw, 72px); display: grid; gap: 20px; }
+  .historia { position: relative; overflow: hidden; display: grid; border-radius: 28px; isolation: isolate; color: #fff; --texto: #dbe7ee; }
+  .historia::after { content: ''; position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity 0.4s; pointer-events: none; background: radial-gradient(420px at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.2), transparent); }
+  .historia-texto { position: relative; z-index: 2; display: grid; gap: 18px; align-content: end; justify-items: start; padding: 0 clamp(24px, 4vw, 64px) clamp(28px, 4vw, 60px); }
+  .historia-texto .t-2 { font-size: clamp(2.1rem, 4.6vw, 4.6rem); }
+  .historia-texto .t-guia { max-width: 33em; }
+  .historia-pie { margin-top: 8px; display: inline-flex; align-items: center; gap: 9px; font-weight: 640; font-size: 1.1rem; border-bottom: 2px solid currentColor; padding-bottom: 5px; }
+  .historia-pie :global(svg) { width: 20px; height: 20px; transition: transform 0.4s var(--curva); }
+  .historia-arte { position: relative; height: clamp(230px, 62vw, 400px); }
+  .historia-arte :global(.capas) { position: absolute; transition: transform 1s var(--curva); }
+  .historia--salud { background: linear-gradient(155deg, var(--noche), var(--azul) 55%, #356b8d); }
+  .historia--salud :global(.capas) { width: 62%; min-width: 270px; right: -4%; top: 14%; }
+  .historia--salud :global(.rocio) { width: 82%; right: -14%; top: -12%; }
+  .historia--gremios { background: linear-gradient(170deg, var(--naranja), #fdb75a 55%, var(--alba)); color: var(--azul); --texto: #133851; }
+  .historia--gremios :global(.capas) { width: 92%; left: 4%; bottom: 8%; }
+  .historia--gremios :global(.capa-naranja) { filter: brightness(0) invert(1); }
+  .historia--gremios :global(.rocio) { width: 60%; left: 14%; top: -8%; opacity: 0.8; }
+  .historia--eventos { background: linear-gradient(180deg, #2b5c7d, #7fa5b8 45%, #ffd9ae 82%, #fdbb68); color: var(--azul); --texto: #133851; }
+  .historia--eventos .historia-arte :global(.capas) { width: 74%; right: 4%; bottom: 0; }
+  .historia--eventos :global(.rocio) { width: 60%; right: 2%; bottom: -30%; opacity: 0.8; }
+  .historia--empresas { background: linear-gradient(160deg, #fff, var(--alba)); color: var(--azul); --texto: var(--gris); }
+  .historia--empresas :global(.capas) { width: 84%; right: 0; top: 10%; }
+  .historia--empresas :global(.rocio) { width: 74%; right: 0; top: -4%; }
+  .historia--agencias { background: linear-gradient(165deg, var(--noche), #1c4a68 60%, #5f8da6); }
+  .historia--agencias :global(.capas) { width: 86%; right: 0; bottom: -1px; }
+  .historia--agencias :global(.capa-tinta) { filter: brightness(0) invert(1); opacity: 0.95; }
+  .historia--agencias :global(.rocio) { width: 56%; right: -18%; top: -26%; }
   @media (hover: hover) {
-    .tarjeta:hover { background: var(--azul); color: #fff; }
-    .tarjeta:hover p { color: #c6d6e0; }
-    .tarjeta:hover :global(svg) { transform: translate(3px, -3px); color: var(--naranja); }
+    .historia:hover::after { opacity: 1; }
+    .historia:hover .historia-pie :global(svg) { transform: translate(4px, -4px); }
+    .historia--eventos:hover :global(.capas:not(.historia-suelo)) { transform: translate(3%, -7%) rotate(3deg); }
+    .historia--agencias:hover :global(.capa-naranja) { transform: translate(6%, -5%); }
+    .historia :global(.capa-naranja) { transition: transform 1s var(--curva); }
   }
-  @media (min-width: 700px) { .tarjetas { grid-template-columns: repeat(6, 1fr); } .tarjetas li { grid-column: span 3; } .tarjetas li:first-child { grid-column: 1 / -1; } }
-  @media (min-width: 1000px) {
-    .tarjetas li, .tarjetas li:first-child { grid-column: span 2; }
-    .tarjetas li:nth-child(-n + 2) { grid-column: span 3; }
-    .tarjeta { min-height: 280px; }
+  @media (min-width: 900px) {
+    .historia { min-height: min(78vh, 680px); }
+    .historia-arte { position: absolute; inset: 0; height: auto; }
+    .historia-texto { width: 50%; align-content: center; padding-block: 56px; }
+    .historia--salud :global(.capas) { width: 54%; right: -1%; top: 7%; }
+    .historia--salud :global(.rocio) { width: 62%; right: -6%; top: -18%; }
+    .historia--gremios .historia-texto { width: 62%; align-content: start; }
+    .historia--gremios :global(.capas) { width: 88%; left: 6%; bottom: 5%; max-width: calc(78vh * 1.5); }
+    .historia--gremios .historia-arte :global(.capas) { max-width: 860px; left: auto; right: 4%; width: 62%; }
+    .historia--gremios :global(.rocio) { width: 48%; left: auto; right: 12%; top: 4%; }
+    .historia--eventos .historia-arte :global(.capas) { width: auto; height: 96%; right: 4%; }
+    .historia--empresas :global(.capas) { width: auto; height: 88%; right: 4%; top: auto; bottom: 2%; }
+    .historia--empresas :global(.rocio) { width: 50%; right: 2%; top: 2%; }
+    .historia--agencias :global(.capas) { width: 58%; right: 0; }
+    .historia--agencias :global(.rocio) { width: 40%; right: -14%; top: -30%; }
   }
+  @media (min-width: 900px) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
+    .historias li { position: sticky; top: calc(96px + var(--i) * 12px); }
+    .historias ul { gap: 40px; }
+    @supports (animation-timeline: view()) {
+      .historias li:not(:last-child) .historia { animation: atras linear both; animation-timeline: view(); animation-range: exit-crossing 0% exit-crossing 60%; transform-origin: 50% 0; }
+    }
+  }
+  @keyframes atras { to { transform: scale(0.94); } }
 
   /* GEN.ON */
-  .genon-in { display: grid; gap: 56px; }
-  .genon-texto { display: grid; gap: 28px; justify-items: start; align-content: center; }
+  .genon { overflow: clip; color: #fff; --texto: #dbe7ee; --p: 1; background: linear-gradient(180deg, var(--noche), var(--azul) 34%, #3f7797 66%, #f6cd9c 92%, #fdbb68); padding-top: clamp(120px, 13vw, 200px); }
+  .genon > :global(.borde) { color: var(--noche); }
+  .genon-in { display: grid; gap: 26px; justify-items: start; }
+  .genon h2 { max-width: 8.4em; }
+  .genon .t-guia { max-width: 36ch; }
   .nombre { display: flex; align-items: center; gap: 14px; font-weight: 660; font-size: 1.35rem; letter-spacing: -0.03em; }
   .nombre :global(svg) { width: 48px; height: 48px; }
+  .genon-escena { position: relative; z-index: 1; width: 118%; margin: 24px 0 -1.5% -5%; }
+  .genon-escena :global(.rocio) { width: 66%; right: -4%; top: -22%; }
+  .genon-escena :global(.capa-naranja) { transform-origin: 90% 96%; transform: rotate(calc((var(--p) - 0.55) * 13deg)); }
+  @media (min-width: 900px) {
+    .genon-escena { width: 100%; max-width: 1700px; margin: clamp(-460px, -29vw, -240px) auto -1%; }
+    .genon-escena :global(.rocio) { width: 46%; right: 2%; top: -30%; }
+    .genon h2 { max-width: 9em; }
+  }
+
+  /* VENTANAS */
+  .ventanas { padding-block: clamp(72px, 9vw, 140px) clamp(120px, 12vw, 190px); background: linear-gradient(180deg, var(--azul), var(--noche)); }
+  .ventanas-in { display: grid; gap: 56px; }
+  .ventanas-texto { display: grid; gap: 22px; justify-items: start; align-content: center; }
+  .ventanas-texto .t-guia:first-child { font-size: clamp(1.4rem, 2.1vw, 2rem); color: #fff; font-weight: 540; }
+  @media (min-width: 1000px) { .ventanas-in { grid-template-columns: 5fr 6fr; gap: clamp(56px, 7vw, 130px); align-items: center; } }
   .regreso-pares { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 44px); }
-  .regreso svg { width: 100%; height: auto; }
-  .c-vacio { fill: rgba(255, 255, 255, 0.13); }
-  .c-lleno { fill: var(--naranja); }
+  .regreso svg { width: 100%; height: auto; overflow: visible; }
+  .c-vacio { fill: rgba(160, 200, 224, 0.13); }
+  .c-lleno { fill: #ffb04a; filter: drop-shadow(0 0 3px rgba(250, 146, 9, 0.85)); }
   .regreso-cifra { margin-top: 18px; font-weight: 700; font-size: clamp(2.3rem, 4.6vw, 4.4rem); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
   .regreso .t-nota { margin-top: 6px; font-size: 1rem; }
   .regreso figcaption.t-nota { margin-top: 26px; font-size: 0.9rem; max-width: 56ch; }
-  @media (min-width: 1000px) { .genon-in { grid-template-columns: 6fr 5fr; gap: clamp(56px, 7vw, 130px); align-items: center; } }
   @media (prefers-reduced-motion: no-preference) {
-    :global(.js) .c-lleno { opacity: 0; transition: opacity 0.25s calc(0.4s + var(--n) * 45ms); }
+    :global(.js) .c-lleno { opacity: 0; transition: opacity 0.4s calc(0.4s + var(--n) * 60ms); }
     :global(.js) .visto .c-lleno { opacity: 1; }
   }
 
   /* PRODUCTOS */
+  .productos { background: #fff; padding-top: clamp(110px, 12vw, 180px); padding-bottom: clamp(120px, 13vw, 210px); }
+  .productos > :global(.borde) { color: #fff; }
   .productos-cabeza { display: grid; gap: 28px; }
-  @media (min-width: 1000px) { .productos-cabeza { grid-template-columns: 1fr 1fr; gap: 64px; align-items: end; } }
-  .productos-lista { margin-top: clamp(40px, 5vw, 80px); display: grid; border-bottom: 1px solid var(--raya); }
-  .productos-lista li { border-top: 1px solid var(--raya); }
-  .producto { height: 100%; display: grid; grid-template-columns: 64px 1fr; gap: 20px; align-items: center; padding-block: 24px; }
-  .producto > :global(svg) { width: 64px; height: 64px; transition: transform 0.5s var(--curva); }
+  @media (min-width: 1000px) { .productos-cabeza { grid-template-columns: 7fr 5fr; gap: 64px; align-items: end; } }
+  .productos-lista { margin-top: clamp(36px, 5vw, 72px); display: grid; gap: 14px; }
+  .productos-lista li { display: grid; }
+  .producto { overflow: hidden; border-radius: 24px; display: grid; grid-template-columns: 92px 1fr; gap: 20px; align-items: center; padding: 24px; color: #fff; background: linear-gradient(150deg, #235a7c, var(--azul) 55%, var(--noche)); }
+  .producto > * { position: relative; z-index: 1; }
+  .producto > :global(svg) { width: 100%; height: auto; overflow: visible; }
+  .producto p { margin-top: 6px; color: #dbe7ee; text-wrap: pretty; }
   .producto .t-3 { display: flex; align-items: center; gap: 8px; }
   .producto .t-3 :global(svg) { width: 20px; height: 20px; }
-  .producto p { margin-top: 6px; }
-  .productos-lista li:target .t-3 { text-decoration: underline; text-decoration-color: var(--naranja); text-decoration-thickness: 4px; text-underline-offset: 7px; }
-  @media (hover: hover) { .producto:hover > :global(svg) { transform: rotate(-8deg) scale(1.08); } }
-  @media (min-width: 700px) { .productos-lista { grid-template-columns: repeat(2, 1fr); column-gap: clamp(24px, 4vw, 64px); } }
-  @media (min-width: 1100px) {
-    .productos-lista { grid-template-columns: repeat(3, 1fr); }
-    .producto { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-items: start; gap: 28px; padding-block: 34px 44px; }
-    .producto > :global(svg) { width: 92px; height: 92px; }
+  .producto::after { content: ''; position: absolute; inset: 0; opacity: 0; transition: opacity 0.4s; background: radial-gradient(300px at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.24), transparent); }
+  li:nth-child(9n + 1) .producto, li:nth-child(9n + 7) .producto { background: linear-gradient(150deg, #fdb75a, var(--naranja) 60%, #ef8200); color: var(--azul); --detalle: #fff; }
+  li:nth-child(9n + 1) .producto p, li:nth-child(9n + 7) .producto p { color: var(--azul); }
+  li:nth-child(9n + 3) .producto, li:nth-child(9n + 5) .producto, li:nth-child(9n + 8) .producto { background: linear-gradient(150deg, #e3edf2, #cfdfe8); color: var(--azul); }
+  li:nth-child(9n + 3) .producto p, li:nth-child(9n + 5) .producto p, li:nth-child(9n + 8) .producto p { color: #33454f; }
+  .productos-lista li:target .t-3 { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 7px; }
+  @media (hover: hover) {
+    .producto:hover::after { opacity: 1; }
+    .producto:hover :global(.pieza) { transform: translate(calc(var(--sx) * 0.16), calc(var(--sy) * 0.16)) rotate(calc(var(--sg) * 0.3)) !important; transition-delay: 0s !important; }
   }
+  @media (min-width: 700px) {
+    .productos-lista { grid-template-columns: repeat(2, 1fr); }
+    .productos-lista li:last-child { grid-column: 1 / -1; }
+    .producto { grid-template-columns: 1fr; grid-template-rows: 1fr auto; padding: clamp(24px, 2.4vw, 38px); min-height: clamp(330px, 32vw, 470px); }
+    .producto > :global(svg) { width: min(62%, 230px); justify-self: end; align-self: start; }
+    .producto .t-3 { font-size: clamp(1.7rem, 2.4vw, 2.5rem); }
+    .producto p { font-size: 1.1rem; max-width: 26ch; }
+  }
+  @media (min-width: 1000px) { .productos-lista { grid-template-columns: repeat(3, 1fr); } .productos-lista li:last-child { grid-column: auto; } }
 
   /* CASO */
-  .caso { padding-top: 0; }
-  .caso-in { display: grid; gap: 48px; }
-  .caso-texto { display: grid; gap: 28px; align-content: center; }
-  .mesas ul { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(6px, 1.1vw, 18px); }
-  .mesas svg { width: 100%; height: auto; fill: var(--azul); }
-  .mesas .nueva svg { fill: var(--naranja); }
-  .mesas figcaption { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 1rem; }
+  .caso { overflow: clip; color: #fff; --texto: #e4edf2; --p: 1; background: var(--noche); display: grid; }
+  .caso > :global(.borde) { color: var(--noche); }
+  .caso > * { grid-area: 1 / 1; }
+  .caso-foto { position: relative; overflow: hidden; }
+  .caso-foto img { position: absolute; inset: -6% 0; width: 100%; height: 112%; object-fit: cover; object-position: 26% 50%; transform: translateY(calc((0.5 - var(--p)) * 6%)); }
+  .caso-foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, var(--noche) 0, rgba(8, 28, 43, 0.12) 24%, rgba(8, 28, 43, 0.3) 45%, rgba(8, 28, 43, 0.9) 78%, var(--noche)); }
+  .caso-in { display: grid; align-content: end; gap: clamp(24px, 3vw, 44px); min-height: 118svh; padding-block: 56vh clamp(72px, 8vw, 120px); }
+  .caso h2 { max-width: 9.6em; text-shadow: 0 2px 40px rgba(8, 28, 43, 0.7); }
+  .caso-lado { display: grid; gap: 36px; }
+  .caso .t-guia { max-width: 48ch; }
+  .mesas ul { display: flex; flex-wrap: wrap; gap: 9px; max-width: 520px; }
+  .mesas li { width: 36px; height: 36px; border-radius: 50%; display: grid; place-content: center; font-size: 0.85rem; font-weight: 640; background: rgba(219, 232, 240, 0.92); color: var(--azul); }
+  .mesas li.nueva { background: var(--naranja); box-shadow: 0 0 26px rgba(250, 146, 9, 0.75); }
+  .mesas figcaption { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 1rem; }
   .mesas figcaption span { display: inline-flex; align-items: center; gap: 9px; }
-  .mesas figcaption i { width: 13px; height: 13px; border-radius: 50%; background: var(--azul); }
+  .mesas figcaption i { width: 12px; height: 12px; border-radius: 50%; background: #dbe8f0; }
   .mesas figcaption i.nueva { background: var(--naranja); }
-  @media (min-width: 1000px) { .caso-in { grid-template-columns: 5fr 6fr; gap: clamp(56px, 7vw, 130px); align-items: center; } .mesas { order: -1; } .caso-in { grid-template-columns: 6fr 5fr; } }
+  @media (min-width: 1000px) { .caso-lado { grid-template-columns: 6fr 5fr; gap: 72px; align-items: end; } .caso-foto img { object-position: 30% 50%; } }
   @media (prefers-reduced-motion: no-preference) {
-    :global(.js) .mesas .nueva svg { transform: scale(0); transition: transform 0.6s var(--curva) calc(0.7s + (var(--n) - 15) * 110ms); }
-    :global(.js) .mesas.visto .nueva svg { transform: none; }
+    :global(.js) .mesas .nueva { transform: scale(0); transition: transform 0.6s var(--curva) calc(0.6s + (var(--n) - 15) * 130ms); }
+    :global(.js) .mesas.visto .nueva { transform: none; }
   }
 
-  /* CIFRAS */
-  .cifras { padding-top: 0; }
-  .cifras ul { margin-top: clamp(36px, 4.5vw, 72px); display: grid; }
-  .cifras li { display: grid; gap: 14px; align-content: start; padding-block: 26px 34px; border-top: 1px solid var(--raya); }
-  .cifras .t-guia { font-size: 1.15rem; max-width: 26ch; }
-  .cifras .t-nota { margin-top: 10px; }
-  @media (min-width: 900px) { .cifras ul { grid-template-columns: 1.35fr 1.1fr 0.9fr; column-gap: clamp(24px, 3vw, 56px); } .cifras .t-num { font-size: clamp(3.4rem, 7vw, 7.4rem); } }
+  /* CIELO */
+  .cielo { position: relative; overflow: hidden; color: #fff; --texto: #e4edf2; background: linear-gradient(180deg, var(--noche), #0d2a40 40%, #1d4c6b 66%, #6f9db3 86%, #ffd3a0); }
+  .cielo canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cielo-in { position: relative; z-index: 1; display: grid; gap: clamp(26px, 3.4vw, 48px); justify-items: start; padding-block: clamp(80px, 9vw, 140px) 0; }
+  .cielo h2 { max-width: 10em; }
+  .cielo-grande .t-num { display: block; font-size: clamp(4.6rem, 17.5vw, 17.5rem); font-variant-numeric: tabular-nums; }
+  .cielo-grande .t-guia { margin-top: 12px; max-width: 30em; }
+  .cielo ul { display: grid; gap: 22px; }
+  .cielo li { max-width: 27em; }
+  .cielo li strong { display: block; font-size: clamp(2.3rem, 4.4vw, 4rem); line-height: 1; letter-spacing: -0.035em; }
+  .cielo li span { display: block; margin-top: 8px; font-size: 1.08rem; color: var(--texto); }
+  .cielo-escena { position: relative; width: min(66vw, 300px); margin: 8px 6vw 0 auto; }
+  .cielo-escena :global(.capa-tinta) { filter: brightness(0.55); }
+  .cielo-escena :global(.capa-naranja) { filter: drop-shadow(0 0 14px var(--naranja)) drop-shadow(0 0 46px rgba(250, 146, 9, 0.8)); }
+  :global(.no-js) .solo-js { display: none; }
+  @media (min-width: 900px) {
+    .cielo-in { padding-bottom: clamp(150px, 15vw, 240px); }
+    .cielo ul { grid-template-columns: repeat(2, minmax(0, 17em)); gap: 48px; }
+    .cielo-escena { position: absolute; right: max(5vw, calc(50vw - 700px)); bottom: 26px; width: min(30vw, 440px); margin: 0; }
+  }
 
   /* NOSOTROS */
-  .nosotros { padding-top: 0; }
+  .nosotros { background: linear-gradient(180deg, #fff 70%, #fff8ef); padding-block: clamp(110px, 12vw, 180px) clamp(60px, 7vw, 110px); }
+  .nosotros > :global(.borde) { color: #fff; }
   .nosotros-in { display: grid; gap: 36px; }
-  .nosotros-in > div { display: grid; gap: 28px; }
-  .nosotros img { width: min(100%, 560px); height: auto; justify-self: center; }
+  .nosotros-in > div:last-child { display: grid; gap: 28px; }
+  .nosotros-simbolo { position: relative; justify-self: center; width: min(100%, 560px); }
+  .nosotros-simbolo img { position: relative; width: 100%; height: auto; }
+  .nosotros-simbolo :global(.rocio) { width: 104%; left: -2%; top: -4%; opacity: 0.3; }
   @media (min-width: 1000px) { .nosotros-in { grid-template-columns: 5fr 6fr; gap: clamp(48px, 6vw, 110px); align-items: center; } }
 
   /* CIERRE */
-  .cierre .caja { display: grid; gap: clamp(32px, 4vw, 60px); }
-  .cierre h2 { max-width: 11em; }
-  .cierre-lado { display: grid; gap: 30px; }
+  .cierre { position: relative; overflow: hidden; --p: 1; background: linear-gradient(180deg, #fff8ef, #ffe6c6 40%, #ffc985 74%, #fba63a); --tinta: var(--azul); --fondo: #fff; --texto: #24424f; }
+  .cierre-in { position: relative; z-index: 2; display: grid; gap: clamp(24px, 3vw, 40px); justify-items: start; padding-block: clamp(70px, 8vw, 120px) 0; }
+  .cierre h2 { max-width: 8.6em; }
   .cierre-botones { display: flex; flex-wrap: wrap; gap: 12px; }
+  .cierre .boton--linea { box-shadow: inset 0 0 0 1.5px var(--azul); }
+  .cierre-escena { position: relative; z-index: 1; height: 118vw; max-height: 620px; }
+  .cierre { display: flex; flex-direction: column-reverse; }
+  .cierre-escena :global(.rocio) { width: 112vw; max-width: 700px; left: 50%; bottom: -34%; transform: translate(-50%, calc((1 - var(--p)) * 34%)); background: radial-gradient(closest-side, #fffaf0, #ffdca6 34%, #fb9d22 58%, rgba(250, 146, 9, 0.34) 76%, transparent); }
+  .cierre-escena :global(.capas) { position: absolute; height: 62%; left: 50%; bottom: 8px; transform: translateX(-50%); }
+  @media (min-width: 900px) {
+    .cierre { min-height: min(112vh, 1100px); }
+    .cierre-in { padding-bottom: 200px; }
+    .cierre-escena { position: absolute; inset: 0; height: auto; max-height: none; }
+    .cierre-escena :global(.rocio) { width: min(62vw, 105vh); max-width: none; left: auto; right: -3vw; bottom: -20%; transform: translateY(calc((1 - var(--p)) * 30%)); }
+    .cierre-escena :global(.capas) { height: min(48%, 50vh); left: auto; right: calc(min(31vw, 52vh) - 3vw); transform: translateX(50%); bottom: 16px; }
+  }
 </style>
