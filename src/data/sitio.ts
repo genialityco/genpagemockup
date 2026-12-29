@@ -31,21 +31,21 @@ export interface Producto { id: string; nombre: string; que: string; href?: stri
  * Al crear la página, se agrega aquí su dirección y se quita la regla 302 de public/_redirects.
  */
 export const productos: Producto[] = [
-  { id: 'gen-on', nombre: 'Gen.On', que: 'Seguimiento que ayuda a las personas a continuar.' },
-  { id: 'gen-oma', nombre: 'Gen.oma', que: 'El conocimiento de su organización, con IA.' },
-  { id: 'gen-live', nombre: 'Gen.Live', que: 'Transmisiones en vivo con la marca de su organización.' },
-  { id: 'gen-campus', nombre: 'Gen.Campus', que: 'Cursos en línea con la marca de su organización.' },
-  { id: 'gen-posters', nombre: 'Gen.Pósters', que: 'Pósters digitales para congresos y universidades.' },
-  { id: 'magnetic', nombre: 'Magnetic', que: 'Ruedas de negocios y encuentros empresariales.', href: familia.magnetic },
-  { id: 'kinemo', nombre: 'KINEMO', que: 'Experiencias y juegos interactivos para eventos.', href: familia.kinemo },
-  { id: 'gen-lab', nombre: 'Gen.Lab', que: 'Congresos y eventos que la gente quiere vivir.' },
-  { id: 'comunicacion', nombre: 'Comunicación', que: 'Redes, web, diseño y prensa para asociaciones y gremios.' },
+  { id: 'gen-on', nombre: 'Gen.On', que: 'Acompaña a quien empezó algo y está a punto de dejarlo.' },
+  { id: 'gen-oma', nombre: 'Gen.oma', que: 'Reúne lo que su equipo ha aprendido y responde contándole de dónde lo sacó.' },
+  { id: 'gen-live', nombre: 'Gen.Live', que: 'Para vivir juntos un evento, aunque cada quien esté en su ciudad.' },
+  { id: 'gen-campus', nombre: 'Gen.Campus', que: 'Cursos en línea que llevan el nombre de su organización.' },
+  { id: 'gen-posters', nombre: 'Gen.Pósters', que: 'Para que una investigación encuentre quién la lea, en pósters digitales.' },
+  { id: 'magnetic', nombre: 'Magnetic', que: 'Sienta a la misma mesa a personas que tenían que conocerse.', href: familia.magnetic },
+  { id: 'kinemo', nombre: 'KINEMO', que: 'Juegos y experiencias que la gente cuenta cuando llega a la casa.', href: familia.kinemo },
+  { id: 'gen-lab', nombre: 'Gen.Lab', que: 'Congresos y eventos pensados desde quien los va a vivir.' },
+  { id: 'comunicacion', nombre: 'Comunicación', que: 'Redes, web, diseño y prensa para asociaciones y gremios que tienen mucho por contar.' },
 ];
 
 export const soluciones = [
-  { nombre: 'Salud', frase: 'Que el conocimiento médico llegue a tiempo, al colega que lo necesita y al paciente que lo espera.', destino: 'Gen.Health', href: familia.genhealth },
-  { nombre: 'Gremios y cámaras', frase: 'Que la confianza de sus afiliados se convierta en negocios entre ellos.', destino: 'Magnetic', href: familia.magnetic },
-  { nombre: 'Organizadores de eventos', frase: 'Que el día que lleva meses imaginando se parezca a lo que soñó.', destino: 'Gen.Lab', href: '/#gen-lab' },
-  { nombre: 'Empresas', frase: 'Que su público participe, se divierta y se acuerde de su marca.', destino: 'KINEMO', href: familia.kinemo },
-  { nombre: 'Agencias', frase: 'Que la idea que le prometió a su cliente se haga realidad sin quitarle el sueño.', destino: 'KINEMO', href: familia.kinemo },
+  { id: 'salud', nombre: 'Salud', frase: 'Usted sabe cuánto cabe en una consulta de pocos minutos. Queremos que eso que explicó acompañe al paciente hasta la casa, y que le llegue a tiempo al colega que lo necesita.', destino: 'Gen.Health', href: familia.genhealth },
+  { id: 'gremios', nombre: 'Gremios y cámaras', frase: 'Sus afiliados se saludan en cada evento y a veces no saben cuánto podrían hacer juntos. Ya se tienen confianza. Falta sentarlos a conversar.', destino: 'Magnetic', href: familia.magnetic },
+  { id: 'eventos', nombre: 'Organizadores de eventos', frase: 'Lleva meses imaginando ese día y hay noches en que se despierta pensando en un detalle. Nos encantaría ayudarle a que se parezca a lo que soñó.', destino: 'Gen.Lab', href: '/#gen-lab' },
+  { id: 'empresas', nombre: 'Empresas', frase: 'Piense en la última marca que le sacó una sonrisa. Así quisiéramos que se acordaran de la suya: por haber jugado, participado y pasado un buen rato.', destino: 'KINEMO', href: familia.kinemo },
+  { id: 'agencias', nombre: 'Agencias', frase: 'Le contó la idea a su cliente y se le iluminaron los ojos. Ahora hay que hacerla realidad, y para eso cuenta con nosotros.', destino: 'KINEMO', href: familia.kinemo },
 ];

@@ -17,8 +17,8 @@
  * El dibujo se detiene cuando ya está armado y mientras no se ve en pantalla.
  */
 const NARANJA = [250, 146, 9];
-const DURA = 1.25;          /* segundos que tarda cada fragmento en llegar */
-const QUIETO_DESDE = 6.4;   /* a partir de aquí ya no se gasta batería */
+const DURA = 0.95;          /* segundos que tarda cada fragmento en llegar */
+const QUIETO_DESDE = 5.4;   /* a partir de aquí ya no se gasta batería */
 
 const crearAzar = (s) => () => {
   s |= 0; s = (s + 0x6d2b79f5) | 0;
@@ -59,7 +59,7 @@ export function arteVivo(lienzo, opciones) {
   const dedo = { x: 0, y: 0, fuerza: 0, meta: 0, movio: 0 };
   let semilla = opciones.semilla ?? Math.floor(Math.random() * 1e9);
   let W = 0, H = 0, dpr = 1, F = [], sueltas = [], textos = [], tinta, acento, caja, color = '#133851';
-  let reloj = 0, deriva = 0, ultimo = 0, cuadro = 0, visible = true, lista = false;
+  let reloj = 0, deriva = 0, ultimo = 0, cuadro = 0, visible = true, lista = false, lentos = 0, plazo = 0;
 
   /* 0 encima de un texto, 1 lejos de él */
   const despejado = (x, y) => {
@@ -129,10 +129,16 @@ export function arteVivo(lienzo, opciones) {
       return { x: caja.x + an / 2 + s * (an * 0.3 + q * W * 0.42), y: caja.y - al * 0.12 + al * 1.1 * azar(), t: 1.4 + azar() * (azar() < 0.14 ? (chica ? 4.5 : 9) : chica ? 2.4 : 4), f: forma(), g: azar() * 6.28, fase: azar() * 6.28 };
     }).filter((p) => !tapa(p.x, p.y, p.t * 1.4 + 9));
 
+    /* quien quiera acompañar la escena (una luz, una sombra) sabe dónde quedó */
+    zona.arteLista = { ...caja, espejo };
+    zona.dispatchEvent(new CustomEvent('arte-lista', { detail: zona.arteLista }));
+
     reloj = animar && !quieto ? 0 : 99;
-    ultimo = 0; lista = true;
-    if (reloj > QUIETO_DESDE) pintar();
+    ultimo = 0; lentos = 0; lista = true;
+    pintar();
     correr();
+    /* pase lo que pase con la animación, a los pocos segundos la escena está completa */
+    clearTimeout(plazo); if (reloj < 99) plazo = setTimeout(() => { if (reloj < 3) { reloj = 99; pintar(); } }, 4200);
   }
 
   function figura(f, x, y, t, g) {
@@ -145,7 +151,7 @@ export function arteVivo(lienzo, opciones) {
   }
 
   function pintar() {
-    const s = reloj, llena = suave(s - 2.2), hilo = suave((s - 2.9) / 1.3), radio = Math.min(110, W * 0.16), base = () => c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const s = reloj, llena = 0.3 + 0.7 * suave((s - 1.3) / 0.9), hilo = suave((s - 1.9) / 1.2), radio = Math.min(110, W * 0.16), base = () => c.setTransform(dpr, 0, 0, dpr, 0, 0);
     base(); c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, W, H);
 
     if (llena > 0) {
@@ -157,11 +163,11 @@ export function arteVivo(lienzo, opciones) {
         c.globalCompositeOperation = 'destination-out'; c.fillStyle = h; c.fillRect(dedo.x - radio, dedo.y - radio, radio * 2, radio * 2); c.globalCompositeOperation = 'source-over';
       }
     }
-    const seVan = 1 - suave((s - 2.7) / 0.9), naranja = `rgb(${NARANJA})`;
+    const seVan = 1 - suave((s - 1.9) / 0.9), naranja = `rgb(${NARANJA})`;
     if (seVan > 0 || dedo.fuerza > 0.02) for (const p of F) {
       const dx = p.x - dedo.x, dy = p.y - dedo.y, dist = Math.hypot(dx, dy), cerca = dedo.fuerza > 0.02 && dist < radio;
       if (seVan <= 0 && !cerca) continue;
-      const e = suave((s - p.espera * 1.1) / DURA);
+      const e = suave((s - p.espera * 0.8) / DURA);
       let x = p.sx + (p.x - p.sx) * e, y = p.sy + (p.y - p.sy) * e, g = p.g + p.v * (1 - e);
       if (cerca) { const m = (1 - dist / radio) * dedo.fuerza; x += (dx / (dist || 1)) * m * 46; y += (dy / (dist || 1)) * m * 46; g += m * p.v; }
       const a = (cerca ? 1 : seVan) * (e < 1 || cerca ? despejado(x, y) : 1) * Math.min(1, s * 3);
@@ -179,8 +185,10 @@ export function arteVivo(lienzo, opciones) {
 
   function paso(ahora) {
     cuadro = 0;
-    const dt = ultimo ? Math.min(0.05, (ahora - ultimo) / 1000) : 0.016;
+    const real = ultimo ? (ahora - ultimo) / 1000 : 0.016, dt = Math.min(0.25, real);
     ultimo = ahora; reloj += dt;
+    /* si el equipo no alcanza a mover la escena con soltura, se muestra armada de una vez */
+    if (reloj < QUIETO_DESDE) { lentos = real > 0.09 ? lentos + 1 : Math.max(0, lentos - 1); if (lentos > 5) reloj = 99; }
     /* la deriva de lo suelto se va apagando hasta quedar quieta */
     deriva += dt * 0.4 * (1 - suave((reloj - 4) / (QUIETO_DESDE - 4)));
     dedo.fuerza += (dedo.meta - dedo.fuerza) * 0.12;

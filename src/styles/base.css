@@ -9,6 +9,8 @@
   --naranja-letra: #8a5510;   /* naranja para letra pequeña sobre blanco */
   --gris: #4a5661;
   --bruma: #f2f6f8;
+  --noche: #081c2b;          /* el azul, casi apagado: solo para fondos */
+  --alba: #ffe8cc;           /* el naranja, casi blanco: solo para fondos */
 
   --fondo: var(--blanco);
   --tinta: var(--azul);
@@ -95,3 +97,20 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Materia: muro con pintura gastada para lo claro, grano de película para lo oscuro. */
+.muro, .grano { position: relative; }
+.muro::before, .grano::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.muro::before { background: url('../assets/textura/muro.webp') 0 0 / 560px; mask-image: linear-gradient(transparent, #000 220px, #000 calc(100% - 260px), transparent); }
+.grano::before { background: url('../assets/textura/grano.webp') 0 0 / 220px; }
+.muro > .caja, .grano > .caja { position: relative; z-index: 1; }
+
+/* Frases que se encienden al bajar (--p lo pone portada.js) */
+.luz { opacity: clamp(0.24, calc((var(--p, 1) * 1.5 - var(--u)) * 7), 1); }
+
+/* El distintivo se arma: sus piezas llegan sueltas */
+@media (prefers-reduced-motion: no-preference) {
+  .js .arma .pieza { transform-box: fill-box; transform-origin: 50% 50%; transform: translate(var(--sx), var(--sy)) rotate(var(--sg)); opacity: 0; transition: transform 1.1s var(--curva) calc(var(--n) * 45ms + 120ms), opacity 0.5s calc(var(--n) * 45ms + 120ms); }
+  .js .arma.visto .pieza { transform: none; opacity: 1; }
+}
+.boton--azul { background: var(--azul); color: #fff; --tinta: #fff; --fondo: var(--azul); }
