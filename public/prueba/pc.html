@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><meta name="robots" content="noindex"><title>pc</title><body aria-hidden="true" style="margin:0;background:#888;overflow:hidden"><script>
+/* ?a=selector|número  &w=ancho  &hora=  : baja poco a poco hasta ahí, como una persona */
+var q=new URLSearchParams(location.search),f=document.createElement('iframe'),w=+q.get('w')||innerWidth,h=+q.get('h')||innerHeight;
+f.width=w;f.height=h;f.style.cssText='border:0;display:block;margin:auto';f.src=(q.get('p')||'/')+'?semilla='+(q.get('s')||8)+'&hora='+(q.get('hora')||'dia');
+f.onload=()=>{let W=f.contentWindow,d=f.contentDocument,a=q.get('a')||'0',e=isNaN(a)?d.querySelector(a):0;let b=e?e.getBoundingClientRect().top+W.scrollY+(+q.get('mas')||0)*h:+a*h;let y=0;let t=setInterval(()=>{y=Math.min(b,y+h*.45);W.scrollTo({top:y,behavior:'instant'});if(y>=b){clearInterval(t);document.title='alto '+d.documentElement.scrollHeight+' ancho '+d.documentElement.scrollWidth+'/'+W.innerWidth+' y '+Math.round(y)}},70)};
+document.body.append(f)
+</script>
