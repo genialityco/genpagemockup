@@ -130,7 +130,8 @@ export function arteVivo(lienzo, opciones) {
     }).filter((p) => !tapa(p.x, p.y, p.t * 1.4 + 9));
 
     /* quien quiera acompañar la escena (una luz, una sombra) sabe dónde quedó */
-    zona.dispatchEvent(new CustomEvent('arte-lista', { detail: { ...caja, espejo } }));
+    zona.arteLista = { ...caja, espejo };
+    zona.dispatchEvent(new CustomEvent('arte-lista', { detail: zona.arteLista }));
 
     reloj = animar && !quieto ? 0 : 99;
     ultimo = 0; lentos = 0; lista = true;
