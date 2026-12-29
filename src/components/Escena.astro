@@ -33,7 +33,7 @@ const fichas = [['f1', 325, 712, 15, 0.12], ['f2', 422, 712, 9, 0.2], ['f3', 556
         <use href="#t-nina-brazo" class="mece mece--b" style="--o:140px 210px" />
       </g></g>
       <use href="#t-oye-cuerpo" />
-      <g class="mece" style="--o:1060px 325px"><use href="#t-oye-arriba" />
+      <g class="mece" style="--o:1060px 325px"><ellipse class="cara" cx="1034" cy="196" rx="112" ry="98" /><use href="#t-oye-arriba" />
         <g class="cierra"><use href="#t-oye-ojoI" /><use href="#t-oye-ojoD" /></g>
         <g class="abre"><circle cx="987" cy="200" r="16" /><circle cx="1080" cy="174" r="16" /><circle class="brillo" cx="981" cy="194" r="5.5" /><circle class="brillo" cx="1074" cy="168" r="5.5" /></g>
         <use href="#t-oye-boca" class="boca" />
@@ -45,7 +45,7 @@ const fichas = [['f1', 325, 712, 15, 0.12], ['f2', 422, 712, 9, 0.2], ['f3', 556
     {nombre === 'rostro' && <Fragment>
       <use href="#t-oye-cuerpo" />
       <g class="ondas"><path d="M792 128q-52 62-8 128" /><path d="M752 100q-82 92-12 190" /><path d="M712 72q-112 122-16 252" /></g>
-      <g class="mece" style="--o:1060px 325px"><use href="#t-oye-arriba" />
+      <g class="mece" style="--o:1060px 325px"><ellipse class="cara" cx="1034" cy="196" rx="112" ry="98" /><use href="#t-oye-arriba" />
         <g class="cierra"><use href="#t-oye-ojoI" /><use href="#t-oye-ojoD" /></g>
         <g class="abre"><circle cx="987" cy="200" r="16" /><circle cx="1080" cy="174" r="16" /><circle class="brillo" cx="981" cy="194" r="5.5" /><circle class="brillo" cx="1074" cy="168" r="5.5" /></g>
         <use href="#t-oye-boca" class="boca" />
@@ -73,10 +73,9 @@ const fichas = [['f1', 325, 712, 15, 0.12], ['f2', 422, 712, 9, 0.2], ['f3', 556
     </Fragment>}
 
     {nombre === 'cuerda' && <Fragment>
-      <g class="despierta"><circle class="luz-ojo" cx="901" cy="278" r="66" /><circle class="luz-ojo" cx="1079" cy="278" r="66" /></g>
       <use href="#t-sentado-suelo" /><use href="#t-sentado-cuerpo" />
       <use href="#t-sentado-alaI" class="aleta" style="--o:815px 500px;--g:1" /><use href="#t-sentado-alaD" class="aleta" style="--o:1172px 500px;--g:-1" />
-      <g class="cabecea" style="--o:990px 455px"><use href="#t-sentado-antena" class="antena" /><use href="#t-sentado-cabeza" />
+      <g class="cabecea" style="--o:990px 455px"><ellipse class="luz-ojo despierta" cx="990" cy="268" rx="182" ry="112" /><use href="#t-sentado-antena" class="antena" /><use href="#t-sentado-cabeza" />
         <g class="parpadea" style="--o:990px 278px"><g class="mirada"><use href="#t-sentado-ojoI" /><use href="#t-sentado-ojoD" /></g></g></g>
       <use href="#t-llave-t" class="acento gira" style="--o:640px 609px" />
       <use href="#t-da-cuerpo" /><use href="#t-da-cabeza" class="mece" style="--o:345px 250px" /><use href="#t-da-brazo" class="empeno" style="--o:340px 335px" />
@@ -115,7 +114,7 @@ const fichas = [['f1', 325, 712, 15, 0.12], ['f2', 422, 712, 9, 0.2], ['f3', 556
 </div>
 <script>import '@/scripts/escenas.js';</script>
 <style is:global>
-  .escena { position: relative; --acento: var(--naranja); --brillo: #ffe8cc; }
+  .escena { position: relative; color: var(--azul); --acento: var(--naranja); --brillo: #ffe8cc; }
   .escena svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: currentColor; }
   .escena .acento { fill: var(--acento); }
   .escena .linea { fill: none; stroke: var(--acento); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
@@ -123,8 +122,11 @@ const fichas = [['f1', 325, 712, 15, 0.12], ['f2', 422, 712, 9, 0.2], ['f3', 556
   .escena .tinta { stroke: currentColor; stroke-width: 5.5; }
   .escena .brillo { fill: var(--brillo); }
   .escena .hilo-vivo { stroke-width: 10; }
-  .escena--rostro { overflow: hidden; }
+  .escena--rostro { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 16%); }
+  .escena--escucha, .escena--rostro { color: #fff; --cara: #ffce91; --gesto: var(--azul); }
   .escena .ondas path { fill: none; stroke: var(--brillo); stroke-width: 7; stroke-linecap: round; opacity: 0.5; }
+  .escena .cara { fill: var(--cara, none); }
+  .escena :is(.cierra, .abre, .boca) { fill: var(--gesto, currentColor); }
   .escena .luz-ojo { fill: #ffd28f; }
   .escena .estela { fill: none; stroke: currentColor; stroke-width: 4; stroke-dasharray: 0.9 1.5; opacity: 0.5; }
   .escena .vuelo-papel { transform: translate(1199px, 50px) rotate(-35deg); }
@@ -192,7 +194,7 @@ const fichas = [['f1', 325, 712, 15, 0.12], ['f2', 422, 712, 9, 0.2], ['f3', 556
   @keyframes despierta { 0%, 100% { opacity: 0.25; } 50%, 85% { opacity: 1; } }
   @keyframes mirada { 0%, 40%, 100% { transform: translateX(-12px); } 55%, 85% { transform: translate(10px, -4px); } }
   @keyframes antena { 0%, 50% { fill: var(--acento); } 51%, 100% { fill: currentColor; } }
-  @keyframes lanza { 0% { transform: rotate(-34deg); } 7%, 60% { transform: rotate(10deg); } 90%, 100% { transform: rotate(-34deg); } }
+  @keyframes lanza { 0% { transform: rotate(-16deg); } 7%, 60% { transform: rotate(10deg); } 90%, 100% { transform: rotate(-16deg); } }
   @keyframes estela { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -24; } }
   @keyframes papel { 0% { offset-distance: 0%; opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 96%, 100% { offset-distance: 100%; opacity: 0; } }
   @keyframes empuja { from { transform: rotate(3deg); } to { transform: rotate(-3deg); } }
