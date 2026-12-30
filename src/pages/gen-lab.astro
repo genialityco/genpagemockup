@@ -13,6 +13,12 @@ const sillas = [8, 9, 10, 11].flatMap((n, f) => Array.from({ length: n }, (_, i)
   const o = ((f * 11 + i) * 17) % 38, x = 600 + (i - (n - 1) / 2) * (86 + f * 14);
   return { donde: `translate(${x.toFixed(0)} ${80 + f * 106}) scale(${(0.72 + f * 0.16).toFixed(2)})`, t: (0.16 + (o / 38) * 0.66).toFixed(3), calido: o === 37 || o % 9 === 4 };
 }));
+/* El auditorio de ACIS: 14 filas de 40 personas. Las primeras 10 filas son la meta; las otras cuatro, quienes llegaron de más */
+const filas = Array.from({ length: 14 }, (_, f) => {
+  const radio = 424 + f * 31, r = 6.2 + f * 0.36;
+  const d = Array.from({ length: 40 }, (_, i) => { const a = Math.PI * (0.25 + 0.5 * (i / 39)), x = 600 + radio * Math.cos(a), y = radio * Math.sin(a); return `M${(x - r).toFixed(1)} ${y.toFixed(1)}a${r.toFixed(1)} ${r.toFixed(1)} 0 1 1 ${(2 * r).toFixed(1)} 0a${r.toFixed(1)} ${r.toFixed(1)} 0 1 1-${(2 * r).toFixed(1)} 0`; }).join('');
+  return { d, mas: f >= 10, t: (0.1 + f * 0.04 + (f >= 10 ? 0.08 : 0)).toFixed(3) };
+});
 /* El dibujo de la servilleta, trazo por trazo */
 const trazos = [
   'M120 210Q280 120 440 206', 'M120 210V286Q280 220 440 286V206', 'M280 168V118', 'M280 90l9 20 22 2-17 14 6 22-20-12-20 12 6-22-17-14 22-2z',
@@ -45,6 +51,19 @@ const trazos = [
     </svg>
   </Tramo>
 
+  <Tramo id="acis" semilla={28} titulo="Una convocatoria que superó su meta">
+    <Fragment slot="texto">
+      <p class="t-guia" data-ver>En 2019 trabajamos con la Asociación Colombiana de Integración Sensorial, ACIS, en la comunicación de su congreso latinoamericano. Preparamos contenidos para profesionales de la salud, instituciones y familias, y mantuvimos el contacto directo con ellos hasta el evento.</p>
+      <div class="cifras" data-ver><p><strong>560</strong><span>personas asistieron</span></p><p><strong>400</strong><span>era la meta</span></p></div>
+    </Fragment>
+    <figure class="auditorio">
+      <svg viewBox="0 280 1200 566" role="img" aria-label="Un auditorio visto desde arriba con 560 puntos. 400 representan la meta y 160, a las personas que llegaron de más">
+        {filas.map((f) => <path class:list={['fila', { mas: f.mas }]} d={f.d} style={`--t:${f.t}`} />)}
+      </svg>
+      <figcaption class="t-nota"><span><i></i>La meta, 400 personas</span><span><i class="mas"></i>160 personas más</span></figcaption>
+    </figure>
+  </Tramo>
+
   <Tramo semilla={34} al="debajo" piel="alba" titulo="Patrocinadores que aportan al evento"
     texto="Un patrocinio funciona mejor cuando también le sirve al asistente. Pensamos esas propuestas con usted y le ayudamos a presentárselas a sus aliados.">
     <Quienes lista={[
@@ -73,6 +92,12 @@ const trazos = [
   .servilleta .fuerte { stroke: var(--naranja); stroke-width: 6; }
   .sillas { width: 100%; height: auto; min-height: 250px; overflow: visible; fill: rgba(190, 216, 230, 0.34); }
   .sillas .llega-s { fill: #eaf2f6; opacity: clamp(0, calc((var(--p) - var(--t)) * 14), 1); transform: translateY(calc((1 - clamp(0, (var(--p) - var(--t)) * 9, 1)) * -34px)); } .sillas .calido { fill: var(--naranja); }
+  .auditorio { margin: 0; }
+  .auditorio svg { width: 100%; height: auto; overflow: visible; }
+  .auditorio .fila { fill: var(--azul); opacity: clamp(0.08, calc((var(--p) - var(--t)) * 14), 1); transform: translateY(calc((1 - clamp(0, (var(--p) - var(--t)) * 9, 1)) * 26px)); }
+  .auditorio .mas { fill: var(--naranja); }
+  .auditorio figcaption { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin-top: 24px; } .auditorio figcaption span { display: inline-flex; align-items: center; gap: 10px; }
+  .auditorio i { width: 12px; height: 12px; border-radius: 50%; background: var(--azul); } .auditorio i.mas { background: var(--naranja); }
   .acn { margin-top: clamp(36px, 4vw, 60px); border-top: 2px solid var(--azul); padding-top: 24px; max-width: 24em; font-weight: 620; }
   .armar { display: grid; gap: 22px; justify-items: start; }
   .armar fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 12px; width: 100%; } .armar legend { font-weight: 640; margin-bottom: 14px; padding: 0; }
