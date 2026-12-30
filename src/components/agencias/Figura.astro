@@ -1,0 +1,21 @@
+---
+/** Un dibujo pequeño para cada experiencia de KINEMO, con las mismas figuras simples del sitio. */
+interface Props { id: string }
+const { id } = Astro.props;
+---
+<svg class="figura" viewBox="0 0 96 96" aria-hidden="true">
+  {id === 'robot-pintor' && <><path class="n" d="M12 62C16 28 34 20 40 40S52 70 62 46" /><path d="M58 50L64 38L88 12L96 20L72 46Z" /></>}
+  {id === 'photobooth-ia-movil' && <><rect x="26" y="8" width="44" height="66" rx="6" /><circle class="a" cx="48" cy="34" r="12" /><path class="a" d="M28 66C30 50 66 50 68 66Z" /><path d="M42 74H54V90H42Z" /></>}
+  {id === 'photo-wall-interactivo' && <><rect x="4" y="16" width="88" height="62" rx="5" />{[20, 39, 58, 77].map((x, i) => <circle class={i === 2 ? 'a' : 'b'} cx={x} cy={i % 2 ? 56 : 40} r="8.5" />)}</>}
+  {id === 'cara-impresa-en-oblea' && <><circle cx="48" cy="48" r="42" /><circle class="b" cx="48" cy="48" r="33" /><circle cx="37" cy="42" r="4.5" /><circle cx="59" cy="42" r="4.5" /><path class="n" d="M32 56C38 68 58 68 64 56" /></>}
+  {id === 'mininovelas-con-ia' && <><rect x="6" y="36" width="84" height="50" rx="5" /><path d="M6 30L84 8L88 20L10 42Z" /><path class="a" d="M40 48V74L63 61Z" /></>}
+  {id === 'minitejo-con-mecha-digital' && <><path d="M12 34L84 34L92 84H4Z" /><ellipse class="b" cx="48" cy="60" rx="24" ry="12" /><path class="a" d="M48 6L55 26H41ZM20 12L34 26L26 31ZM76 12L62 26L70 31Z" /></>}
+  {id === 'totems-touch' && <><rect x="26" y="4" width="44" height="80" rx="6" /><rect class="b" x="32" y="11" width="32" height="52" /><circle class="a" cx="48" cy="40" r="9" /><path d="M16 84H80V92H16Z" /></>}
+  {id === 'cadena-humana' && <><circle cx="16" cy="38" r="9" /><circle cx="48" cy="38" r="9" /><circle class="a" cx="80" cy="38" r="9" /><path d="M7 88C7 44 25 44 25 60H39C39 44 57 44 57 60H71C71 44 89 44 89 88H71V70H57V88H39V70H25V88Z" /></>}
+  {id === 'arena-de-interacciones' && <><rect x="4" y="6" width="88" height="46" rx="5" /><circle class="a" cx="30" cy="29" r="8" /><rect class="b" x="58" y="21" width="16" height="16" />{[14, 41, 68].map((x) => <rect x={x} y="62" width="15" height="27" rx="3.5" />)}</>}
+  {id === 'medusas-de-luz' && <><path class="a" d="M14 46C14 2 82 2 82 46Z" /><path class="n" d="M24 52C18 66 30 74 24 90M40 52C34 66 46 74 40 90M56 52C50 66 62 74 56 90M72 52C66 66 78 74 72 90" /></>}
+</svg>
+<style>
+  .figura { width: 100%; height: auto; fill: currentColor; overflow: visible; }
+  .a { fill: var(--detalle, var(--naranja)); } .b { fill: var(--claro, #fff3e2); } .n { fill: none; stroke: var(--detalle, var(--naranja)); stroke-width: 5.5; stroke-linecap: round; }
+</style>
