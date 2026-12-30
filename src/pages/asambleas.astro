@@ -1,0 +1,151 @@
+---
+import Flecha from '@/components/Flecha.astro';
+import Producto from '@/layouts/Producto.astro';
+import Charla from '@/components/pagina/Charla.astro';
+import Quienes from '@/components/pagina/Quienes.astro';
+import Tramo from '@/components/pagina/Tramo.astro';
+
+const momentos = [
+  { cuando: 'Al convocar', texto: 'Cada persona recibe la invitación y responde si podrá asistir. Desde ese día ustedes empiezan a saber con cuántas cuentan.' },
+  { cuando: 'Dos semanas antes', texto: 'Le enviamos una explicación corta de cada tema que se va a votar. Si tiene preguntas, las puede hacer de una vez, y ustedes llegan con las respuestas preparadas.' },
+  { cuando: 'La última semana', texto: 'Le recordamos la hora y el lugar. Si no puede ir, le explicamos cómo dejar su poder. Y si la asistencia va baja, ustedes lo saben a tiempo para hacer algo.' },
+  { cuando: 'El día de la asamblea', texto: 'Cada asistente se registra una sola vez y vota desde su celular. El quórum se ve en pantalla, y nuestro equipo está en la sala para ayudar a quien lo necesite.' },
+  { cuando: 'Después', texto: 'Ustedes reciben los resultados de cada votación, listos para el acta. Y quienes no pudieron asistir se enteran de lo que se decidió.' },
+];
+const experiencia = [
+  { que: 'Recibir y registrar', cifra: '1.360', unidad: 'registros', texto: 'En una feria de Fenalco Norte de Santander en Cúcuta atendimos el registro y el ingreso durante tres días, sin interrupciones en la plataforma.' },
+  { que: 'Votar', cifra: '427', unidad: 'médicos', texto: 'Votaron desde pantallas digitales en el congreso de ACHO, sin votos repetidos en una misma sala.' },
+  { que: 'Acompañar con mensajes', cifra: '28,7 %', texto: 'De las personas que habían dejado un curso de la Asociación Colombiana de Endocrinología volvió después de recibir nuestros mensajes. Sin ellos volvió el 2,1 %.' },
+];
+const dias = 42;
+---
+<Producto id="asambleas" viva="puerta" forma="alta" piel="umbral" tono="dia"
+  titulo="Asambleas para asociaciones, gremios y conjuntos residenciales"
+  descripcion="Preparamos su asamblea desde la convocatoria: temas explicados, asistencia, poderes, registro, votación digital y resultados listos para el acta."
+  frase="Una asamblea a la que su gente llega preparada"
+  texto="Acompañamos a asociaciones, gremios y conjuntos residenciales a preparar y realizar su asamblea. Empezamos semanas antes, para que cada persona sepa qué se va a decidir y pueda hacer sus preguntas con tiempo."
+  mensaje="Hola, quiero conversar sobre una asamblea"
+  cierre={{ titulo: 'Conversemos sobre su asamblea', texto: 'Cuéntenos la fecha, cuántas personas se reúnen y qué tema les preocupa más. Con eso le decimos cómo podemos ayudarle y por dónde conviene empezar.' }}
+  preguntas={[
+    { p: '¿Pueden garantizar el quórum?', r: 'No, porque asistir es decisión de cada persona. Lo que hacemos es que todas se enteren a tiempo, entiendan por qué es importante ir y sepan cómo dejar su poder si no pueden. Y ustedes van viendo la asistencia desde antes.' },
+    { p: '¿Los mensajes reemplazan la convocatoria oficial?', r: 'No. La convocatoria se envía como lo piden la ley y sus estatutos o su reglamento. Nuestros mensajes la acompañan.' },
+    { p: '¿Los mensajes les dicen a las personas cómo votar?', r: 'No. Explicamos cada opción por igual y las invitamos a participar.' },
+    { p: '¿Puede ser virtual?', r: 'Puede ser presencial, virtual o combinada, según lo que permitan sus estatutos o su reglamento. En los conjuntos residenciales hay decisiones que la ley no permite tomar en reuniones virtuales, así que conviene revisarlo con su abogado antes de convocar.' },
+    { p: '¿Y quienes no manejan bien el celular?', r: 'Nuestro equipo les ayuda a registrarse y a votar. También hay un respaldo en papel, por si alguien lo prefiere o falla la conexión.' },
+    { p: '¿Con cuánto tiempo debemos hablar?', r: 'Lo ideal es unas seis semanas antes de la asamblea, para preparar los mensajes antes de convocar. Si la suya está más cerca, escríbanos y le decimos con franqueza qué alcanzamos a hacer.' },
+    { p: '¿Qué necesitan de nosotros?', r: 'El orden del día, los documentos que se van a presentar y la lista de personas que autorizaron recibir mensajes. Sus datos se usan solo para la asamblea, como lo pide la Ley 1581 de 2012.' },
+    { p: '¿Cuánto cuesta?', r: 'Depende de cuántas personas se reúnen, de si es presencial o virtual y de qué parte quieren que atendamos. Con esos datos le enviamos una propuesta.' },
+  ]}>
+
+  <Tramo piel="bruma" semilla={13} titulo="La asamblea empieza mucho antes de ese día">
+    <Fragment slot="texto">
+      <p class="t-guia" data-ver>Quien organiza una asamblea casi nunca sabe cuántas personas van a llegar. Los poderes aparecen a última hora y buena parte de la reunión se va en explicar los temas. A veces, cuando por fin se vota, algunos asistentes ya se han tenido que ir.</p>
+      <p class="t-guia" data-ver>Por eso nuestro trabajo empieza con la convocatoria. Así, el día de la reunión queda más tiempo para conversar y decidir.</p>
+    </Fragment>
+    <div class="dias" aria-hidden="true">
+      <p>Al convocar</p>
+      <ol>{Array.from({ length: dias }, (_, i) => <li class={i === 0 ? 'sale' : i === dias - 1 ? 'llega' : undefined} style={`--i:${i}`}></li>)}</ol>
+      <p>El día de la asamblea</p>
+    </div>
+  </Tramo>
+
+  <Tramo piel="azul" semilla={27} class="camino" titulo="Así acompañamos su asamblea"
+    texto="Cada persona recibe la información con calma y por el medio que ya usa, sea WhatsApp, SMS o correo. Mientras tanto, ustedes pueden ver cómo va la asistencia.">
+    <div class="linea" data-linea>
+      <span class="linea-raya" aria-hidden="true"></span>
+      <svg class="linea-sobre" viewBox="0 0 44 32" aria-hidden="true"><rect width="44" height="32" rx="3" /><path d="M2 4l20 14L42 4" /></svg>
+      <ol>{momentos.map((m) => <li><h3>{m.cuando}</h3><p>{m.texto}</p></li>)}</ol>
+    </div>
+  </Tramo>
+
+  <Tramo piel="alba" semilla={36} al="debajo" titulo="Que todos entiendan qué se va a votar"
+    texto="Una persona decide mejor cuando entiende de qué se trata. Con ustedes escribimos una explicación breve de cada punto: qué se propone, qué opciones hay y cuánto cuesta cada una. Todas las opciones se presentan por igual, porque la decisión es de los asistentes.">
+    <figure class="tema">
+      <blockquote class="tema-antes" data-ver><span>Como suele llegar</span><p>Aprobación de cuota extraordinaria para impermeabilización de cubiertas, según cotizaciones anexas.</p></blockquote>
+      <blockquote class="tema-despues" data-ver style="--d:160ms"><span>Como lo contamos</span><p>El techo de la torre 2 tiene filtraciones. Se va a votar si se repara este año con una cuota extraordinaria. Aquí puede ver las tres cotizaciones, cuánto pagaría su apartamento con cada una y qué puede pasar si se decide esperar.</p></blockquote>
+      <figcaption class="t-nota">Ejemplo para mostrar cómo trabajamos.</figcaption>
+    </figure>
+  </Tramo>
+
+  <Tramo piel="cielo" semilla={48} al="inverso" titulo="Las preguntas llegan antes de la reunión"
+    texto="Para esto usamos Gen.On. Cada persona puede contestar la invitación, preguntar lo que no entiende o avisar que no podrá ir. Los mensajes llegan a nombre de su organización, y cuando alguien necesita una respuesta de ustedes, les avisamos.">
+    <a slot="texto" class="boton boton--azul" href="/gen-on/">Conozca Gen.On <Flecha /></a>
+    <Charla nombre="Su conjunto" rotulo="Conversación de ejemplo." mensajes={[
+      { de: 'ellos', texto: 'Hola, don Álvaro. La asamblea es el sábado 13 de marzo a las 9 de la mañana. ¿Podrá acompañarnos?' },
+      { de: 'persona', texto: 'Ese día estoy de viaje.' },
+      { de: 'ellos', texto: 'Gracias por avisarnos. Si quiere, puede darle un poder a alguien de confianza. ¿Le enviamos el formato?' },
+      { de: 'persona', texto: 'Sí, por favor. Y una pregunta: ¿la cuota subiría desde marzo?' },
+      { de: 'ellos', texto: 'Ya le enviamos el formato. Le pasamos su pregunta a la administración y le compartimos la respuesta antes de la asamblea.' },
+    ]} />
+  </Tramo>
+
+  <Tramo semilla={55} al="debajo" titulo="Para organizaciones que toman decisiones entre muchas personas">
+    <Quienes sube lista={[
+      { nombre: 'Asociaciones', texto: 'Los delegados suelen vivir en distintas ciudades y tener poco tiempo. Reciben los informes con anticipación y llegan con sus dudas resueltas.' },
+      { nombre: 'Gremios y cámaras', texto: 'Los afiliados conocen los temas antes de la reunión y entienden cómo los afecta cada decisión.' },
+      { nombre: 'Conjuntos residenciales', texto: 'Cada propietario recibe las cuentas, el presupuesto y los temas por votar, explicados en palabras sencillas.' },
+    ]} />
+    <p class="t-guia tambien" data-ver>También puede servirles a cooperativas y fondos de empleados que se reúnen por delegados.</p>
+  </Tramo>
+
+  <Tramo piel="noche" semilla={61} al="debajo" titulo="Con qué experiencia llegamos"
+    texto="Nuestra primera asamblea será en febrero de 2027. Llegamos a ella después de hacer, en ferias, congresos y cursos, buena parte de lo que una asamblea necesita.">
+    <ul class="experiencia">{experiencia.map((e, i) => (
+      <li data-ver style={`--d:${i * 140}ms`}><h3>{e.que}</h3><p class="experiencia-n">{e.cifra}{e.unidad && <span> {e.unidad}</span>}</p><p>{e.texto}</p></li>
+    ))}</ul>
+  </Tramo>
+</Producto>
+<style>
+  /* Los días que faltan: se llenan al bajar, desde la convocatoria hasta la asamblea */
+  .dias { max-width: 560px; margin-inline: auto; display: grid; gap: 14px; font-weight: 640; }
+  .dias p:last-child { justify-self: end; }
+  .dias ol { display: grid; grid-template-columns: repeat(7, 1fr); gap: clamp(6px, 0.8vw, 11px); }
+  .dias li { position: relative; aspect-ratio: 1; border-radius: 22%; background: #dde7ed; }
+  .dias li::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(150deg, #35708f, var(--azul)); opacity: clamp(0, calc((var(--p) - 0.34) * 100 - var(--i)), 1); }
+  .dias .sale { background: linear-gradient(150deg, #fdb75a, var(--naranja)); }
+  .dias .sale::after { opacity: 1; inset: 26% 16%; border-radius: 8%; background: #fff; clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%); }
+  .dias .llega { background: #fff; box-shadow: inset 0 0 0 3px var(--azul); }
+  .dias .llega::after { inset: 24%; background: var(--naranja); }
+
+  /* La línea de tiempo: paginas.js pone --l (lo recorrido) y marca los momentos que ya llegaron */
+  .linea { --l: 1; --sangria: clamp(56px, 6vw, 92px); --eje: 21px; position: relative; padding-left: var(--sangria); }
+  .linea-raya { position: absolute; left: var(--eje); top: 0; bottom: 0; width: 4px; margin-left: -2px; border-radius: 4px; background: rgba(255, 255, 255, 0.2); overflow: hidden; }
+  .linea-raya::after { content: ''; position: absolute; inset: 0; background: var(--naranja); transform: scaleY(var(--l)); transform-origin: 0 0; }
+  .linea-sobre { position: absolute; z-index: 1; left: var(--eje); top: calc(var(--l) * 100%); width: 44px; height: 32px; margin: -16px 0 0 -22px; overflow: visible; filter: drop-shadow(0 8px 18px rgba(4, 18, 30, 0.45)); }
+  .linea-sobre rect { fill: var(--naranja); }
+  .linea-sobre path { fill: none; stroke: var(--azul); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+  .linea ol { display: grid; gap: clamp(64px, 15vh, 150px); padding-block: 6px clamp(56px, 11vh, 110px); }
+  .linea li { position: relative; display: grid; gap: 14px; }
+  .linea li::before { content: ''; position: absolute; left: calc(var(--eje) - var(--sangria) - 8px); top: 0.6em; width: 16px; height: 16px; border-radius: 4px; background: #fff; box-shadow: 0 0 0 6px #1a4865; }
+  .linea h3 { font-size: clamp(1.9rem, 3.1vw, 3.2rem); line-height: 1.04; letter-spacing: -0.035em; font-weight: 700; text-wrap: balance; }
+  .linea li p { font-size: clamp(1.13rem, 1.35vw, 1.35rem); line-height: 1.48; color: var(--texto); max-width: 40ch; text-wrap: pretty; }
+  @media (min-width: 960px) {
+    :global(.camino .tramo-in) { align-items: start; }
+    :global(.camino .tramo-texto) { position: sticky; top: calc(var(--cabeza) + 7vh); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .linea li > *, .linea li::before { transition: opacity 0.5s, background-color 0.5s, transform 0.6s var(--curva); }
+    :global(.js) .linea li:not(:global(.llego)) > * { opacity: 0.45; transform: translateX(10px); }
+    :global(.js) .linea li:not(:global(.llego))::before { background: #7f9bac; transform: scale(0.75); }
+  }
+
+  .tema { display: grid; gap: 14px; }
+  .tema blockquote { margin: 0; border-radius: 26px; padding: clamp(26px, 3vw, 48px); display: grid; gap: 12px; align-content: start; }
+  .tema span { font-weight: 620; }
+  .tema-antes { background: rgba(255, 255, 255, 0.72); color: var(--gris); }
+  .tema-antes p { font-size: 1.13rem; }
+  .tema-despues { background: linear-gradient(160deg, #235a7c, var(--azul) 60%); color: #fff; box-shadow: 0 30px 70px rgba(138, 85, 16, 0.22); }
+  .tema-despues span { color: #fdb75a; }
+  .tema-despues p { font-size: clamp(1.35rem, 2.1vw, 2.1rem); line-height: 1.24; letter-spacing: -0.025em; font-weight: 620; text-wrap: pretty; }
+  @media (min-width: 900px) { .tema { grid-template-columns: 4fr 8fr; align-items: end; } .tema figcaption { grid-column: 2; } }
+
+  .tambien { margin-top: clamp(28px, 3vw, 48px); }
+
+  .experiencia { display: grid; gap: 44px clamp(28px, 4vw, 72px); }
+  .experiencia li { display: grid; gap: 12px; align-content: start; border-top: 2px solid rgba(255, 255, 255, 0.28); padding-top: 22px; }
+  .experiencia h3 { font-size: 1.15rem; font-weight: 640; letter-spacing: -0.02em; }
+  .experiencia-n { font-size: clamp(3.4rem, 5.6vw, 6rem); line-height: 1; font-weight: 700; letter-spacing: -0.045em; white-space: nowrap; color: #fdb75a; }
+  .experiencia-n span { font-size: 1.5rem; letter-spacing: -0.02em; color: #fff; }
+  .experiencia li > p:last-child { color: var(--texto); font-size: 1.1rem; max-width: 40ch; text-wrap: pretty; }
+  @media (min-width: 900px) { .experiencia { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>

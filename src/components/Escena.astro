@@ -6,13 +6,14 @@
  * Lo que depende de una línea viva (hilos, maraña, bufanda) lo mueve `scripts/escenas.js`.
  * Sin JavaScript, o con menos movimiento, queda el dibujo quieto y completo.
  */
+import puerta from '@/data/puerta.json';
 import { ENREDADO, LIBRE, PORTADA, SUELTO, TENSO, cinta, curva } from '@/scripts/curvas.js';
 /** `caja` cambia el encuadre (viewBox) cuando la escena releva a una imagen con otro margen */
 interface Props { nombre: string; alt?: string; class?: string; caja?: string }
 const { nombre, alt = '', class: clase } = Astro.props;
 const cajas: Record<string, string> = {
   hilo: '0 0 1440 635', escucha: '-100 0 1435 1140', cuidado: '0 0 700 610', latas: '0 0 1530 612', vuelo: '0 0 1070 1064',
-  cuerda: '180 0 1080 963', avion: '0 0 1260 748', domino: '0 0 1620 763', telescopio: '0 0 890 988', bufanda: '0 0 667 988', globos: '0 0 1440 1000',
+  cuerda: '180 0 1080 963', avion: '0 0 1260 748', domino: '0 0 1620 763', telescopio: '0 0 890 988', bufanda: '0 0 667 988', globos: '0 0 1440 1000', puerta: '62 0 826 1034',
 };
 /* Globos de diálogo iguales, para la escena de Comunicación: x, y, tamaño */
 const globos = [[40, 60, 1], [230, 190, 0.8], [20, 330, 0.72], [420, 30, 0.9], [660, 40, 0.62], [1180, 70, 1], [1290, 300, 0.8], [1020, 20, 0.7], [1130, 520, 0.95], [980, 720, 0.7], [1320, 620, 0.66], [180, 520, 0.9], [60, 730, 0.75], [700, 700, 0.66], [800, 860, 0.86], [1210, 830, 0.84]];
@@ -117,6 +118,15 @@ const fichas = [['f1', 325, 712, 15, 0.12], ['f2', 422, 712, 9, 0.2], ['f3', 556
       <g transform="translate(300 -60)"><use href="#t-adios-cuerpo" /><use href="#t-adios-cabeza" class="mece" style="--o:190px 555px" />
         <g class="pesca" style="--o:196px 604px"><use href="#t-adios-brazo" /><path class="linea vara" d="M247 477L520 318" /><g class="globo" style="--i:3"><use href="#t-globo-t" class="acento" transform="translate(575 246) scale(1.05)" /></g><use href="#t-red-t" transform="translate(500 258) scale(1.15)" /></g></g>
     </Fragment>}
+
+    {nombre === 'puerta' && <Fragment>
+      <defs><clipPath id="bajo-la-puerta"><path d="M0 746L1000 989V1100H0Z" /></clipPath></defs>
+      <path d={puerta.piso} fill-rule="evenodd" /><path d={puerta.marco} fill-rule="evenodd" /><path d={puerta.hoja} fill-rule="evenodd" />
+      <g clip-path="url(#bajo-la-puerta)"><path class="acento pasa-sobre" d={puerta.sobre} fill-rule="evenodd" /></g>
+      <path d={puerta.cuerpo} fill-rule="evenodd" />
+      <g transform="translate(262 786) rotate(16) scale(1.15) translate(-186 -478)"><use href="#t-empuja-cabeza" class="mece" style="--o:186px 478px" /></g>
+      <path class="pasa-brazo" d={puerta.brazo} fill-rule="evenodd" style="--o:262px 832px" />
+    </Fragment>}
   </svg>
 </div>
 <script>import '@/scripts/escenas.js';</script>
@@ -146,7 +156,7 @@ const fichas = [['f1', 325, 712, 15, 0.12], ['f2', 422, 712, 9, 0.2], ['f3', 556
   .escena .sola { opacity: 0; }
   .escena .cae { transform-origin: var(--o); transform: rotate(calc(clamp(0, (var(--p, 1) - var(--t)) * 5, 1) * var(--g) * 1deg)); }
   .escena .alza { transform-origin: var(--o); transform: rotate(calc((1 - clamp(0, var(--p, 1) * 1.5 - 0.35, 1)) * var(--g) * 62deg)); }
-  .escena :is(.mece, .ondea, .saluda, .ala, .aleta, .cabecea, .empeno, .gira, .lanza, .empuja, .busca, .titila, .tiembla, .parpadea, .alcanza, .pesca) { transform-origin: var(--o); }
+  .escena :is(.mece, .ondea, .saluda, .ala, .aleta, .cabecea, .empeno, .gira, .lanza, .empuja, .busca, .titila, .tiembla, .parpadea, .alcanza, .pesca, .pasa-brazo) { transform-origin: var(--o); }
 
   @media (prefers-reduced-motion: no-preference) {
     .js .escena--escucha .llega { opacity: 0; }
@@ -182,6 +192,8 @@ const fichas = [['f1', 325, 712, 15, 0.12], ['f2', 422, 712, 9, 0.2], ['f3', 556
     .viva .vuelo-papel { offset-path: path('M1150 70C1330-60 1180-250 960-170S640 120 420 40 120-150-160-120'); transform: none; animation: papel 9s cubic-bezier(0.3, 0.1, 0.6, 1) infinite; }
     .viva .empuja { animation: empuja 1.7s ease-in-out infinite alternate; }
     .viva .tiembla { animation: tiembla 1.9s ease-in-out infinite; }
+    .viva .pasa-sobre { animation: pasa-sobre 7s infinite; }
+    .viva .pasa-brazo { animation: pasa-brazo 7s infinite; }
     .viva .busca { animation: busca 6s ease-in-out infinite alternate; }
     .viva .titila { animation: titila 1.8s ease-in-out infinite alternate; }
     .viva .lejos { animation: lejos 16s ease-in-out infinite alternate; }
@@ -209,6 +221,9 @@ const fichas = [['f1', 325, 712, 15, 0.12], ['f2', 422, 712, 9, 0.2], ['f3', 556
   @keyframes papel { 0% { offset-distance: 0%; opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 96%, 100% { offset-distance: 100%; opacity: 0; } }
   @keyframes empuja { from { transform: rotate(3deg); } to { transform: rotate(-3deg); } }
   @keyframes tiembla { 0%, 100% { transform: rotate(-1deg); } 50% { transform: rotate(2.4deg); } }
+  /* El sobre entra por debajo de la puerta y al rato llega otro */
+  @keyframes pasa-sobre { 0%, 14% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(0.5, 0, 0.6, 1); } 34% { transform: translate(210px, -84px); opacity: 1; } 35%, 56% { transform: translate(210px, -84px); opacity: 0; } 57% { transform: translate(-34px, 14px); opacity: 0; } 66% { transform: translate(-34px, 14px); opacity: 1; animation-timing-function: ease-in-out; } 86%, 100% { transform: none; opacity: 1; } }
+  @keyframes pasa-brazo { 0%, 12% { transform: none; } 20%, 30% { transform: rotate(-4deg); } 50%, 66% { transform: rotate(9deg); animation-timing-function: ease-in-out; } 86%, 100% { transform: none; } }
   @keyframes busca { from { transform: rotate(-3.5deg); } to { transform: rotate(3deg); } }
   @keyframes titila { from { transform: scale(0.9) rotate(-5deg); } to { transform: scale(1.12) rotate(6deg); } }
   @keyframes lejos { from { transform: translate(-60px, 40px); } to { transform: translate(120px, -60px); } }

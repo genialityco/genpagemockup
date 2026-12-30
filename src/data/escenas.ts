@@ -13,6 +13,7 @@ import vuelo from '@/assets/arte/vuelo.webp';
 import latas from '@/assets/arte/latas.webp';
 import bufanda from '@/assets/arte/bufanda.webp';
 import globos from '@/assets/arte/globos.webp';
+import puerta from '@/assets/arte/puerta.webp';
 import type { ImageMetadata } from 'astro';
 
 export type Entrada = 'ruido' | 'fila' | 'giro' | 'ondas' | 'abajo' | 'lejos' | 'arriba' | 'lados' | 'viento' | 'calma';
@@ -29,6 +30,7 @@ export const escenas = {
   magnetic: { imagen: latas, figuras: [2, 2, 7], entrada: 'lados', alt: 'Una niña y un niño conversan con dos latas unidas por un hilo naranja' },
   kinemo: { imagen: bufanda, figuras: [1, 8, 2], entrada: 'viento', alt: 'Una niña abre los brazos y el viento mueve su bufanda naranja' },
   comunicacion: { imagen: globos, figuras: [2, 1, 8], entrada: 'ruido', alt: 'Entre muchos globos de diálogo iguales, un niño alcanza uno naranja con una red' },
+  asambleas: { imagen: puerta, figuras: [8, 1, 2], entrada: 'calma', alt: 'Un niño, de rodillas, pasa un sobre naranja por debajo de una puerta muy grande' },
 } satisfies Record<string, Escena>;
 
 export type EscenaId = keyof typeof escenas;

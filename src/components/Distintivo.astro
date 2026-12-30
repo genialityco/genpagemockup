@@ -15,6 +15,7 @@ const dibujos: Record<string, F[]> = {
   magnetic: [['c', 18, 48, 15], ['c', 78, 48, 15]],
   kinemo: [['t', 16, 66, 14, -12], ['t', 40, 54, 11, 18], ['t', 60, 40, 9, 48], ['t', 80, 24, 8, 80]],
   comunicacion: [...Array.from({ length: 9 }, (_, i): F => ['c', 20 + (i % 3) * 28, 24 + Math.floor(i / 3) * 26, 8.5]).filter((_, i) => i !== 2), ['c', 78, 18, 12]],
+  asambleas: [...Array.from({ length: 6 }, (_, i): F => ['r', 49 + (i % 2) * 27, 19 + Math.floor(i / 2) * 27, 11.5]), ['r', 20, 74, 10, 45]],
 };
 const n = (v: number) => Number(v.toFixed(2));
 const figuras = (dibujos[id] ?? dibujos.geniality).map(([f, x, y, t, g = 0]) => ({

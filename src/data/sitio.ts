@@ -37,6 +37,7 @@ export const productos: Producto[] = [
   { id: 'kinemo', nombre: 'KINEMO', que: 'Juegos y experiencias interactivas para eventos y marcas.', href: familia.kinemo },
   { id: 'gen-lab', nombre: 'Gen.Lab', href: '/gen-lab/', que: 'Le ayuda a lograr un evento al que las personas quieran asistir y que los patrocinadores quieran apoyar.' },
   { id: 'comunicacion', nombre: 'Comunicación', href: '/comunicacion/', que: 'Para que más personas conozcan y valoren el trabajo de su organización, en redes, web y prensa.' },
+  { id: 'asambleas', nombre: 'Asambleas', href: '/asambleas/', que: 'Para que su gente llegue sabiendo qué se va a decidir.' },
 ];
 
 export const soluciones = [
