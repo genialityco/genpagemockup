@@ -1,0 +1,41 @@
+---
+/** Escena de la página de gremios: varias personas sostienen una misma tela, y una de ellas se sube a una caja para alcanzar. */
+import { SALTAN, TELA, gajo, salto } from '@/scripts/entre-todos.js';
+interface Props { t?: number }
+const { t = 1.75 } = Astro.props;
+const gajos = Array.from({ length: TELA.gajos }, (_, i) => gajo(i, t));
+const figuras = SALTAN.map((s) => { const [x, y, g] = salto(s, t); return { f: s[0], r: s[2] as number, donde: `translate(${x} ${y}) rotate(${g})` }; });
+---
+<svg class="entre-todos" viewBox="0 0 1440 700" aria-hidden="true" data-entre-todos>
+  <g class="gente">
+    <!-- 1. saluda hacia la derecha -->
+    <g transform="translate(62 143) scale(.55)"><use href="#t-adios-cuerpo" /><use href="#t-adios-cabeza" class="e-mece" style="--o:190px 555px" /><g transform="translate(196 604) rotate(-20) scale(1.42) translate(-196 -604)"><use href="#t-adios-brazo" /></g></g>
+    <!-- 2. la niña del vestido -->
+    <g transform="translate(352 350) scale(.59)"><path d="M96 186L176 196L206 262L222 338L120 330Z" /><use href="#t-nina-cuerpo" /><g class="e-mece e-mece--b" style="--o:148px 150px"><use href="#t-nina-trenza" class="e-ondea" style="--o:86px 80px" /><use href="#t-nina-cabeza" /></g><g transform="translate(140 210) rotate(-30) scale(1.5) translate(-40 -150)"><use href="#t-alcanza-brazo" /></g></g>
+    <!-- 3. el más pequeño, sobre su caja -->
+    <g transform="translate(640 345) scale(.365)"><use href="#t-adios-cuerpo" y="-390" /><use href="#t-adios-cabeza" y="-390" class="e-mece" style="--o:190px 165px" /><g transform="translate(196 214) rotate(-14) scale(1.3) translate(-196 -604)"><use href="#t-adios-brazo" /></g></g>
+    <path class="caja-m" d="M648 571l134-3 3 117-139 2zM697 571l1 24 34-1 0-24z" fill-rule="evenodd" />
+    <!-- 4. la niña del abrigo -->
+    <g transform="translate(1160 340) scale(-.57 .57)"><g transform="translate(-60 154) scale(.6)"><use href="#t-abrigo-t" /></g><g class="e-mece e-mece--b" style="--o:96px 160px"><g transform="translate(-52 0)"><use href="#t-nina-trenza" class="e-ondea" style="--o:86px 80px" /><use href="#t-nina-cabeza" /></g></g><g transform="translate(126 205) rotate(-30) scale(1.45) translate(-40 -150)"><use href="#t-alcanza-brazo" /></g></g>
+    <!-- 5. el niño del otro extremo -->
+    <g transform="translate(1382 143) scale(-.55 .55)"><use href="#t-adios-cuerpo" /><use href="#t-adios-cabeza" class="e-mece" style="--o:190px 555px" /><g transform="translate(196 604) rotate(-20) scale(1.42) translate(-196 -604)"><use href="#t-adios-brazo" /></g></g>
+  </g>
+  <g class="tela">{gajos.map((d) => <path d={d} />)}</g>
+  <g class="saltan">{figuras.map(({ f, r, donde }) => (
+    <g transform={donde}>
+      {f === 'c' && <circle r={r} />}
+      {f === 'r' && <rect x={-r} y={-r} width={r * 2} height={r * 2} />}
+      {f === 't' && <path d={`M0 ${-r * 1.2}L${r * 1.12} ${r * 0.86}H${-r * 1.12}Z`} />}
+    </g>
+  ))}</g>
+</svg>
+<style is:global>
+  .entre-todos { width: 100%; height: 100%; overflow: visible; fill: currentColor; }
+  .entre-todos .tela { fill: var(--naranja); }
+  .entre-todos :is(.e-mece, .e-ondea) { transform-origin: var(--o); }
+  @media (prefers-reduced-motion: no-preference) {
+    .entre-todos.viva .e-mece { animation: mece 3.4s ease-in-out infinite alternate; }
+    .entre-todos.viva .e-mece--b { animation-duration: 2.7s; animation-delay: -1.2s; }
+    .entre-todos.viva .e-ondea { animation: ondea 2.1s ease-in-out infinite alternate; }
+  }
+</style>

@@ -1,0 +1,406 @@
+---
+/** Página para gremios, asociaciones y cámaras: qué hacemos con ellos, qué resultados hay y qué falta por construir. */
+import Base from '@/layouts/Base.astro';
+import Borde from '@/components/Borde.astro';
+import Distintivo from '@/components/Distintivo.astro';
+import Escena from '@/components/Escena.astro';
+import Flecha from '@/components/Flecha.astro';
+import Rocio from '@/components/Rocio.astro';
+import Tramo from '@/components/pagina/Tramo.astro';
+import Trazos from '@/components/Trazos.astro';
+import EntreTodos from '@/components/gremios/EntreTodos.astro';
+import reunidos from '@/assets/arte/entre-todos.webp';
+import acho from '@/assets/fotos/acho-votando.webp';
+import andicom from '@/assets/fotos/andicom.webp';
+import { familia } from '@/data/sitio';
+
+const titulo = 'Geniality para gremios, asociaciones y cámaras';
+const descripcion = 'Ruedas de negocios, formación, congresos, comunicación y experiencias para gremios, asociaciones y cámaras de comercio, con un equipo que los acompaña.';
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const whatsapp = `https://wa.me/573224387523?text=${encodeURIComponent('Hola, quiero conversar sobre mi gremio o asociación')}`;
+
+const servicios = [
+  { id: 'negocios', figura: 'magnetic', nombre: 'Ruedas de negocios y encuentros', texto: 'Para que sus afiliados se conozcan y encuentren con quién trabajar.', con: 'Magnetic' },
+  { id: 'formacion', figura: 'gen-campus', nombre: 'Formación durante el año', texto: 'Charlas en vivo y cursos en línea con el nombre de su organización.', con: 'Gen.Live y Gen.Campus' },
+  { id: 'congresos', figura: 'gen-lab', nombre: 'Congresos, ferias y asambleas', texto: 'Desde la idea y la convocatoria hasta el día del evento.', con: 'Gen.Lab y Gen.Pósters' },
+  { id: 'comunicacion', figura: 'comunicacion', nombre: 'Comunicación', texto: 'Para que se conozca el trabajo que ustedes hacen.', con: 'Nuestro equipo de Comunicación' },
+  { id: 'experiencias', figura: 'kinemo', nombre: 'Experiencias para sus eventos', texto: 'Actividades que los asistentes disfrutan y que un patrocinador puede apoyar.', con: 'KINEMO' },
+];
+/* Una rueda de negocios de ejemplo: quién ofrece lo que cada empresa busca */
+const buscan = ['Un distribuidor de pintura en la frontera', 'Empaques para alimentos', 'Transporte hacia la costa', 'Uniformes para 80 personas'];
+const ofrecen = ['Confección de dotaciones', 'Una red de ferreterías en Cúcuta', 'Cajas y bolsas de papel', 'Carga entre Bogotá y Barranquilla'];
+const hilos = [1, 2, 3, 0].map((d, o) => ({ d: `M0 ${50 + o * 100}C46 ${50 + o * 100} 54 ${50 + d * 100} 100 ${50 + d * 100}`, t: (0.3 + o * 0.11).toFixed(2) }));
+/* Un año de formación de ejemplo */
+const meses = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+const vivos = [1, 2, 4, 5, 7, 8, 10], enCurso = [1, 2, 3, 6, 7, 8], diplomas = [3, 8];
+const anio = meses.map((m, i) => ({ m, donde: `translate(${(i % 4) * 160} ${Math.floor(i / 4) * 190})`, t: (0.16 + i * 0.045).toFixed(3), vivo: vivos.includes(i), curso: enCurso.includes(i), diploma: diplomas.includes(i) }));
+
+const resultados = [
+  { cifra: '1.360', quien: 'Fenalco Norte de Santander', cuando: 'septiembre de 2026', texto: 'registros de 618 empresas en la 1.ª Feria Binacional de la Construcción y Ferretería, con 226 citas de negocios realizadas.', figura: 'magnetic', con: 'Magnetic' },
+  { cifra: '105.033', quien: 'Colegio Colombiano de Fisioterapeutas', cuando: 'septiembre de 2026', texto: 'visualizaciones de su Instagram en el mes. En septiembre de 2025 habían sido 35.041.', figura: 'comunicacion', con: 'Comunicación' },
+  { cifra: '222.564', quien: 'Asociación Colombiana de Facultades de Medicina', cuando: 'febrero a abril de 2026', texto: 'visualizaciones en Instagram mientras preparaba y realizaba su congreso mundial.', figura: 'comunicacion', con: 'Comunicación' },
+  { cifra: '28,7 %', quien: 'Asociación Colombiana de Endocrinología', cuando: 'noviembre de 2026', texto: 'de quienes habían abandonado un curso volvió después de recibir mensajes de seguimiento. Sin los mensajes volvió el 2,1 %.', figura: 'gen-on', con: 'Gen.On' },
+];
+const proximos = [
+  { figura: 'gen-oma', nombre: 'Un asistente que conoce su gremio', texto: 'Responde con sus normas, circulares y convenios, y muestra de qué documento sale cada respuesta.', con: 'Gen.oma', href: '/gen-oma/', estado: 'Listo para una demostración' },
+  { figura: 'gen-on', nombre: 'Compañía para el nuevo afiliado', texto: 'Mensajes de bienvenida y seguimiento durante el primer año. Ya los usamos para ayudar a las personas a retomar un curso.', con: 'Gen.On', href: '/gen-on/', estado: 'Listo para un primer piloto' },
+  { figura: 'gen-posters', nombre: 'Convocatorias para cada sector', texto: 'Una selección de convocatorias públicas que pueden interesarles a sus afiliados, según lo que hace cada empresa.', estado: 'En desarrollo' },
+  { figura: 'magnetic', nombre: 'Encuentros con otros países', texto: 'Misiones y ruedas virtuales, junto a cámaras binacionales y otras organizaciones que conozcan bien cada mercado.', estado: 'Por construir con aliados' },
+];
+const preguntas = [
+  { p: '¿Podemos empezar con una sola cosa?', r: 'Sí. Puede ser una rueda de negocios, un curso o la comunicación de un congreso. Después de ese primer trabajo, ustedes deciden si quieren continuar.' },
+  { p: '¿Los afiliados verán el nombre de nuestra organización?', r: 'Sí. La rueda de negocios, las transmisiones y los cursos llevan la imagen de su organización, que es a quien los afiliados conocen.' },
+  { p: 'Nuestro equipo es pequeño. ¿Cuánto trabajo nos representa?', r: 'Nosotros preparamos la plataforma, apoyamos la convocatoria y acompañamos el evento, en la sala o a distancia. De ustedes necesitamos el conocimiento de sus afiliados y una persona con quien tomar las decisiones.' },
+  { p: '¿Qué pasa con los datos de los afiliados?', r: 'Cada persona autoriza el uso de sus datos al registrarse, como lo pide la Ley 1581 de 2012.' },
+];
+const datos = [
+  { '@context': 'https://schema.org', '@type': 'Service', name: titulo, description: descripcion, url, areaServed: 'CO', audience: { '@type': 'Audience', audienceType: 'Gremios, asociaciones y cámaras de comercio' }, provider: { '@id': new URL('/#organizacion', Astro.site).href } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: preguntas.map((q) => ({ '@type': 'Question', name: q.p, acceptedAnswer: { '@type': 'Answer', text: q.r } })) },
+];
+---
+<Base titulo={titulo} descripcion={descripcion} datos={datos} viva tono="noche">
+  <Trazos />
+
+  <section class="g-abre grano" data-arte data-apertura>
+    <div class="g-luz" data-luz><Rocio color="#ffb04a" densidad={0.9} /></div>
+    <div class="caja g-abre-in">
+      <h1 class="t-1" data-despejar>Más oportunidades para quienes confían en su gremio</h1>
+      <div class="g-abre-texto" data-despejar>
+        <p class="g-para">Para gremios, asociaciones y cámaras</p>
+        <p class="t-guia">Ganarse la confianza de un sector toma años de trabajo. Ponemos nuestra tecnología y nuestro equipo al servicio de esa labor, para que sus afiliados encuentren con quién hacer negocios, sigan aprendiendo y conozcan todo lo que su organización hace por ellos.</p>
+        <a class="boton" href="#hablemos">Hablemos <Flecha /></a>
+      </div>
+      <canvas class="arte-lienzo" aria-hidden="true"></canvas>
+      <div class="g-relevo" data-arte-relevo aria-hidden="true"><EntreTodos /></div>
+      <div class="g-escena" data-arte-escena><img src={reunidos.src} width={reunidos.width} height={reunidos.height} alt="Cinco niños sostienen entre todos una gran tela naranja que hace saltar un círculo, un triángulo y un cuadrado. El más pequeño se subió a una caja para alcanzarla" decoding="async" /></div>
+    </div>
+  </section>
+
+  <section class="g-indice muro" id="servicios">
+    <Borde semilla={6} />
+    <div class="caja">
+      <div class="g-cabeza">
+        <h2 class="t-2" data-palabras>En qué podemos acompañarlos</h2>
+        <p class="t-guia" data-ver>Estos son los servicios con los que trabajamos para cámaras, gremios y asociaciones. Pueden combinarse, o empezar por el que más les sirva hoy.</p>
+      </div>
+      <ul>{servicios.map((s) => (
+        <li><a href={`#${s.id}`} class="arma" data-ver>
+          <Distintivo id={s.figura} />
+          <span class="g-nombre"><b class="t-3">{s.nombre}</b><span>{s.texto}</span></span>
+          <span class="g-con">{s.con}</span>
+          <svg class="g-baja" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+        </a></li>))}</ul>
+    </div>
+  </section>
+
+  <Tramo id="negocios" piel="azul" semilla={12} al="debajo" titulo="Ruedas de negocios en las que cada reunión tiene un motivo">
+    <Fragment slot="texto">
+      <div class="g-dice" data-ver>
+        <p class="t-guia">Días antes del encuentro, cada empresa cuenta qué busca y qué ofrece. Magnetic le sugiere con quién conversar, y cada persona organiza sus citas desde el celular, sin instalar nada.</p>
+        <p class="t-guia">Ese día, nuestro equipo recibe a los asistentes y los orienta en la sala. Al final, ustedes reciben un informe con las reuniones y los sectores que más se buscaron.</p>
+        <a class="boton" href={familia.magnetic}>Conozca Magnetic <Flecha fuera /></a>
+      </div>
+    </Fragment>
+    <figure class="cruce">
+      <div class="cruce-in">
+        <div><p class="cruce-t">Lo que buscan</p><ul>{buscan.map((b) => <li>{b}</li>)}</ul></div>
+        <svg viewBox="0 0 100 400" preserveAspectRatio="none" aria-hidden="true">{hilos.map((h) => <path d={h.d} pathLength="100" style={`--t:${h.t}`} />)}</svg>
+        <div><p class="cruce-t">Lo que ofrecen</p><ul>{ofrecen.map((b) => <li>{b}</li>)}</ul></div>
+      </div>
+      <figcaption class="t-nota">Ejemplo de lo que las empresas pueden contar antes de una rueda.</figcaption>
+    </figure>
+  </Tramo>
+
+  <Tramo id="formacion" semilla={21} titulo="Formación que continúa durante todo el año">
+    <Fragment slot="texto">
+      <div class="g-dice" data-ver>
+        <p class="t-guia">Con Gen.Live, una charla reúne a afiliados de distintas ciudades, y quien no pudo conectarse encuentra después la grabación. Con Gen.Campus, sus cursos quedan disponibles en un espacio que lleva el nombre de su organización, con evaluaciones y certificados.</p>
+        <p class="t-guia">Cuando alguien deja un curso a medias, Gen.On le escribe para saber cómo va y ayudarle a retomarlo.</p>
+        <p class="g-enlaces"><a class="enlace" href="/gen-live/">Gen.Live</a><a class="enlace" href="/gen-campus/">Gen.Campus</a><a class="enlace" href="/gen-on/">Gen.On</a></p>
+      </div>
+    </Fragment>
+    <figure class="anio">
+      <svg viewBox="0 0 640 560" role="img" aria-label="Ejemplo de un año de formación: charlas en vivo casi todos los meses, dos cursos en línea y dos entregas de certificados">
+        {anio.map((x) => (
+          <g transform={x.donde} style={`--t:${x.t}`}>
+            <rect class="mes" x="5" y="5" width="150" height="170" rx="18" /><text x="24" y="38">{x.m}</text>
+            {x.curso && <rect class="an-curso" x="24" y="136" width="112" height="20" rx="3" />}
+            {x.vivo && <circle class="an-vivo" cx="50" cy="90" r="25" />}
+            {x.diploma && <path class="an-diploma" d="M112 62L138 112H86Z" />}
+          </g>
+        ))}
+      </svg>
+      <figcaption><span><i class="r-vivo"></i>Charla en vivo</span><span><i class="r-curso"></i>Curso en línea</span><span><i class="r-diploma"></i>Certificados</span><small class="t-nota">Ejemplo de un año.</small></figcaption>
+    </figure>
+  </Tramo>
+
+  <section class="g-foto grano" id="congresos" data-avance>
+    <Borde semilla={33} />
+    <div class="g-foto-img"><img src={acho.src} width={acho.width} height={acho.height} alt="Dos asistentes, de espaldas, leen un póster en una pantalla táctil" loading="lazy" decoding="async" /></div>
+    <div class="caja g-foto-in">
+      <h2 class="t-2" data-palabras>Congresos, ferias y asambleas bien acompañados</h2>
+      <div class="g-dice" data-ver>
+        <p class="t-guia">Organizar un encuentro así le exige mucho a un equipo que también atiende el día a día del gremio. Podemos trabajar con ustedes en la idea, la convocatoria, los patrocinadores y la operación, o encargarnos solo de la parte que más les preocupe.</p>
+        <p class="t-guia">En los congresos científicos, los pósters digitales permiten que los asistentes lean cada investigación en pantalla y voten por la que más les gustó.</p>
+        <p class="g-enlaces"><a class="enlace" href="/gen-lab/">Gen.Lab</a><a class="enlace" href="/gen-posters/">Gen.Pósters</a></p>
+        <p class="t-nota">En la foto, los pósters digitales del congreso de ACHO, en noviembre de 2026.</p>
+      </div>
+    </div>
+  </section>
+
+  <Tramo id="comunicacion" piel="naranja" semilla={38} al="inverso" titulo="Que se conozca el trabajo de su gremio">
+    <Fragment slot="texto">
+      <div class="g-dice" data-ver>
+        <p class="t-guia">Una norma que mejoró, una capacitación que llegó a cientos de personas o la defensa de un colega merecen contarse bien. Nuestro equipo de Comunicación investiga, escribe y diseña para redes, sitios web y prensa.</p>
+        <p class="t-guia">También revisamos qué responden los asistentes de inteligencia artificial cuando alguien pregunta por su sector. Nadie puede garantizar esas respuestas, pero sí podemos ayudarles a publicar información clara y actualizada para que los encuentren.</p>
+        <a class="boton boton--azul" href="/comunicacion/">Conozca Comunicación <Flecha /></a>
+      </div>
+    </Fragment>
+    <div class="g-globos"><Escena nombre="globos" alt="Entre muchos globos de diálogo iguales, un niño alcanza uno con una red" /></div>
+  </Tramo>
+
+  <Tramo id="experiencias" semilla={44} titulo="Experiencias que reúnen a los asistentes">
+    <Fragment slot="texto">
+      <div class="g-dice" data-ver>
+        <p class="t-guia">Una foto transformada con inteligencia artificial o un retrato dibujado por un robot son buenos motivos para detenerse y conversar.</p>
+        <p class="t-guia">También les dan a los patrocinadores una manera amable de participar: apoyan un momento que la gente disfruta y, al final, reciben un informe de participación.</p>
+        <a class="boton" href={familia.kinemo}>Conozca KINEMO <Flecha fuera /></a>
+      </div>
+    </Fragment>
+    <figure class="g-andicom" data-ver>
+      <div><img src={andicom.src} width={andicom.width} height={andicom.height} alt="Una visitante, de espaldas, usa su celular frente a la pantalla que alguien lleva en la espalda" loading="lazy" decoding="async" /></div>
+      <figcaption class="t-nota">ANDICOM 2026, en Cartagena. En dos días y medio, las experiencias de dos marcas recibieron 574 registros.</figcaption>
+    </figure>
+  </Tramo>
+
+  <section class="g-logros" id="resultados">
+    <Borde semilla={50} />
+    <div class="caja">
+      <h2 class="t-2 g-logros-t" data-palabras>Resultados de 2026 con gremios, cámaras y asociaciones</h2>
+      <div class="g-rueda">
+        <div class="g-rueda-arte"><Rocio color="#fa9209" densidad={0.7} /><canvas data-rueda="230" data-hilos="477" aria-hidden="true"></canvas></div>
+        <div class="g-dice" data-ver>
+          <h3 class="t-3">Cámara Colombo Venezolana</h3>
+          <p class="t-guia">En octubre, 308 personas de 230 empresas se encontraron en Cúcuta. Pidieron 1.256 reuniones y se agendaron 477. Para atender tanto interés, el evento pasó de 15 a 22 mesas.</p>
+          <p class="t-nota solo-js">En el dibujo, cada punto es una empresa y cada hilo, una reunión agendada. Los cruces son ilustrativos: no muestran quién se reunió con quién.</p>
+        </div>
+      </div>
+      <ul>{resultados.map((r, i) => (
+        <li data-ver style={`--d:${(i % 2) * 120}ms`}>
+          <strong>{r.cifra}</strong><p>{r.texto}</p>
+          <p class="g-quien"><Distintivo id={r.figura} /><span><b>{r.quien}</b>{r.cuando}, con {r.con}</span></p>
+        </li>))}</ul>
+      <a class="enlace g-todos" href="/casos/">Ver todos los casos</a>
+    </div>
+  </section>
+
+  <section class="g-viene muro" id="por-construir">
+    <Borde semilla={58} />
+    <div class="caja">
+      <div class="g-cabeza">
+        <h2 class="t-2" data-palabras>Lo que nos gustaría construir con ustedes</h2>
+        <p class="t-guia" data-ver>Todavía no tenemos estos servicios en funcionamiento con un gremio. Los compartimos porque queremos desarrollarlos junto a organizaciones que conozcan de cerca la necesidad.</p>
+      </div>
+      <ul>{proximos.map((p, i) => (
+        <li class="grano arma" data-ver style={`--d:${(i % 2) * 120}ms`}>
+          <Distintivo id={p.figura} />
+          <div><p class="g-estado">{p.estado}</p><h3 class="t-3">{p.nombre}</h3><p>{p.texto}</p>{p.href && <a class="enlace" href={p.href}>Conozca {p.con}</a>}</div>
+        </li>))}</ul>
+    </div>
+  </section>
+
+  <section class="g-preguntas muro">
+    <Borde semilla={63} />
+    <div class="caja g-preguntas-in">
+      <h2 class="t-2" data-palabras>Preguntas frecuentes</h2>
+      <div>{preguntas.map((q) => <details><summary class="t-3">{q.p}<i aria-hidden="true"></i></summary><p class="t-guia">{q.r}</p></details>)}</div>
+    </div>
+  </section>
+
+  <section class="g-cierre" id="hablemos" data-avance>
+    <Borde semilla={71} />
+    <div class="g-cierre-luz"><Rocio color="#fff1dc" densidad={0.9} /></div>
+    <div class="caja g-cierre-in">
+      <h2 class="t-1" data-palabras>Nos gustaría conocer su organización</h2>
+      <div class="g-dice" data-ver>
+        <p class="t-guia">Cuéntenos en qué momento están y qué quieren lograr con sus afiliados. En una primera conversación podemos revisar juntos por dónde conviene empezar.</p>
+        <div class="g-botones"><a class="boton boton--azul" href={whatsapp} target="_blank" rel="noopener">Escribir por WhatsApp <Flecha fuera /></a><a class="boton boton--linea" href="/contacto/">Contarnos por correo</a></div>
+      </div>
+    </div>
+    <div class="g-cierre-escena" data-avance><Escena nombre="latas" alt="Una niña y un niño conversan con dos latas unidas por un hilo" /></div>
+  </section>
+</Base>
+
+<script>
+  import '@/scripts/portada.js';
+  import '@/scripts/gremios.js';
+  import { arteVivo } from '@/scripts/arte-vivo.js';
+  const zona = document.querySelector<HTMLElement>('.g-abre')!, escenario = zona.querySelector<HTMLElement>('[data-arte-escena]')!;
+  arteVivo(zona.querySelector('.arte-lienzo'), {
+    zona, escenario, imagen: escenario.querySelector('img'), relevo: zona.querySelector('[data-arte-relevo]'), figuras: [3, 3, 5], entrada: 'abajo',
+    despejar: [...document.querySelectorAll('[data-cabeza] a, [data-cabeza] button'), ...zona.querySelectorAll('[data-despejar]')],
+    semilla: Number(new URLSearchParams(location.search).get('semilla')) || undefined,
+  });
+  (window as any).arteListo = true;
+</script>
+
+<style>
+  /* APERTURA: una tela que se sostiene entre todos */
+  .g-abre { position: relative; overflow: hidden; min-height: 100svh; display: grid; color: #fff; --tinta: #fff; --texto: #dbe7ee; padding-block: calc(var(--cabeza) + clamp(16px, 3.4vh, 44px)) clamp(76px, 11vh, 118px); background: linear-gradient(180deg, var(--noche), var(--azul) 42%, #2d6688 78%, #6f9db3); }
+  .g-abre-in { display: grid; grid-template-rows: auto minmax(170px, 1fr) auto; gap: clamp(18px, 3vh, 34px); align-items: end; position: static !important; }
+  .g-abre h1, .g-abre-texto { position: relative; z-index: 1; }
+  .g-abre h1 { justify-self: start; max-width: 16em; font-size: clamp(2.6rem, 5.9vw, 6.6rem); }
+  .g-abre-texto { display: grid; gap: 16px; justify-items: start; grid-row: 3; }
+  .g-para { font-weight: 640; font-size: 1.1rem; color: #ffd08a; }
+  .g-escena { position: relative; grid-row: 2; align-self: stretch; min-height: 0; height: clamp(180px, 50vw, 340px); }
+  .g-escena img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; filter: brightness(0) invert(1); }
+  :global(.js.con-arte) .g-escena img { opacity: 0; }
+  :global(.js) .g-escena img { filter: none; }
+  .arte-lienzo { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; color: #fff; pointer-events: none; }
+  .g-relevo { position: absolute; z-index: 0; color: #fff; opacity: 0; transition: opacity 0.5s; pointer-events: none; }
+  .g-relevo:global(.entra) { opacity: 1; }
+  :global(.no-js) .g-relevo { display: none; }
+  .g-luz { position: absolute; z-index: 0; left: 68%; top: 62%; width: 46vw; aspect-ratio: 1; transform: translate(-50%, -50%); opacity: 0.3; }
+  :global(.js) .g-luz { opacity: 0; transition: opacity 1.6s; }
+  :global(.js) .g-luz:global(.lista) { opacity: 0.5; }
+  .g-luz :global(.rocio) { width: 100%; }
+  /* Aquí la luz va detrás de la tela, no a un lado */
+  .g-abre .g-luz { left: 50% !important; }
+  @media (min-width: 900px) { .g-abre .g-luz { left: 66% !important; } }
+  @media (min-width: 900px) {
+    .g-abre-in { grid-template-columns: minmax(330px, 4fr) 8fr; grid-template-rows: auto minmax(280px, 1fr); column-gap: clamp(24px, 4vw, 72px); }
+    .g-abre h1 { grid-column: 1 / -1; }
+    .g-abre-texto { grid-row: 2; padding-bottom: 8px; }
+    .g-abre-texto .t-guia { font-size: clamp(1.08rem, 1.3vw, 1.35rem); }
+    .g-escena { grid-column: 2; height: 100%; contain: size; }
+  }
+
+  .g-dice { display: grid; gap: 20px; justify-items: start; }
+  .g-enlaces { display: flex; flex-wrap: wrap; gap: 10px 28px; font-weight: 620; font-size: 1.1rem; }
+  .g-cabeza { display: grid; gap: 28px; }
+  .g-cabeza h2 { max-width: 11em; }
+  @media (min-width: 1000px) { .g-cabeza { grid-template-columns: 7fr 5fr; gap: 64px; align-items: end; } }
+
+  /* LOS CINCO SERVICIOS */
+  .g-indice { background: linear-gradient(180deg, #fff, var(--bruma)); padding-block: clamp(90px, 10vw, 160px) clamp(110px, 12vw, 180px); }
+  .g-indice > :global(.borde) { color: #fff; }
+  .g-indice ul { margin-top: clamp(36px, 5vw, 72px); border-top: 2px solid var(--azul); }
+  .g-indice li { border-bottom: 1.5px solid var(--raya); }
+  .g-indice li a { position: relative; display: grid; grid-template-columns: 58px 1fr; gap: 6px 20px; align-items: center; padding-block: 24px; }
+  .g-indice li a::before { content: ''; position: absolute; z-index: -1; inset: 0 calc(var(--margen) * -0.5); border-radius: 22px; background: linear-gradient(100deg, #fdb75a, var(--naranja)); opacity: 0; transition: opacity 0.35s; }
+  .g-indice li a > :global(.distintivo) { width: 100%; height: auto; overflow: visible; grid-row: span 2; }
+  .g-nombre { display: grid; gap: 7px; } .g-nombre > span { color: var(--texto); text-wrap: pretty; }
+  .g-con { grid-column: 2; font-weight: 620; font-size: 0.98rem; }
+  .g-baja { display: none; width: 30px; height: 30px; transition: transform 0.4s var(--curva); }
+  @media (hover: hover) { .g-indice li a:hover { --detalle: #fff; } .g-indice li a:hover::before { opacity: 1; } .g-indice li a:hover .g-nombre > span { color: var(--azul); } .g-indice li a:hover .g-baja { transform: translateY(6px); } }
+  @media (min-width: 900px) {
+    .g-indice li a { grid-template-columns: 92px minmax(0, 1fr) 250px 30px; gap: 36px; padding-block: 30px; }
+    .g-indice li a > :global(.distintivo) { grid-row: auto; }
+    .g-indice .t-3 { font-size: clamp(1.8rem, 2.7vw, 2.8rem); }
+    .g-nombre > span { font-size: 1.15rem; } .g-con { grid-column: auto; font-size: 1.1rem; } .g-baja { display: block; }
+  }
+
+  /* BUSCAN Y OFRECEN */
+  .cruce { width: 100%; }
+  .cruce-in { display: grid; grid-template-columns: minmax(0, 1fr) clamp(34px, 20vw, 340px) minmax(0, 1fr); }
+  .cruce-t { font-weight: 640; height: 44px; font-size: clamp(1rem, 1.5vw, 1.3rem); }
+  .cruce ul { display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); height: clamp(440px, 34vw, 520px); }
+  .cruce li { align-self: center; border-radius: 22px; padding: clamp(12px, 1.6vw, 24px); font-weight: 580; line-height: 1.22; font-size: clamp(0.95rem, 1.6vw, 1.45rem); background: #fff; color: var(--azul); text-wrap: balance; }
+  .cruce-in > div:last-child li { background: linear-gradient(150deg, #fdb75a, var(--naranja)); }
+  .cruce svg { width: 100%; height: clamp(440px, 34vw, 520px); margin-top: 44px; overflow: visible; }
+  .cruce path { fill: none; stroke: var(--naranja); stroke-width: 4; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: clamp(0.12, calc((var(--p) - var(--t)) * 6), 1); }
+  .cruce figcaption { margin-top: 22px; }
+
+  /* UN AÑO */
+  .anio { max-width: 640px; margin-inline: auto; width: 100%; }
+  .anio svg { width: 100%; height: auto; overflow: visible; }
+  .anio .mes { fill: #fff; stroke: rgba(19, 56, 81, 0.16); stroke-width: 2; }
+  .anio text { fill: var(--azul); font-weight: 640; font-size: 23px; font-family: var(--letra); }
+  .anio :is(.an-vivo, .an-curso, .an-diploma) { transform-box: fill-box; transform-origin: 50% 50%; transform: scale(clamp(0, calc((var(--p) - var(--t)) * 7), 1)); }
+  .an-vivo { fill: var(--azul); } .an-curso { fill: #8fb4c8; } .an-diploma { fill: var(--naranja); }
+  .anio figcaption { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; font-weight: 560; }
+  .anio figcaption span { display: inline-flex; align-items: center; gap: 10px; } .anio small { flex-basis: 100%; font-weight: 420; }
+  .anio i { width: 18px; height: 18px; flex: none; } .r-vivo { border-radius: 50%; background: var(--azul); } .r-curso { background: #8fb4c8; border-radius: 3px; } .r-diploma { background: var(--naranja); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
+  /* CONGRESOS */
+  .g-foto { --p: 1; overflow-x: clip; color: #fff; --texto: #e4edf2; background: var(--noche); display: grid; }
+  .g-foto > :global(.borde) { color: var(--noche); }
+  .g-foto-img, .g-foto-in { grid-area: 1 / 1; min-width: 0; }
+  .g-foto-img { position: relative; overflow: hidden; }
+  .g-foto-img img { position: absolute; inset: -6% 0; width: 100%; height: 112%; object-fit: cover; object-position: 50% 30%; transform: translateY(calc((0.5 - var(--p)) * 6%)); }
+  .g-foto-in { display: grid; gap: 28px; align-content: end; padding-block: 60px clamp(90px, 10vw, 150px); }
+  @media (max-width: 899px) {
+    .g-foto-img { height: 66svh; align-self: start; }
+    .g-foto-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, var(--noche) 0, rgba(8, 28, 43, 0) 18%, rgba(8, 28, 43, 0) 50%, var(--noche) 97%); }
+    .g-foto-in { padding-top: 54svh; }
+  }
+  @media (min-width: 900px) {
+    .g-foto-img { position: absolute; inset: 0 0 0 38%; }
+    .g-foto-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--noche) 0, rgba(8, 28, 43, 0.72) 16%, rgba(8, 28, 43, 0) 46%), linear-gradient(180deg, var(--noche), rgba(8, 28, 43, 0) 16%); }
+    .g-foto-in { min-height: 108svh; align-content: center; padding-block: 130px; }
+    .g-foto-in > * { max-width: 40%; min-width: 440px; }
+    .g-foto h2 { font-size: clamp(2.6rem, 4.6vw, 4.8rem); text-shadow: 0 2px 30px rgba(8, 28, 43, 0.6); }
+  }
+
+  /* COMUNICACIÓN Y EXPERIENCIAS */
+  .g-globos :global(.escena) { --acento: #fff; }
+  .g-andicom { max-width: 620px; margin-inline: auto; }
+  .g-andicom div { overflow: hidden; border-radius: 28px; transform: rotate(-1.4deg); box-shadow: 0 34px 80px rgba(19, 56, 81, 0.28); }
+  .g-andicom img { width: 100%; height: auto; aspect-ratio: 1 / 1.06; object-fit: cover; }
+  .g-andicom figcaption { margin-top: 26px; max-width: 46ch; }
+
+  /* RESULTADOS */
+  .g-logros { position: relative; color: #fff; --texto: #dbe7ee; --tinta: #fff; --fondo: var(--azul); --raya: rgba(255, 255, 255, 0.24); background: linear-gradient(180deg, var(--noche), var(--azul)); padding-block: clamp(110px, 12vw, 190px) clamp(120px, 12vw, 190px); }
+  .g-logros > :global(.borde) { color: var(--noche); }
+  .g-logros-t { max-width: 12em; }
+  .g-rueda { display: grid; gap: 40px; align-items: center; margin-top: clamp(40px, 5vw, 80px); }
+  .g-rueda-arte { position: relative; }
+  .g-rueda-arte :global(.rocio) { width: 70%; left: 15%; top: 15%; opacity: 0.3; }
+  .g-rueda-arte > canvas { position: relative; width: 100%; aspect-ratio: 1; max-width: 760px; margin-inline: auto; }
+  :global(.no-js) .g-rueda-arte, :global(.no-js) .solo-js { display: none; }
+  .g-rueda h3 { font-size: clamp(1.8rem, 2.8vw, 2.9rem); }
+  @media (min-width: 900px) { .g-rueda { grid-template-columns: 7fr 5fr; gap: clamp(40px, 6vw, 110px); } }
+  .g-logros ul { margin-top: clamp(64px, 8vw, 130px); display: grid; gap: 48px clamp(32px, 6vw, 110px); }
+  .g-logros li { border-top: 2px solid rgba(255, 255, 255, 0.4); padding-top: 24px; display: grid; gap: 16px; align-content: start; }
+  .g-logros li strong { font-size: clamp(3.4rem, 7.2vw, 7.2rem); line-height: 0.95; letter-spacing: -0.05em; font-weight: 700; color: #ffb657; white-space: nowrap; }
+  .g-logros li > p { font-size: 1.15rem; max-width: 40ch; text-wrap: pretty; color: var(--texto); }
+  .g-logros .g-quien { display: flex; gap: 16px; align-items: center; font-size: 1rem; margin-top: 4px; }
+  .g-quien :global(svg) { width: 46px; height: 46px; flex: none; overflow: visible; color: #fff; } .g-quien b { display: block; color: #fff; font-weight: 640; }
+  @media (min-width: 800px) { .g-logros ul { grid-template-columns: 1fr 1fr; gap: 80px clamp(32px, 6vw, 110px); } }
+  .g-todos { display: inline-block; margin-top: 56px; font-weight: 640; font-size: 1.15rem; }
+
+  /* POR CONSTRUIR */
+  .g-viene { background: linear-gradient(180deg, #fff3e2, #ffe3bf); padding-block: clamp(110px, 12vw, 190px) clamp(120px, 12vw, 190px); }
+  .g-viene > :global(.borde) { color: #fff3e2; }
+  .g-viene ul { margin-top: clamp(36px, 5vw, 72px); display: grid; gap: 16px; }
+  .g-viene li { border-radius: 26px; padding: clamp(24px, 2.6vw, 40px); display: grid; gap: 28px; background: rgba(255, 255, 255, 0.55); box-shadow: inset 0 0 0 2px rgba(19, 56, 81, 0.2); }
+  .g-viene li > * { position: relative; z-index: 1; }
+  .g-viene li > :global(svg) { width: 84px; height: 84px; overflow: visible; }
+  .g-viene li div { display: grid; gap: 12px; justify-items: start; align-content: start; }
+  .g-viene li .t-3 { font-size: clamp(1.6rem, 2.3vw, 2.3rem); }
+  .g-viene li p:not(.g-estado) { font-size: 1.1rem; color: #33454f; max-width: 42ch; text-wrap: pretty; } .g-viene .enlace { font-weight: 620; }
+  .g-estado { border-radius: 99px; padding: 7px 15px; font-weight: 620; font-size: 0.95rem; background: var(--azul); color: #fff; }
+  @media (min-width: 800px) { .g-viene ul { grid-template-columns: 1fr 1fr; } .g-viene li { grid-template-columns: 110px 1fr; } .g-viene li > :global(svg) { width: 110px; height: 110px; } }
+
+  /* PREGUNTAS */
+  .g-preguntas { background: #fff; padding-block: clamp(100px, 11vw, 170px) clamp(120px, 12vw, 190px); }
+  .g-preguntas > :global(.borde) { color: #fff; }
+  .g-preguntas-in { display: grid; gap: clamp(32px, 5vw, 80px); }
+  .g-preguntas details { border-top: 2px solid var(--azul); } .g-preguntas details:last-child { border-bottom: 2px solid var(--azul); }
+  .g-preguntas summary { display: flex; justify-content: space-between; gap: 20px; align-items: center; padding-block: 24px; cursor: pointer; list-style: none; }
+  .g-preguntas summary::-webkit-details-marker { display: none; }
+  .g-preguntas summary i { flex: none; width: 22px; height: 22px; background: linear-gradient(currentColor, currentColor) 50% / 100% 3px no-repeat, linear-gradient(currentColor, currentColor) 50% / 3px 100% no-repeat; transition: transform 0.4s var(--curva); }
+  .g-preguntas details[open] summary i { transform: rotate(135deg); }
+  .g-preguntas details p { padding-bottom: 30px; max-width: 50ch; }
+  @media (min-width: 1000px) { .g-preguntas-in { grid-template-columns: 5fr 7fr; } .g-preguntas h2 { font-size: clamp(2.6rem, 4.2vw, 4.4rem); } }
+
+  /* CIERRE */
+  .g-cierre { position: relative; overflow: clip; overflow-clip-margin: 60px; --p: 1; --tinta: var(--azul); --fondo: #fff; --texto: #133851; background: linear-gradient(180deg, var(--naranja), #fdb75a 60%, #ffd9a6); padding-top: clamp(100px, 12vw, 180px); }
+  .g-cierre > :global(.borde) { color: var(--naranja); }
+  .g-cierre-luz { position: absolute; inset: 0; overflow: hidden; } .g-cierre-luz :global(.rocio) { width: min(110vw, 1000px); left: 50%; bottom: -24%; translate: -50% 0; opacity: 0.85; }
+  .g-cierre-in { position: relative; display: grid; gap: 32px; }
+  .g-cierre h2 { max-width: 9.5em; }
+  .g-botones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; } .g-cierre .boton--linea { box-shadow: inset 0 0 0 1.5px var(--azul); }
+  .g-cierre-escena { position: relative; width: min(92%, 1180px); margin: clamp(48px, 6vw, 90px) auto 0; padding-bottom: 34px; } .g-cierre-escena :global(.escena) { --acento: #fff; }
+  @media (min-width: 1000px) { .g-cierre-in { grid-template-columns: 7fr 5fr; gap: 64px; align-items: end; } }
+</style>
