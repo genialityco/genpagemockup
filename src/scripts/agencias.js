@@ -130,7 +130,9 @@ document.querySelectorAll('[data-muro]').forEach((muro) => {
     botones.forEach((o) => { const si = o === b; o.setAttribute('aria-expanded', String(si)); o.closest('li').classList.toggle('activo', si); });
     if (quieto) quieta();
   };
-  botones.forEach((b) => b.addEventListener('click', () => elegir(b)));
+  /* en el celular el muro queda fijo arriba: si al abrir una opción su título queda tapado, la página baja lo justo para verlo */
+  const destapar = (b) => { if (matchMedia('(min-width: 900px)').matches) return; const falta = b.getBoundingClientRect().top - lienzo.parentElement.getBoundingClientRect().bottom - 12; if (falta < 0) scrollBy({ top: falta, behavior: quieto ? 'auto' : 'smooth' }); };
+  botones.forEach((b) => b.addEventListener('click', () => { elegir(b); setTimeout(destapar, quieto ? 0 : 480, b); }));
   elegir(botones[0]);
   const donde = (e) => { const r = lienzo.getBoundingClientRect(); return [(e.clientX - r.left) / H, (e.clientY - r.top) / H]; };
   if (!quieto) {
