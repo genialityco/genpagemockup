@@ -81,7 +81,7 @@ const datos = [
     <div class="caja">
       <div class="g-cabeza">
         <h2 class="t-2" data-palabras>En qué podemos acompañarlos</h2>
-        <p class="t-guia" data-ver>Estos son los servicios que ya prestamos a cámaras, gremios y asociaciones. Pueden combinarse, o empezar por el que más les sirva hoy.</p>
+        <p class="t-guia" data-ver>Estos son los servicios con los que trabajamos para cámaras, gremios y asociaciones. Pueden combinarse, o empezar por el que más les sirva hoy.</p>
       </div>
       <ul>{servicios.map((s) => (
         <li><a href={`#${s.id}`} class="arma" data-ver>
@@ -169,7 +169,7 @@ const datos = [
     </Fragment>
     <figure class="g-andicom" data-ver>
       <div><img src={andicom.src} width={andicom.width} height={andicom.height} alt="Una visitante, de espaldas, usa su celular frente a la pantalla que alguien lleva en la espalda" loading="lazy" decoding="async" /></div>
-      <figcaption class="t-nota">ANDICOM 2026, en Cartagena. En dos días y medio, 574 personas se registraron para participar en las experiencias de dos marcas.</figcaption>
+      <figcaption class="t-nota">ANDICOM 2026, en Cartagena. En dos días y medio, las experiencias de dos marcas recibieron 574 registros.</figcaption>
     </figure>
   </Tramo>
 
@@ -265,6 +265,9 @@ const datos = [
   :global(.js) .g-luz { opacity: 0; transition: opacity 1.6s; }
   :global(.js) .g-luz:global(.lista) { opacity: 0.5; }
   .g-luz :global(.rocio) { width: 100%; }
+  /* Aquí la luz va detrás de la tela, no a un lado */
+  .g-abre .g-luz { left: 50% !important; }
+  @media (min-width: 900px) { .g-abre .g-luz { left: 66% !important; } }
   @media (min-width: 900px) {
     .g-abre-in { grid-template-columns: minmax(330px, 4fr) 8fr; grid-template-rows: auto minmax(280px, 1fr); column-gap: clamp(24px, 4vw, 72px); }
     .g-abre h1 { grid-column: 1 / -1; }
@@ -333,7 +336,7 @@ const datos = [
     .g-foto-in { padding-top: 54svh; }
   }
   @media (min-width: 900px) {
-    .g-foto-img { margin-left: 38%; }
+    .g-foto-img { position: absolute; inset: 0 0 0 38%; }
     .g-foto-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--noche) 0, rgba(8, 28, 43, 0.72) 16%, rgba(8, 28, 43, 0) 46%), linear-gradient(180deg, var(--noche), rgba(8, 28, 43, 0) 16%); }
     .g-foto-in { min-height: 108svh; align-content: center; padding-block: 130px; }
     .g-foto-in > * { max-width: 40%; min-width: 440px; }
