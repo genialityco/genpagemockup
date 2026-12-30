@@ -35,8 +35,8 @@ export const productos: Producto[] = [
   { id: 'gen-posters', nombre: 'Gen.Pósters', href: '/gen-posters/', que: 'Pósters digitales para que más personas conozcan cada investigación.' },
   { id: 'magnetic', nombre: 'Magnetic', que: 'Encuentros de negocios entre personas que pueden trabajar juntas.', href: familia.magnetic },
   { id: 'kinemo', nombre: 'KINEMO', que: 'Juegos y experiencias interactivas para eventos y marcas.', href: familia.kinemo },
-  { id: 'gen-lab', nombre: 'Gen.Lab', href: '/gen-lab/', que: 'Lo acompaña en la idea, la convocatoria y los patrocinadores de su evento.' },
-  { id: 'comunicacion', nombre: 'Comunicación', href: '/comunicacion/', que: 'Redes, web, diseño y prensa para asociaciones y gremios.' },
+  { id: 'gen-lab', nombre: 'Gen.Lab', href: '/gen-lab/', que: 'Le ayuda a lograr un evento al que las personas quieran asistir y que los patrocinadores quieran apoyar.' },
+  { id: 'comunicacion', nombre: 'Comunicación', href: '/comunicacion/', que: 'Para que más personas conozcan y valoren el trabajo de su organización, en redes, web y prensa.' },
 ];
 
 export const soluciones = [

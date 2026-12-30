@@ -53,7 +53,7 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
         <h2 class="t-2" data-palabras data-despejar>Las cosas importantes necesitan llegar a las personas.</h2>
         <div class="ruido-texto" data-ver data-despejar>
           <p>Una explicación puede ayudar a alguien a cuidarse mejor. Una conversación puede abrir una oportunidad. Una experiencia puede despertar las ganas de participar.</p>
-          <p>Pero nada de eso ocurre por sí solo. A veces hace falta acercar a las personas, abrir una conversación o hacer más fácil dar el siguiente paso. Ahí es donde podemos ayudar.</p>
+          <p>Para que estas cosas sucedan, hay que crear oportunidades para que las personas se encuentren, aprendan y puedan hacer algo nuevo. Eso es lo que buscamos hacer en Geniality.</p>
         </div>
       </div>
     </div>
@@ -63,6 +63,7 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
   <section class="seccion historias muro" id="soluciones">
     <Borde semilla={9} />
     <div class="caja">
+      <p class="rotulo">Soluciones</p>
       <h2 class="t-2" data-palabras>¿Alguna de estas historias le resulta familiar?</h2>
       <ul>
         {soluciones.map((s, i) => (
@@ -89,7 +90,10 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
     <Borde semilla={17} />
     <div class="caja">
       <div class="productos-cabeza">
-        <h2 class="t-2" data-palabras>Lo que hemos creado para que nadie se quede por fuera</h2>
+        <div>
+          <p class="rotulo">Productos</p>
+          <h2 class="t-2" data-palabras>Lo que hemos creado para que nadie se quede por fuera</h2>
+        </div>
         <p class="t-guia" data-ver>Algunos ayudan a enseñar y a compartir conocimiento. Otros, a que las personas se encuentren, participen o continúen lo que empezaron.</p>
       </div>
       <ul class="productos-lista">
@@ -147,7 +151,7 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
       <div class="caso-titulo"><p class="nombre"><Distintivo id="magnetic" /> Magnetic</p>
       <h2 class="t-1" data-palabras>Faltaron mesas, y fue una gran noticia</h2></div>
       <div class="caso-lado">
-        <p class="t-guia" data-ver>En octubre, la Cámara Colombo Venezolana reunió en Cúcuta a 308 personas de 230 empresas. Para esos dos días se pidieron 1.256 reuniones, y las 15 mesas del comienzo no alcanzaron. Fue necesario llegar a 22 para que más personas pudieran reunirse.</p>
+        <p class="t-guia" data-ver>En octubre, la Cámara Colombo Venezolana reunió en Cúcuta a 308 personas de 230 empresas. Los participantes solicitaron 1.256 reuniones para esos dos días, y las 15 mesas del comienzo no alcanzaron. Fue necesario llegar a 22 para que más personas pudieran reunirse.</p>
         <figure class="mesas" data-ver>
           <ul aria-hidden="true">{Array.from({ length: 22 }, (_, i) => <li class:list={{ nueva: i >= 15 }} style={`--n:${i}`}>{i + 1}</li>)}</ul>
           <figcaption class="t-nota"><span><i></i>Las 15 mesas del comienzo</span><span><i class="nueva"></i>Las 7 que se agregaron</span></figcaption>
@@ -162,12 +166,12 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
     <div class="caja cielo-in">
       <h2 class="t-2" data-palabras data-despejar>Mire cuánta gente se encontró en 2026</h2>
       <div class="cielo-grande" data-despejar>
-        <strong class="t-num"><span class="solo-lector">36.109</span><span data-cuenta aria-hidden="true">36.109</span></strong>
+        <strong class="t-num"><span data-cuenta>36.109</span></strong>
         <p class="t-guia">asistencias en vivo a eventos transmitidos con Gen.Live. <span class="solo-js">Cada luz de este cielo representa una.</span></p>
       </div>
       <ul>
         <li data-despejar><strong>5.048</strong> <span>solicitudes de reunión en diez encuentros con Magnetic.</span></li>
-        <li data-despejar><strong>259</strong> <span>investigaciones en los pósters digitales del congreso de ACHO.</span></li>
+        <li data-despejar><strong>259</strong> <span>trabajos de investigación presentados en pósters digitales en el congreso de ACHO.</span></li>
       </ul>
       <p class="t-nota" data-despejar>Cifras de 2026. Las de Gen.Live van hasta el 18 de noviembre.</p>
       <a class="boton" href="/casos/" data-despejar>Conozca más casos <Flecha /></a>
@@ -193,9 +197,9 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
   <section class="cierre" id="hablemos" data-avance>
     <div class="cierre-escena"><Rocio densidad={1.1} goteo={5} /><Escena nombre="bufanda" alt="Una niña abre los brazos y vuelve la cara hacia un sol enorme. El viento le mueve la bufanda" /></div>
     <div class="caja cierre-in">
-      <h2 class="t-1" data-palabras>¿Qué le gustaría hacer posible para su gente?</h2>
-      <p class="t-guia" data-ver>En Geniality creemos que siempre hay nuevas posibilidades para aprender, conectar, compartir conocimiento y hacer las cosas de una manera diferente.</p>
-      <p class="t-guia" data-ver>Cuéntenos qué quiere lograr en su organización y qué le gustaría que las personas pudieran hacer. Nos gustaría conocer su contexto y conversar sobre cómo podemos ayudarle a hacerlo posible.</p>
+      <h2 class="t-1" data-palabras>¿Qué le gustaría hacer posible?</h2>
+      <p class="t-guia" data-ver>Cada organización tiene oportunidades para que sus personas aprendan, compartan conocimiento, se conecten y desarrollen nuevas capacidades.</p>
+      <p class="t-guia" data-ver>Cuéntenos qué le gustaría impulsar en su organización. Nos gustaría conocer sus objetivos y explorar juntos cómo llevar esas ideas a la realidad.</p>
       <div class="cierre-botones" data-ver>
         <a class="boton boton--azul" href={sitio.whatsappHref} target="_blank" rel="noopener">Escribir por WhatsApp <Flecha fuera /></a>
         <a class="boton boton--linea" href={`mailto:${sitio.correo}`}>{sitio.correo}</a>
@@ -254,6 +258,9 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
   /* HISTORIAS */
   .historias { background: linear-gradient(180deg, #fff, var(--bruma)); padding-top: clamp(110px, 12vw, 180px); }
   .historias > :global(.borde) { color: #fff; }
+  /* El nombre de la sección, para saber en qué parte de la página se está */
+  .rotulo { display: flex; align-items: center; gap: 12px; margin-bottom: clamp(14px, 1.4vw, 20px); font-size: clamp(1.1rem, 1.35vw, 1.35rem); font-weight: 640; letter-spacing: -0.02em; color: var(--azul); }
+  .rotulo::before { content: ''; width: 0.62em; height: 0.62em; background: var(--naranja); }
   .historias h2 { max-width: 12em; }
   .historias ul { margin-top: clamp(36px, 5vw, 72px); display: grid; gap: 20px; }
   .historia { position: relative; overflow: hidden; display: grid; border-radius: 28px; isolation: isolate; color: #fff; --texto: #dbe7ee; }
