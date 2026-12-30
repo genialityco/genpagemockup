@@ -88,16 +88,16 @@ const MODOS = {
     const antes = e.f; e.f += dt * (m ? 1.75 : 1.15); if (Math.floor(e.f) !== Math.floor(antes)) e.ondas.push(t);
     e.ondas = e.ondas.filter((o) => t - o < 2.4);
     const u = e.f % 1, golpe = Math.exp(-((u - 0.06) ** 2) / 0.0022) + 0.6 * Math.exp(-((u - 0.26) ** 2) / 0.0032), g = 0.235 * (1 + golpe * 0.17);
-    return (x, y) => { const p = Math.abs(x - a / 2) / g, q = (0.52 - y) / g, h = p * p + (1.18 * q - 0.78 * Math.sqrt(p)) ** 2 - 1; if (h < 0) return 0.62 + golpe * 0.38; const d = Math.hypot(x - a / 2, y - 0.5); let v = 0; for (const o of e.ondas) v = Math.max(v, entre(1 - Math.abs(d - 0.22 - (t - o) * 0.36) / 0.035) * entre(1 - (t - o) / 2.4) * 0.6); return v; };
+    return (x, y) => { const p = Math.abs(x - a / 2) / g, q = (0.52 - y) / g, dentro = Math.hypot(p - 0.53, q - 0.35) < 0.56 || (p < 0.88 * (q + 1.1) && (q < 0 || (q < 0.35 && p < 0.53))); if (dentro) return 0.62 + golpe * 0.38; const d = Math.hypot(x - a / 2, y - 0.5); let v = 0; for (const o of e.ondas) v = Math.max(v, entre(1 - Math.abs(d - 0.22 - (t - o) * 0.36) / 0.035) * entre(1 - (t - o) / 2.4) * 0.6); return v; };
   } },
   cuerpo: { estado: () => ({ x: null, b: 0 }), paso: (e, { t, dt, a, m }) => {
     e.x ??= a / 2; const k = 1 - Math.exp(-dt * 6), tx = m ? entre(m[0], 0.3, a - 0.3) : a * (0.5 + Math.sin(t * 0.6) * 0.16), tb = m ? entre(1 - m[1]) * 2.3 - 0.75 : Math.sin(t * 1.7) * 0.95 + 0.35;
     e.x += (tx - e.x) * k; e.b += (tb - e.b) * k;
     const s = Math.sin(t * 3.4) * 0.02, X = e.x, partes = [];
     const cuello = [X + s, 0.33], cadera = [X - s, 0.6];
-    partes.push([...cuello, ...cadera, 0.062], [cadera[0], 0.6, X - 0.085 - s, 0.79, 0.036], [X - 0.085 - s, 0.79, X - 0.1, 0.97, 0.03], [cadera[0], 0.6, X + 0.085 - s, 0.79, 0.036], [X + 0.085 - s, 0.79, X + 0.1, 0.97, 0.03]);
-    for (const l of [-1, 1]) { const g = e.b + (l > 0 ? 0 : Math.sin(t * 2.3) * 0.12), cx = cuello[0] + l * (0.05 + Math.cos(g * 0.8) * 0.13), cy = 0.35 - Math.sin(g * 0.8) * 0.13; partes.push([cuello[0] + l * 0.05, 0.35, cx, cy, 0.031], [cx, cy, cx + l * Math.cos(g * 1.35) * 0.13, cy - Math.sin(g * 1.35) * 0.13, 0.027]); }
-    return (x, y) => { let d = Math.hypot(x - cuello[0] - s, y - 0.2) - 0.068; for (const p of partes) d = Math.min(d, segmento(x, y, p[0], p[1], p[2], p[3]) - p[4]); return d < 0 ? 1 : 0.35 * entre(1 - d / 0.11); };
+    partes.push([...cuello, ...cadera, 0.062], [cadera[0], 0.6, X - 0.1 - s, 0.79, 0.036], [X - 0.1 - s, 0.79, X - 0.15, 0.97, 0.03], [cadera[0], 0.6, X + 0.1 - s, 0.79, 0.036], [X + 0.1 - s, 0.79, X + 0.15, 0.97, 0.03]);
+    for (const l of [-1, 1]) { const g = e.b + (l > 0 ? 0 : Math.sin(t * 2.3) * 0.12), cx = cuello[0] + l * (0.05 + Math.cos(g * 0.8) * 0.13), cy = 0.35 - Math.sin(g * 0.8) * 0.13; partes.push([cuello[0] + l * 0.05, 0.35, cx, cy, 0.031], [cx, cy, cx + l * Math.cos(g * 1.2 + 0.55) * 0.13, cy - Math.sin(g * 1.2 + 0.55) * 0.13, 0.027]); }
+    return (x, y) => { let d = Math.hypot(x - cuello[0] - s, y - 0.16) - 0.062; for (const p of partes) d = Math.min(d, segmento(x, y, p[0], p[1], p[2], p[3]) - p[4]); return d < 0 ? 1 : 0.35 * entre(1 - d / 0.11); };
   } },
   celular: { estado: () => ({ l: [], falta: 0 }), paso: (e, { t, dt, a, toques }) => {
     e.falta -= dt; const suma = (x, y) => e.l.push({ x, y, t, r: 0.06 + Math.random() * 0.045, f: Math.floor(Math.random() * 3) });
