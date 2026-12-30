@@ -14,8 +14,8 @@ import afiche from '@/assets/fotos/afiche-frontera.webp';
 import amanece from '@/assets/fotos/ventanas.webp';
 import { productos, sitio, soluciones } from '@/data/sitio';
 
-const titulo = 'Geniality: tecnología y comunicación para las personas';
-const descripcion = 'Ayudamos a asociaciones, gremios, empresas y clínicas a que su gente aprenda, se encuentre, participe y siga adelante. Conozca Gen.On y Gen.oma.';
+const titulo = 'Geniality: tecnología, comunicación y experiencias en Colombia';
+const descripcion = 'Tecnología y comunicación para crear experiencias, conectar personas y compartir conocimiento. Soluciones para salud, gremios, empresas, agencias y eventos.';
 const datos = [{
   '@context': 'https://schema.org', '@type': 'WebSite', name: sitio.nombre, url: new URL('/', Astro.site).href,
   inLanguage: 'es-CO', publisher: { '@id': new URL('/#organizacion', Astro.site).href },
@@ -36,8 +36,8 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
     <div class="caja portada-in">
       <h1 class="t-1" data-despejar>Ampliar lo que las personas pueden hacer</h1>
       <div class="portada-texto" data-despejar>
-        <p class="t-guia">Detrás de muchas cosas que logramos hay alguien que nos enseñó, nos escuchó, nos conectó con otros o nos ayudó a descubrir algo nuevo.</p>
-        <p class="portada-que">En Geniality combinamos ciencia, ingeniería y comunicación para crear tecnología y experiencias que hacen posibles más encuentros, más aprendizajes y nuevas formas de hacer las cosas.</p>
+        <p class="t-guia">En Geniality diseñamos tecnología, comunicación y experiencias para que las organizaciones conecten personas, compartan conocimiento y conviertan sus ideas en acciones.</p>
+        <p class="portada-que">Integramos ciencia, ingeniería y comunicación para crear soluciones que facilitan aprender, participar, relacionarse y avanzar.</p>
         <a class="boton" href="#hablemos">Hablemos <Flecha /></a>
       </div>
       <ArteVivo escena="geniality" viva="hilo" class="portada-arte" />
@@ -51,10 +51,10 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
       <canvas data-ruido aria-hidden="true"></canvas>
       <div class="ruido-escena"><Rocio color="#ffd7a3" densidad={0.7} /><Escena nombre="escucha" alt="Un niño escucha con los ojos cerrados por una lata unida a un hilo. Al otro lado llega una niña que toma la otra lata y le habla" /></div>
       <div class="caja ruido-in">
-        <h2 class="t-2" data-palabras data-despejar>Las cosas importantes necesitan llegar a las personas.</h2>
+        <h2 class="t-2" data-palabras data-despejar>Comunicación y tecnología que llegan a las personas</h2>
         <div class="ruido-texto" data-ver data-despejar>
-          <p>Una explicación puede ayudar a alguien a cuidarse mejor. Una conversación puede abrir una oportunidad. Una experiencia puede despertar las ganas de participar.</p>
-          <p>Para que estas cosas sucedan, hay que crear oportunidades para que las personas se encuentren, aprendan y puedan hacer algo nuevo. Eso es lo que buscamos hacer en Geniality.</p>
+          <p>Una explicación puede ayudar a una persona a cuidar su salud. Una conversación puede abrir una oportunidad de negocio. Una experiencia puede motivar la participación.</p>
+          <p>En Geniality diseñamos soluciones para que el conocimiento llegue, las conexiones ocurran y las personas puedan dar el siguiente paso.</p>
         </div>
       </div>
     </div>
@@ -65,7 +65,11 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
     <Borde semilla={9} />
     <div class="caja">
       <p class="rotulo">Soluciones</p>
-      <h2 class="t-2" data-palabras>¿Alguna de estas historias le resulta familiar?</h2>
+      <h2 class="t-2" data-palabras>Soluciones pensadas para organizaciones como la suya</h2>
+      <div class="historias-intro" data-ver>
+        <p class="t-guia">Cada organización tiene retos distintos. En Geniality combinamos tecnología, comunicación y diseño de experiencias para responder a las necesidades de cinco sectores.</p>
+        <p>Soluciones para salud, gremios y asociaciones, empresas, agencias y organizadores de eventos.</p>
+      </div>
       <ul>
         {soluciones.map((s, i) => (
           <li style={`--i:${i}`}>
@@ -75,7 +79,7 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
                 <Escena nombre={dibujo[s.id]} />
               </div>
               <div class="historia-texto">
-                <h3 class="t-2">{s.nombre}</h3>
+                <h3 class="t-2"><span class="historia-quien">{s.nombre}<span class="solo-lector">: </span></span>{s.titulo}</h3>
                 <p class="t-guia">{s.frase}</p>
                 <span class="historia-pie">Conozca {s.destino} <Flecha fuera={s.href.startsWith('http')} /></span>
               </div>
@@ -92,10 +96,13 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
     <div class="caja">
       <div class="productos-cabeza">
         <div>
-          <p class="rotulo">Productos</p>
-          <h2 class="t-2" data-palabras>Lo que hemos creado para que nadie se quede por fuera</h2>
+          <p class="rotulo">Productos y servicios</p>
+          <h2 class="t-2" data-palabras>Plataformas y servicios creados para que nadie se quede por fuera</h2>
         </div>
-        <p class="t-guia" data-ver>Algunos ayudan a enseñar y a compartir conocimiento. Otros, a que las personas se encuentren, participen o continúen lo que empezaron.</p>
+        <div class="productos-intro" data-ver>
+          <p class="t-guia">Desarrollamos plataformas digitales y servicios especializados que ayudan a las organizaciones a acompañar procesos, conservar y compartir conocimiento, formar comunidades, conectar personas y crear experiencias participativas.</p>
+          <p>Conozca las plataformas y servicios de Geniality para acompañar procesos, compartir conocimiento, conectar personas y crear experiencias.</p>
+        </div>
       </div>
       <ul class="productos-lista">
         {productos.map((p) => {
@@ -106,6 +113,7 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
                 <Distintivo id={p.id} />
                 <div>
                   <h3 class="t-3">{p.nombre}{p.href && <Flecha fuera={p.href.startsWith('http')} />}</h3>
+                  <p class="producto-que">{p.titulo}</p>
                   <p>{p.que}</p>
                 </div>
               </Caja>
@@ -130,8 +138,8 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
   <section class="genon grano" data-avance>
     <div class="caja genon-in">
       <p class="nombre"><Distintivo id="gen-on" /> Gen.On</p>
-      <h2 class="t-1" data-palabras>Empezar es fácil. Seguir es otra historia</h2>
-      <p class="t-guia" data-ver>Gen.On acompaña a las personas durante un tratamiento, un curso o un cambio de hábito. Les pregunta cómo van y, si se detuvieron, les propone un paso pequeño para volver.</p>
+      <h2 class="t-1" data-palabras>Acompañamiento para retomar lo que se empezó</h2>
+      <p class="t-guia" data-ver>Gen.On acompaña a las personas durante tratamientos, cursos y cambios de hábitos con mensajes oportunos que ayudan a retomar el proceso cuando se interrumpe.</p>
     </div>
     <div class="genon-escena" data-avance><Rocio densidad={1} /><Escena nombre="domino" alt="Un niño pequeño empuja una ficha diminuta. Al final de la fila hay una ficha naranja enorme, a punto de moverse" /></div>
   </section>
@@ -143,7 +151,8 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
       <p class="t-nota">Imagen de referencia, creada con IA</p></div>
     <div class="caja ventanas-in">
       <div class="ventanas-texto" data-ver>
-        <p class="t-guia">En un curso médico volvió el 28,7 % de quienes lo habían abandonado y recibieron los mensajes. Sin ellos volvió el 2,1 %.</p>
+        <h3 class="t-3">En un curso médico volvió el 28,7 % de quienes lo habían dejado y recibieron mensajes</h3>
+        <p class="t-guia">En un curso virtual de la Asociación Colombiana de Endocrinología, el 28,7 % de las personas que lo habían dejado y recibieron mensajes de acompañamiento volvió al curso durante los primeros seis días, frente al 2,1 % del grupo que no los recibió. El resultado muestra cómo una estrategia de seguimiento puede ayudar a recuperar la participación.</p>
         <p class="t-guia">En cada grupo, los cuadros iluminados son las personas que volvieron, de cada cien.</p>
         <a class="boton" href="/gen-on/">Conozca Gen.On <Flecha /></a>
       </div>
@@ -158,12 +167,12 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
     <div class="caja caso-in">
       <div class="caso-titulo">
         <div class="caso-nombre"><p class="nombre"><Distintivo id="magnetic" /> Magnetic</p>
-        <h2 class="t-2" data-palabras>Caso Gran Encuentro de la Frontera - Cúcuta</h2>
+        <h2 class="t-2" data-palabras>Magnetic en Cúcuta: encuentros empresariales que ampliaron las oportunidades de conexión</h2>
         <p class="caso-sub" data-ver>Faltaron mesas, y fue una gran noticia</p></div>
         <img class="caso-afiche" src={afiche.src} width={afiche.width} height={afiche.height} alt="Afiche del Gran Encuentro de la Frontera, 14 y 15 de octubre de 2026 en Cúcuta, Colombia" loading="lazy" decoding="async" data-ver />
       </div>
       <div class="caso-lado">
-        <p class="t-guia" data-ver>En octubre, la Cámara Colombo Venezolana reunió en Cúcuta a 308 personas de 230 empresas. Los participantes solicitaron 1.256 reuniones para esos dos días, y las 15 mesas del comienzo no alcanzaron. Fue necesario llegar a 22 para que más personas pudieran reunirse.</p>
+        <p class="t-guia" data-ver>En el Gran Encuentro de la Frontera de la Cámara Colombo Venezolana, Magnetic facilitó la conexión entre 308 participantes de 230 empresas. La demanda de reuniones llevó a ampliar la capacidad de atención de 15 a 22 mesas, para que más empresas pudieran encontrarse.</p>
         <figure class="mesas" data-ver>
           <ul aria-hidden="true">{Array.from({ length: 22 }, (_, i) => <li class:list={{ nueva: i >= 15 }} style={`--n:${i}`}>{i + 1}</li>)}</ul>
           <figcaption class="t-nota"><span><i></i>Las 15 mesas del comienzo</span><span><i class="nueva"></i>Las 7 que se agregaron</span></figcaption>
@@ -176,14 +185,15 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
   <section class="cielo">
     <canvas data-cielo={asistencias} aria-hidden="true"></canvas>
     <div class="caja cielo-in">
-      <h2 class="t-2" data-palabras data-despejar>Mire cuánta gente se encontró en 2026</h2>
+      <h2 class="t-2" data-palabras data-despejar>Resultados de 2026 en eventos, negocios y conocimiento científico</h2>
+      <p class="t-guia" data-despejar>En 2026, las soluciones de Geniality ayudaron a ampliar la participación en eventos, facilitar encuentros empresariales y divulgar conocimiento científico.</p>
       <div class="cielo-grande" data-despejar>
         <strong class="t-num"><span data-cuenta>36.109</span></strong>
-        <p class="t-guia">asistencias en vivo a eventos transmitidos con Gen.Live. <span class="solo-js">Cada luz de este cielo representa una.</span></p>
+        <p class="t-guia">asistencias en vivo con Gen.Live. <span class="solo-js">Cada luz de este cielo representa una.</span></p>
       </div>
       <ul>
         <li data-despejar><strong>5.048</strong> <span>solicitudes de reunión en diez encuentros con Magnetic.</span></li>
-        <li data-despejar><strong>259</strong> <span>trabajos de investigación presentados en pósters digitales en el congreso de ACHO.</span></li>
+        <li data-despejar><strong>259</strong> <span>investigaciones presentadas en pósteres digitales para el congreso de ACHO.</span></li>
       </ul>
       <p class="t-nota" data-despejar>Cifras de 2026. Las de Gen.Live van hasta el 18 de noviembre.</p>
       <a class="boton" href="/casos/" data-despejar>Conozca más casos <Flecha /></a>
@@ -209,9 +219,9 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
   <section class="cierre" id="hablemos" data-avance>
     <div class="cierre-escena"><Rocio densidad={1.1} goteo={5} /><Escena nombre="bufanda" alt="Una niña abre los brazos y vuelve la cara hacia un sol enorme. El viento le mueve la bufanda" /></div>
     <div class="caja cierre-in">
-      <h2 class="t-1" data-palabras>¿Qué le gustaría hacer posible?</h2>
-      <p class="t-guia" data-ver>Cada organización tiene oportunidades para que sus personas aprendan, compartan conocimiento, se conecten y desarrollen nuevas capacidades.</p>
-      <p class="t-guia" data-ver>Cuéntenos qué le gustaría impulsar en su organización. Nos gustaría conocer sus objetivos y explorar juntos cómo llevar esas ideas a la realidad.</p>
+      <h2 class="t-1" data-palabras>Hablemos de lo que su organización quiere hacer posible</h2>
+      <p class="t-guia" data-ver>Cuéntenos qué quiere lograr su organización: fortalecer la comunicación, formar a su comunidad, acompañar procesos, conectar empresas o crear una experiencia para un evento.</p>
+      <p class="t-guia" data-ver>En Geniality podemos explorar el reto y construir una solución que responda a su contexto.</p>
       <div class="cierre-botones" data-ver>
         <a class="boton boton--azul" href={sitio.whatsappHref} target="_blank" rel="noopener">Escribir por WhatsApp <Flecha fuera /></a>
         <a class="boton boton--linea" href={`mailto:${sitio.correo}`}>{sitio.correo}</a>
@@ -275,8 +285,10 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
   .historia { position: relative; overflow: hidden; display: grid; border-radius: 28px; isolation: isolate; color: #fff; --texto: #dbe7ee; }
   .historia::after { content: ''; position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity 0.4s; pointer-events: none; background: radial-gradient(420px at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.2), transparent); }
   .historia-texto { position: relative; z-index: 2; margin-top: 18px; display: grid; gap: 18px; align-content: end; justify-items: start; padding: 0 clamp(24px, 4vw, 64px) clamp(28px, 4vw, 60px); }
-  .historia-texto .t-2 { font-size: clamp(2.1rem, 4.6vw, 4.6rem); }
-  .historia-texto .t-guia { max-width: 33em; }
+  .historias-intro { margin-top: 26px; display: grid; gap: 12px; max-width: 40em; }
+  .historia-texto .t-2 { font-size: clamp(1.8rem, 2.9vw, 3rem); line-height: 1.05; letter-spacing: -0.034em; }
+  .historia-quien { display: block; margin-bottom: 14px; font-size: clamp(1.1rem, 1.35vw, 1.35rem); line-height: 1.2; letter-spacing: -0.02em; font-weight: 640; }
+  .historia-texto .t-guia { max-width: 33em; font-size: clamp(1.05rem, 1.25vw, 1.25rem); }
   .historia-pie { margin-top: 8px; display: inline-flex; align-items: center; gap: 9px; font-weight: 640; font-size: 1.1rem; border-bottom: 2px solid currentColor; padding-bottom: 5px; }
   .historia-pie :global(svg) { width: 20px; height: 20px; transition: transform 0.4s var(--curva); }
   .historia-arte { position: relative; height: clamp(230px, 62vw, 400px); }
@@ -292,7 +304,7 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
   .historia--eventos .historia-arte :global(.escena) { width: 74%; right: 4%; bottom: 0; }
   .historia--eventos :global(.rocio) { width: 60%; right: 2%; bottom: -30%; opacity: 0.8; }
   .historia--empresas { background: linear-gradient(160deg, #fff, var(--alba)); color: var(--azul); --texto: var(--gris); }
-  .historia--empresas :global(.escena) { width: 84%; right: 0; top: 10%; }
+  .historia--empresas :global(.escena) { width: auto; height: 90%; right: 0; top: 6%; }
   .historia--empresas :global(.rocio) { width: 74%; right: 0; top: -4%; }
   .historia--agencias { background: linear-gradient(165deg, var(--noche), #1c4a68 60%, #5f8da6); }
   .historia--agencias :global(.escena) { width: 86%; right: 0; bottom: -1px; }
@@ -335,7 +347,7 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
   .casos-cabeza h2 { max-width: 11em; }
   .casos-cabeza .t-guia { max-width: 40ch; margin-top: 26px; }
   .genon-in { display: grid; gap: 26px; justify-items: start; }
-  .genon h2 { max-width: 8.4em; }
+  .genon h2 { max-width: 8.4em; font-size: clamp(2.5rem, 6vw, 6.2rem); }
   .genon .t-guia { max-width: 35ch; }
   .nombre { display: flex; align-items: center; gap: 14px; font-weight: 660; font-size: 1.35rem; letter-spacing: -0.03em; }
   .nombre :global(svg) { width: 48px; height: 48px; }
@@ -359,13 +371,14 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
   .ventanas-foto .t-nota { position: absolute; z-index: 1; left: var(--margen); bottom: clamp(64px, 6vw, 96px); font-size: 0.78rem; color: #dbe6ed; text-shadow: 0 1px 6px #081c2b, 0 0 14px #081c2b; }
   .ventanas-in { display: grid; gap: 56px; }
   .ventanas-texto { display: grid; gap: 22px; justify-items: start; align-content: center; }
-  .ventanas-texto .t-guia:first-child { font-size: clamp(1.4rem, 2.1vw, 2rem); color: #fff; font-weight: 540; }
+  .ventanas-texto h3 { font-size: clamp(1.6rem, 2.5vw, 2.5rem); }
   @media (min-width: 1000px) { .ventanas-in { grid-template-columns: 5fr 6fr; gap: clamp(56px, 7vw, 130px); align-items: center; } }
 
   /* PRODUCTOS */
   .productos { background: #fff; padding-top: clamp(110px, 12vw, 180px); padding-bottom: clamp(120px, 13vw, 210px); }
   .productos > :global(.borde) { color: #fff; }
   .productos-cabeza { display: grid; gap: 28px; }
+  .productos-intro { display: grid; gap: 14px; }
   @media (min-width: 1000px) { .productos-cabeza { grid-template-columns: 7fr 5fr; gap: 64px; align-items: end; } }
   .productos-lista { margin-top: clamp(36px, 5vw, 72px); display: grid; gap: 14px; }
   .productos-lista li { display: grid; }
@@ -373,6 +386,7 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
   .producto > * { position: relative; z-index: 1; }
   .producto > :global(svg) { width: 100%; height: auto; overflow: visible; }
   .producto p { margin-top: 6px; color: #dbe7ee; text-wrap: pretty; }
+  .producto .producto-que { font-weight: 640; line-height: 1.25; text-wrap: balance; }
   .producto .t-3 { display: flex; align-items: center; gap: 8px; }
   .producto .t-3 :global(svg) { width: 20px; height: 20px; }
   .producto::after { content: ''; position: absolute; inset: 0; opacity: 0; transition: opacity 0.4s; background: radial-gradient(300px at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.24), transparent); }
@@ -391,7 +405,8 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
     .producto { grid-template-columns: 1fr; grid-template-rows: 1fr auto; padding: clamp(24px, 2.4vw, 38px); min-height: clamp(330px, 32vw, 470px); }
     .producto > :global(svg) { width: min(62%, 230px); justify-self: end; align-self: start; }
     .producto .t-3 { font-size: clamp(1.7rem, 2.4vw, 2.5rem); }
-    .producto p { font-size: 1.1rem; max-width: 26ch; }
+    .producto p { font-size: 1.02rem; max-width: 40ch; }
+    .producto .producto-que { font-size: 1.2rem; max-width: 26ch; }
   }
   @media (min-width: 1000px) { .productos-lista { grid-template-columns: repeat(3, 1fr); } .productos-lista li:last-child { grid-column: auto; } }
 
@@ -403,7 +418,7 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
   .caso-foto img { position: absolute; inset: -6% 0; width: 100%; height: 112%; object-fit: cover; object-position: 62% 40%; transform: translateY(calc((0.5 - var(--p)) * 6%)); }
   .caso-foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, var(--noche) 0, rgba(8, 28, 43, 0) 14%, rgba(8, 28, 43, 0.06) 44%, rgba(8, 28, 43, 0.86) 72%, var(--noche) 94%); }
   .caso-in { display: grid; align-content: end; gap: clamp(24px, 3vw, 44px); min-height: 118svh; padding-block: 56vh clamp(72px, 8vw, 120px); }
-  .caso h2 { max-width: 10.5em; text-shadow: 0 2px 40px rgba(8, 28, 43, 0.7); }
+  .caso h2 { max-width: 13em; font-size: clamp(1.95rem, 3.7vw, 3.8rem); line-height: 1.03; text-shadow: 0 2px 40px rgba(8, 28, 43, 0.7); }
   .caso-titulo { display: grid; gap: clamp(28px, 4vw, 72px); }
   .caso-nombre { display: grid; gap: 20px; justify-items: start; }
   .caso-sub { font-size: clamp(1.4rem, 2.3vw, 2.2rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.024em; text-wrap: balance; text-shadow: 0 2px 30px rgba(8, 28, 43, 0.7); }
@@ -465,7 +480,7 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
   /* CIERRE */
   .cierre { position: relative; overflow: hidden; --p: 1; background: linear-gradient(180deg, #fff8ef, #ffe6c6 40%, #ffc985 74%, #fba63a); --tinta: var(--azul); --fondo: #fff; --texto: #24424f; }
   .cierre-in { position: relative; z-index: 2; display: grid; gap: clamp(24px, 3vw, 40px); justify-items: start; padding-block: clamp(70px, 8vw, 120px) 0; }
-  .cierre h2 { max-width: 8.6em; }
+  .cierre h2 { max-width: 9.5em; font-size: clamp(2.4rem, 5.4vw, 5.6rem); line-height: 0.99; }
   .cierre-botones { display: flex; flex-wrap: wrap; gap: 12px; }
   .cierre .boton--linea { box-shadow: inset 0 0 0 1.5px var(--azul); }
   .cierre-escena { position: relative; z-index: 1; height: 118vw; max-height: 620px; }
