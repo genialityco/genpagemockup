@@ -6,7 +6,7 @@ export const sitio = {
   whatsappHref: 'https://wa.me/573224387523?text=Hola%2C%20quiero%20conversar%20con%20Geniality',
   redes: [
     { nombre: 'YouTube', href: 'https://www.youtube.com/@genialitylab' },
-    { nombre: 'Instagram', href: 'https://www.instagram.com/geniality_sas/' },
+    { nombre: 'Instagram', href: 'https://www.instagram.com/geniality_experiencias/' },
   ],
 };
 
