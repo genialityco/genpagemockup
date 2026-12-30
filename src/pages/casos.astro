@@ -5,6 +5,7 @@ import Distintivo from '@/components/Distintivo.astro';
 import Flecha from '@/components/Flecha.astro';
 import Rocio from '@/components/Rocio.astro';
 import RuidoOrden from '@/components/RuidoOrden.astro';
+import cucuta from '@/assets/fotos/rueda-cucuta.webp';
 import afiche from '@/assets/fotos/afiche-frontera.webp';
 import fenalco from '@/assets/fotos/fenalco.webp';
 import acho from '@/assets/fotos/acho-votando.webp';
@@ -12,7 +13,7 @@ import andicom from '@/assets/fotos/andicom.webp';
 import { familia, productos } from '@/data/sitio';
 const grupos = [{ id: 'salud', nombre: 'Salud' }, { id: 'gremios', nombre: 'Gremios y cámaras' }, { id: 'eventos', nombre: 'Organizadores de eventos' }, { id: 'empresas', nombre: 'Empresas' }];
 const casos = [
-  { quien: 'Cámara Colombo Venezolana', cuando: 'octubre de 2026', titulo: 'Caso Gran Encuentro de la Frontera - Cúcuta', sub: 'Faltaron mesas, y fue una gran noticia', texto: '308 personas de 230 empresas se encontraron en Cúcuta. Los participantes solicitaron 1.256 reuniones para esos dos días, y fue necesario pasar de 15 a 22 mesas.', producto: 'magnetic', de: ['gremios'], href: familia.magnetic, afiche, alt: 'Afiche del Gran Encuentro de la Frontera, 14 y 15 de octubre de 2026 en Cúcuta, Colombia', ancho: true },
+  { quien: 'Cámara Colombo Venezolana', cuando: 'octubre de 2026', titulo: 'Caso Gran Encuentro de la Frontera - Cúcuta', sub: 'Faltaron mesas, y fue una gran noticia', texto: '308 personas de 230 empresas se encontraron en Cúcuta. Los participantes solicitaron 1.256 reuniones para esos dos días, y fue necesario pasar de 15 a 22 mesas.', producto: 'magnetic', de: ['gremios'], href: familia.magnetic, foto: cucuta, alt: 'Un salón lleno de mesas con personas conversando', afiche, altAfiche: 'Afiche del Gran Encuentro de la Frontera, 14 y 15 de octubre de 2026 en Cúcuta, Colombia', ancho: true },
   { quien: 'Asociación Colombiana de Endocrinología', cuando: 'noviembre de 2026', titulo: '«Lo retomo pronto»', texto: 'Volvió el 28,7 % de quienes habían dejado un curso y recibieron los mensajes. Sin ellos volvió el 2,1 %.', producto: 'gen-on', de: ['salud'], href: '/gen-on/' },
   { quien: 'ACHO', cuando: 'noviembre de 2026', titulo: '427 médicos votaron por las investigaciones', texto: 'El congreso presentó 259 trabajos en pósters digitales. El 93 % lo abrió por lo menos una persona.', producto: 'gen-posters', de: ['salud', 'eventos'], href: '/gen-posters/', foto: acho, alt: 'Dos asistentes, de espaldas, leen un póster en una pantalla táctil' },
   { quien: 'Fenalco Norte de Santander', cuando: 'septiembre de 2026', titulo: 'La primera feria binacional de la construcción', texto: '1.360 personas de 618 empresas se registraron en la 1.ª Feria Binacional de la Construcción y Ferretería. Durante la feria hubo 226 citas de negocios.', producto: 'magnetic', de: ['gremios', 'eventos'], href: familia.magnetic, foto: fenalco, alt: 'Una sala de citas con el reloj del turno en la pantalla', ancho: true },
@@ -47,7 +48,7 @@ const usados = productos.filter((p) => casos.some((c) => c.producto === p.id));
             {c.foto && <img src={c.foto.src} width={c.foto.width} height={c.foto.height} alt={c.alt} loading="lazy" decoding="async" />}
             <span class="caso-marca"><Distintivo id={c.producto} /> {c.p.nombre}<Flecha fuera={c.href.startsWith('http')} /></span>
             <div><p class="caso-quien">{c.quien}{c.cuando && `, ${c.cuando}`}</p><h2 class="t-3">{c.titulo}</h2>{c.sub && <p class="caso-sub">{c.sub}</p>}<p>{c.texto}</p></div>
-            {c.afiche && <img src={c.afiche.src} width={c.afiche.width} height={c.afiche.height} alt={c.alt} loading="lazy" decoding="async" />}
+            {c.afiche && <img class="afiche" src={c.afiche.src} width={c.afiche.width} height={c.afiche.height} alt={c.altAfiche} loading="lazy" decoding="async" />}
           </a>
         </li>))}</ul>
     </div>
@@ -83,13 +84,14 @@ const usados = productos.filter((p) => casos.some((c) => c.producto === p.id));
   .caso-marca { display: flex; align-items: center; gap: 12px; font-weight: 640; font-size: 1.15rem; } .caso-marca :global(svg) { width: 40px; height: 40px; overflow: visible; } .caso-marca :global(svg:last-child) { width: 22px; height: 22px; margin-left: auto; transition: transform 0.4s var(--curva); }
   .caso-t div { align-self: end; display: grid; gap: 10px; } .caso-t .t-3 { font-size: clamp(1.8rem, 2.7vw, 2.9rem); line-height: 1.03; } .caso-t p { line-height: 1.45; max-width: 46ch; } .caso-quien { font-weight: 600; opacity: 0.9; }
   .caso-t .caso-sub { font-size: 1.3rem; font-weight: 620; line-height: 1.2; }
-  /* Un afiche va completo, al lado del texto o encima en el celular. No es fondo: el formato lo recortaría. */
+  /* Un afiche va completo, al lado del texto o encima en el celular. La foto sigue de fondo, más oscura. */
   .con-afiche .caso-t { grid-template-rows: auto auto 1fr; gap: 28px; }
-  .con-afiche .caso-t img { position: relative; inset: auto; z-index: 2; grid-row: 2; height: auto; max-width: 600px; border-radius: 16px; box-shadow: 0 18px 44px rgba(8, 28, 43, 0.4); }
+  .con-afiche .caso-t .afiche { position: relative; inset: auto; z-index: 2; grid-row: 2; height: auto; max-width: 600px; border-radius: 16px; box-shadow: 0 18px 44px rgba(8, 28, 43, 0.4); }
+  .con-afiche .caso-t::after { background: linear-gradient(180deg, rgba(8, 28, 43, 0.55), rgba(8, 28, 43, 0.35) 30%, rgba(8, 28, 43, 0.93) 72%); }
   li:nth-child(2) .caso-t { background: linear-gradient(155deg, #fdb75a, var(--naranja) 70%); color: var(--azul); --detalle: #fff; }
   li:nth-child(5) .caso-t { background: linear-gradient(155deg, #e3edf2, #bcd2de); color: var(--azul); } li:nth-child(8) .caso-t { background: linear-gradient(155deg, var(--alba), #ffd09a); color: var(--azul); }
-  @media (hover: hover) { .caso-t:hover img { transform: scale(1.05); } .con-afiche .caso-t:hover img { transform: none; } .caso-t:hover .caso-marca :global(svg:last-child) { transform: translate(4px, -4px); } }
+  @media (hover: hover) { .caso-t:hover img { transform: scale(1.05); } .con-afiche .caso-t:hover .afiche { transform: none; } .caso-t:hover .caso-marca :global(svg:last-child) { transform: translate(4px, -4px); } }
   /* Filas que siempre se llenan, también cuando un filtro deja solo algunos casos. */
-  @media (min-width: 860px) { .casos-lista ul { display: flex; flex-wrap: wrap; } .casos-lista li { flex: 1 1 30%; } .casos-lista li.ancho { flex: 2 1 60%; } .caso-t { min-height: 520px; } .con-afiche .caso-t { grid-template: auto 1fr / 1fr minmax(0, 52%); gap: 32px; } .con-afiche .caso-marca { grid-column: 1 / -1; } .con-afiche .caso-t img { grid-area: 2 / 2; align-self: end; justify-self: end; } .con-afiche .caso-t div { grid-area: 2 / 1; } .casos-lista li:nth-child(n + 5) { flex-basis: 45%; } .casos-lista li:nth-child(n + 5) .caso-t { min-height: 400px; } }
+  @media (min-width: 860px) { .casos-lista ul { display: flex; flex-wrap: wrap; } .casos-lista li { flex: 1 1 30%; } .casos-lista li.ancho { flex: 2 1 60%; } .caso-t { min-height: 520px; } .con-afiche .caso-t { grid-template: auto 1fr / 1fr minmax(0, 52%); gap: 32px; } .con-afiche .caso-marca { grid-column: 1 / -1; } .con-afiche .caso-t .afiche { grid-area: 2 / 2; align-self: end; justify-self: end; } .con-afiche .caso-t div { grid-area: 2 / 1; } .casos-lista li:nth-child(n + 5) { flex-basis: 45%; } .casos-lista li:nth-child(n + 5) .caso-t { min-height: 400px; } }
   .casos-fin { position: relative; background: linear-gradient(180deg, #fff3e2, #ffc985); padding-block: clamp(90px, 10vw, 160px) clamp(130px, 13vw, 200px); } .casos-fin > :global(.borde) { color: #fff3e2; } .casos-fin .caja { display: grid; gap: 32px; justify-items: start; } .casos-fin h2 { max-width: 9em; }
 </style>
