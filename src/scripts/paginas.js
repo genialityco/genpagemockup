@@ -57,14 +57,14 @@ document.querySelectorAll('[data-armar]').forEach((armar) => {
 
 /* Asambleas: la línea de tiempo se recorre al bajar y cada momento se enciende cuando el sobre llega a él */
 document.querySelectorAll('[data-linea]').forEach((linea) => {
-  const momentos = [...linea.querySelectorAll('li')];
+  const momentos = [...linea.querySelectorAll('li')], raya = linea.querySelector('.linea-raya');
   if (quieto) { momentos.forEach((m) => m.classList.add('llego')); return; }
   let pide = 0;
   const poner = () => {
     pide = 0;
-    const caja = linea.getBoundingClientRect(), guia = innerHeight * 0.6, va = entre((guia - caja.top) / caja.height);
+    const caja = raya.getBoundingClientRect(), guia = innerHeight * 0.6, va = entre((guia - caja.top) / caja.height);
     linea.style.setProperty('--l', va.toFixed(4));
-    momentos.forEach((m) => m.classList.toggle('llego', m.getBoundingClientRect().top - caja.top <= va * caja.height));
+    momentos.forEach((m) => m.classList.toggle('llego', m.getBoundingClientRect().top - caja.top <= va * caja.height + 1));
   };
   const pedir = () => { pide ||= requestAnimationFrame(poner); };
   addEventListener('scroll', pedir, { passive: true }); addEventListener('resize', pedir); new ResizeObserver(pedir).observe(linea); poner();
