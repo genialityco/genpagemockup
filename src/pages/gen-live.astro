@@ -8,20 +8,20 @@ import { familia } from '@/data/sitio';
 <Producto id="gen-live" viva="escucha" caja="0 0 1335 1140" forma="alta" piel="escucha" tono="noche" luz="#ffd7a3"
   titulo="Gen.Live: transmisiones en vivo con la marca de su organización"
   descripcion="Eventos en vivo con registro, chat, certificados y un equipo que lo acompaña. 61 eventos y 36.109 asistencias en 2026."
-  frase="Lejos, y a la vez en el mismo lugar"
-  texto="Una experta habla en Bogotá y alguien, en Pasto, le hace la pregunta que llevaba semanas pensando. Gen.Live reúne en vivo a las personas que no caben en una sala o que no alcanzaban a llegar."
-  cierre={{ titulo: '¿A quién le gustaría reunir?', texto: 'Cuéntenos quiénes son y qué les quiere decir. Con eso empezamos a imaginar la transmisión.' }}>
+  frase="Juntos, aunque cada uno esté en su ciudad"
+  texto="Gen.Live transmite sus conferencias y clases en vivo. Las personas participan desde donde estén y pueden hacerles sus preguntas a los expertos."
+  cierre={{ titulo: 'Conversemos sobre su próxima transmisión', texto: 'Cuéntenos a quiénes quiere reunir y qué le gustaría compartir con ellos. Con esa información le proponemos cómo hacerla.' }}>
 
-  <Tramo semilla={7} titulo="Esa inquietud antes de empezar"
-    texto="Quien ha organizado una transmisión la conoce: ¿se irán a conectar?, ¿se oirá bien?, ¿y si el conferencista no logra entrar? Nuestro equipo lo acompaña desde la invitación hasta que se apaga la última cámara, para que usted pueda dedicarse a sus invitados.">
+  <Tramo semilla={7} titulo="Un equipo que lo acompaña de principio a fin"
+    texto="Sabemos que antes de una transmisión hay preocupaciones: que las personas se conecten, que se oiga bien, que los conferencistas logren entrar. Nuestro equipo está pendiente desde la invitación hasta el cierre, para que usted pueda dedicarse a sus invitados.">
     <div class="reloj" data-reloj aria-hidden="true">
       <svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="184" /><circle class="va" cx="200" cy="200" r="184" pathLength="100" /></svg>
       <p data-estado>Estamos en vivo</p><b data-hora>00:00</b>
     </div>
   </Tramo>
 
-  <Tramo piel="azul" semilla={18} al="inverso" titulo="Una sala que lleva su nombre"
-    texto="La gente entra a un espacio con la imagen de su organización, sin anuncios de nadie más. Escucha, pregunta en el chat y, al terminar, recibe su certificado. A quien no pudo llegar lo espera la grabación.">
+  <Tramo piel="azul" semilla={18} al="inverso" titulo="Una sala con el nombre de su organización"
+    texto="Las personas entran a un espacio con la imagen de su organización, sin publicidad de otros. Pueden preguntar en el chat y, al terminar, recibir su certificado. La grabación queda disponible para quienes no pudieron asistir.">
     <figure class="sala" data-ver>
       <div class="sala-marco">
         <p class="sala-alto"><i></i>El nombre de su organización <b>En vivo</b></p>
@@ -36,7 +36,7 @@ import { familia } from '@/data/sitio';
     <canvas data-gente="12032" data-vuelven="5723" aria-hidden="true"></canvas>
     <div class="caja volvio-in">
       <h2 class="t-1" data-palabras>Casi la mitad volvió</h2>
-      <p class="t-guia" data-ver>12.032 personas asistieron en vivo a alguno de los 61 eventos del año. Aquí hay un punto por cada una, y en naranja están las que regresaron para otro.</p>
+      <p class="t-guia" data-ver>12.032 personas asistieron en vivo a alguno de los 61 eventos del año. Cada punto representa a una de ellas. En naranja están las que regresaron a otro evento.</p>
       <div class="cifras" data-ver>
         <p><strong>36.109</strong><span>asistencias en vivo, casi el doble que en 2025</span></p>
         <p><strong>61</strong><span>eventos transmitidos en 2026</span></p>
@@ -45,9 +45,9 @@ import { familia } from '@/data/sitio';
     </div>
   </section>
 
-  <Tramo semilla={29} titulo="Cuando toda una especialidad se encuentra" piel="alba"
-    texto="Las asociaciones médicas lo usan para sus simposios y sus clases. Quien atiende en un pueblo puede escuchar la misma charla que quien trabaja en un gran hospital.">
-    <Fragment slot="texto"><a class="boton boton--azul" href={familia.genhealth} data-ver>Gen.Health cuenta cómo <Flecha fuera /></a></Fragment>
+  <Tramo semilla={29} titulo="Las asociaciones médicas ya lo usan" piel="alba"
+    texto="Lo usan en sus simposios y en sus clases. Así, un médico que trabaja en un municipio pequeño puede escuchar la misma charla que un colega de un gran hospital.">
+    <Fragment slot="texto"><a class="boton boton--azul" href={familia.genhealth} data-ver>Conozca Gen.Health <Flecha fuera /></a></Fragment>
     <svg class="mapa" viewBox="0 0 520 420" aria-hidden="true">
       {[[70, 80], [150, 330], [40, 210], [260, 380], [420, 340], [480, 190], [390, 60], [240, 40]].map(([x, y], i) => <g style={`--n:${i};--t:${(0.15 + i * 0.07).toFixed(2)}`}><path d={`M265 205Q${(265 + x) / 2 + (y - 205) * 0.2} ${(205 + y) / 2 - (x - 265) * 0.2} ${x} ${y}`} pathLength="100" /><circle cx={x} cy={y} r={11 + (i % 3) * 4} /></g>)}
       <circle class="centro" cx="265" cy="205" r="52" /><circle class="onda" cx="265" cy="205" r="52" /><circle class="onda" cx="265" cy="205" r="52" style="--n:1" />

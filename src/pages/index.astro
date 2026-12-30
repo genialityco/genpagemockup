@@ -43,15 +43,18 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
     </div>
   </section>
 
-  <!-- El ruido: la soledad de escuchar y que no haya nadie al otro lado -->
-  <section class="ruido" data-avance="fijo">
+  <!-- El puente: alguien escucha y del otro lado llega quien le habla. Lleva a las historias. -->
+  <section class="ruido" data-avance="lento" data-hondo>
     <Borde semilla={5} />
     <div class="ruido-fijo grano">
       <canvas data-ruido aria-hidden="true"></canvas>
       <div class="ruido-escena"><Rocio color="#ffd7a3" densidad={0.7} /><Escena nombre="escucha" alt="Un niño escucha con los ojos cerrados por una lata unida a un hilo. Al otro lado llega una niña que toma la otra lata y le habla" /></div>
       <div class="caja ruido-in">
-        <h2 class="t-2" data-palabras data-despejar>Entre tanto ruido, lo importante a veces no llega</h2>
-        <p class="ruido-texto" data-encender data-despejar>Preparó el congreso durante meses, invitó a los mejores, y ese día quedaron sillas vacías. O explicó un tratamiento con toda la paciencia, le dijeron que sí, y a las pocas semanas lo dejaron. Usted hizo su parte con cariño. Hacía falta alguien al otro lado. Ahí es donde nos gusta estar.</p>
+        <h2 class="t-2" data-palabras data-despejar>Las cosas importantes necesitan llegar a las personas.</h2>
+        <div class="ruido-texto" data-ver data-despejar>
+          <p>Una explicación puede ayudar a alguien a cuidarse mejor. Una conversación puede abrir una oportunidad. Una experiencia puede despertar las ganas de participar.</p>
+          <p>Pero nada de eso ocurre por sí solo. A veces hace falta acercar a las personas, abrir una conversación o hacer más fácil dar el siguiente paso. Ahí es donde podemos ayudar.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -81,39 +84,13 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
     </div>
   </section>
 
-  <!-- Gen.On: el valor de un empujón pequeño -->
-  <section class="genon grano" data-avance>
-    <Borde semilla={14} />
-    <div class="caja genon-in">
-      <p class="nombre"><Distintivo id="gen-on" /> Gen.On</p>
-      <h2 class="t-1" data-palabras>Empezar es fácil. Seguir es otra historia</h2>
-      <p class="t-guia" data-ver>Todos hemos empezado algo con ganas: un tratamiento, un curso, la promesa de salir a caminar. Y todos conocemos ese martes cualquiera en que las ganas se van. Gen.On está ahí para esos días: le pregunta a la persona cómo va y le propone un paso pequeño para volver.</p>
-    </div>
-    <div class="genon-escena" data-avance><Rocio densidad={1} /><Escena nombre="domino" alt="Un niño pequeño empuja una ficha diminuta. Al final de la fila hay una ficha naranja enorme, a punto de moverse" /></div>
-  </section>
-  <section class="ventanas azul grano" data-avance>
-    <Borde semilla={20} />
-    <div class="ventanas-foto">
-      <img src={amanece.src} width={amanece.width} height={amanece.height} alt="Un barrio en la montaña antes del amanecer. Las ventanas se van encendiendo" loading="lazy" decoding="async" />
-      <svg viewBox="0 0 1638 922" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">{luces.map(([x, y, an, al], i) => <g class="luz-casa" style={`--t:${(0.3 + (i * 0.618 % 1) * 0.52).toFixed(2)}`}><circle cx={x} cy={y} r={an * 2.6} fill="url(#brillo-casa)" /><rect x={x - an / 2} y={y - al / 2} width={an} height={al} rx="1.5" /></g>)}<defs><radialGradient id="brillo-casa"><stop stop-color="#fa9209" stop-opacity=".62" /><stop offset="1" stop-color="#fa9209" stop-opacity="0" /></radialGradient></defs></svg>
-      <p class="t-nota">Imagen de referencia, creada con IA</p></div>
-    <div class="caja ventanas-in">
-      <div class="ventanas-texto" data-ver>
-        <p class="t-guia">En un curso médico volvió el 28,7 % de quienes lo habían abandonado y recibieron los mensajes. Sin ellos volvió el 2,1 %.</p>
-        <p class="t-guia">En estos cuadros, cada ventana encendida es una persona que volvió, de cada cien.</p>
-        <a class="boton" href="/gen-on/">Conozca Gen.On <Flecha /></a>
-      </div>
-      <Regreso />
-    </div>
-  </section>
-
   <!-- Productos -->
   <section class="seccion productos muro" id="productos">
     <Borde semilla={17} />
     <div class="caja">
       <div class="productos-cabeza">
         <h2 class="t-2" data-palabras>Lo que hemos creado para que nadie se quede por fuera</h2>
-        <p class="t-guia" data-ver>Unos hacen que el conocimiento llegue más lejos. Otros presentan a dos personas que debían conocerse, ponen a jugar a un salón entero o acompañan a quien estaba por rendirse.</p>
+        <p class="t-guia" data-ver>Algunos ayudan a enseñar y a compartir conocimiento. Otros, a que las personas se encuentren, participen o continúen lo que empezaron.</p>
       </div>
       <ul class="productos-lista">
         {productos.map((p) => {
@@ -134,14 +111,43 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
     </div>
   </section>
 
+  <!-- Resultados: Gen.On, Magnetic y las cifras del año, en una sola noche que termina al amanecer -->
+  <div class="resultados" id="casos" data-hondo>
+  <!-- Gen.On: el valor de un empujón pequeño -->
+  <section class="genon grano" data-avance>
+    <Borde semilla={14} />
+    <div class="caja genon-in">
+      <p class="nombre"><Distintivo id="gen-on" /> Gen.On</p>
+      <h2 class="t-1" data-palabras>Empezar es fácil. Seguir es otra historia</h2>
+      <p class="t-guia" data-ver>Gen.On acompaña a las personas durante un tratamiento, un curso o un cambio de hábito. Les pregunta cómo van y, si se detuvieron, les propone un paso pequeño para volver.</p>
+    </div>
+    <div class="genon-escena" data-avance><Rocio densidad={1} /><Escena nombre="domino" alt="Un niño pequeño empuja una ficha diminuta. Al final de la fila hay una ficha naranja enorme, a punto de moverse" /></div>
+  </section>
+  <section class="ventanas grano" data-avance>
+    <Borde semilla={20} />
+    <div class="ventanas-foto">
+      <img src={amanece.src} width={amanece.width} height={amanece.height} alt="Un barrio en la montaña antes del amanecer. Las ventanas se van encendiendo" loading="lazy" decoding="async" />
+      <svg viewBox="0 0 1638 922" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">{luces.map(([x, y, an, al], i) => <g class="luz-casa" style={`--t:${(0.3 + (i * 0.618 % 1) * 0.52).toFixed(2)}`}><circle cx={x} cy={y} r={an * 2.6} fill="url(#brillo-casa)" /><rect x={x - an / 2} y={y - al / 2} width={an} height={al} rx="1.5" /></g>)}<defs><radialGradient id="brillo-casa"><stop stop-color="#fa9209" stop-opacity=".62" /><stop offset="1" stop-color="#fa9209" stop-opacity="0" /></radialGradient></defs></svg>
+      <p class="t-nota">Imagen de referencia, creada con IA</p></div>
+    <div class="caja ventanas-in">
+      <div class="ventanas-texto" data-ver>
+        <p class="t-guia">En un curso médico volvió el 28,7 % de quienes lo habían abandonado y recibieron los mensajes. Sin ellos volvió el 2,1 %.</p>
+        <p class="t-guia">En cada grupo, los cuadros iluminados son las personas que volvieron, de cada cien.</p>
+        <a class="boton" href="/gen-on/">Conozca Gen.On <Flecha /></a>
+      </div>
+      <Regreso />
+    </div>
+  </section>
+
   <!-- Un caso: la gente de verdad -->
-  <section class="caso grano" id="casos" data-avance>
+  <section class="caso grano" data-avance>
     <Borde semilla={23} />
     <div class="caso-foto"><img src={cucuta.src} width={cucuta.width} height={cucuta.height} alt="Un salón lleno de mesas con personas conversando durante la rueda de negocios en Cúcuta" loading="lazy" decoding="async" /></div>
     <div class="caja caso-in">
-      <h2 class="t-1" data-palabras>Faltaron mesas, y fue una gran noticia</h2>
+      <div class="caso-titulo"><p class="nombre"><Distintivo id="magnetic" /> Magnetic</p>
+      <h2 class="t-1" data-palabras>Faltaron mesas, y fue una gran noticia</h2></div>
       <div class="caso-lado">
-        <p class="t-guia" data-ver>En octubre, la Cámara Colombo Venezolana reunió en Cúcuta a 308 personas de 230 empresas. Para esos dos días se pidieron 1.256 reuniones, y las 15 mesas del comienzo se quedaron cortas. Hubo que llegar a 22 para que más gente alcanzara a sentarse a conversar.</p>
+        <p class="t-guia" data-ver>En octubre, la Cámara Colombo Venezolana reunió en Cúcuta a 308 personas de 230 empresas. Para esos dos días se pidieron 1.256 reuniones, y las 15 mesas del comienzo no alcanzaron. Fue necesario llegar a 22 para que más personas pudieran reunirse.</p>
         <figure class="mesas" data-ver>
           <ul aria-hidden="true">{Array.from({ length: 22 }, (_, i) => <li class:list={{ nueva: i >= 15 }} style={`--n:${i}`}>{i + 1}</li>)}</ul>
           <figcaption class="t-nota"><span><i></i>Las 15 mesas del comienzo</span><span><i class="nueva"></i>Las 7 que se agregaron</span></figcaption>
@@ -157,16 +163,18 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
       <h2 class="t-2" data-palabras data-despejar>Mire cuánta gente se encontró este año</h2>
       <div class="cielo-grande" data-despejar>
         <strong class="t-num"><span class="solo-lector">36.109</span><span data-cuenta aria-hidden="true">36.109</span></strong>
-        <p class="t-guia">asistencias en vivo a eventos transmitidos con Gen.Live. <span class="solo-js">En este cielo hay una luz por cada una.</span></p>
+        <p class="t-guia">asistencias en vivo a eventos transmitidos con Gen.Live. <span class="solo-js">Cada luz de este cielo representa una.</span></p>
       </div>
       <ul>
-        <li data-despejar><strong>5.048</strong> <span>veces alguien pidió reunirse con otra persona, en diez encuentros con Magnetic.</span></li>
-        <li data-despejar><strong>259</strong> <span>investigaciones encontraron su lugar en los pósters digitales del congreso de ACHO.</span></li>
+        <li data-despejar><strong>5.048</strong> <span>solicitudes de reunión en diez encuentros con Magnetic.</span></li>
+        <li data-despejar><strong>259</strong> <span>investigaciones en los pósters digitales del congreso de ACHO.</span></li>
       </ul>
       <p class="t-nota" data-despejar>Cifras de 2026. Las de Gen.Live van hasta el 18 de noviembre.</p>
+      <a class="boton" href="/casos/" data-despejar>Conozca más casos <Flecha /></a>
     </div>
     <div class="cielo-escena"><Escena nombre="telescopio" alt="Una persona mira por un telescopio hacia una estrella naranja" /></div>
   </section>
+  </div>
 
   <!-- Quiénes somos -->
   <section class="seccion nosotros muro" id="nosotros">
@@ -176,7 +184,7 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
       <div>
         <h2 class="t-2" data-palabras>Dos miradas que se encontraron</h2>
         <p class="t-guia" data-ver>A Juan Carlos le fascina entender cómo funcionan las cosas e inventar otras nuevas. A Lina le fascinan las personas y lo que pasa cuando por fin logran comunicarse. Se pusieron a conversar, y de esa conversación nació Geniality.</p>
-        <p class="t-guia" data-ver>Nació con una idea sencilla: que la tecnología sea el medio y las personas, el propósito. Por eso existe Gen.On, para que alguien retome lo que había dejado. Magnetic, para que dos personas que se necesitan se encuentren. Y Gen.oma, para que lo que un equipo ha aprendido no se pierda.</p>
+        <p class="t-guia" data-ver>Desde entonces trabajamos con una idea sencilla: la tecnología es el medio y las personas son el propósito. Así creamos Gen.On, que ayuda a retomar lo que se había dejado, Magnetic, que reúne a personas que pueden hacer negocios juntas, y Gen.oma, que conserva lo que un equipo ha aprendido.</p>
       </div>
     </div>
   </section>
@@ -185,8 +193,9 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
   <section class="cierre" id="hablemos" data-avance>
     <div class="cierre-escena"><Rocio densidad={1.1} goteo={5} /><Escena nombre="bufanda" alt="Una niña abre los brazos y vuelve la cara hacia un sol enorme. El viento le mueve la bufanda" /></div>
     <div class="caja cierre-in">
-      <h2 class="t-1" data-palabras>¿Qué le gustaría que su gente pudiera hacer?</h2>
-      <p class="t-guia" data-ver>Cuéntenoslo como le salga: una idea a medias, una preocupación, una fecha que ya se acerca. Conversemos media hora y, si no somos los indicados, también se lo diremos.</p>
+      <h2 class="t-1" data-palabras>¿Qué le gustaría hacer posible para su gente?</h2>
+      <p class="t-guia" data-ver>En Geniality creemos que siempre hay nuevas posibilidades para aprender, conectar, compartir conocimiento y hacer las cosas de una manera diferente.</p>
+      <p class="t-guia" data-ver>Cuéntenos qué quiere lograr en su organización y qué le gustaría que las personas pudieran hacer. Nos gustaría conocer su contexto y conversar sobre cómo podemos ayudarle a hacerlo posible.</p>
       <div class="cierre-botones" data-ver>
         <a class="boton boton--azul" href={sitio.whatsappHref} target="_blank" rel="noopener">Escribir por WhatsApp <Flecha fuera /></a>
         <a class="boton boton--linea" href={`mailto:${sitio.correo}`}>{sitio.correo}</a>
@@ -231,19 +240,15 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
   .ruido-fijo { position: relative; overflow: hidden; display: grid; padding-block: 96px 0; background: radial-gradient(80% 60% at 70% 92%, #28597a, var(--azul) 45%, var(--noche)); }
   .ruido canvas[data-ruido] { position: absolute; inset: 0; width: 100%; height: 100%; }
   .ruido-in { display: grid; gap: clamp(24px, 3vw, 44px); align-content: center; pointer-events: none; }
-  .ruido-texto { font-size: clamp(1.35rem, 2vw, 1.95rem); line-height: 1.38; font-weight: 520; letter-spacing: -0.018em; max-width: 29em; text-wrap: pretty; }
+  .ruido-texto { display: grid; gap: 1em; font-size: clamp(1.18rem, 1.5vw, 1.5rem); line-height: 1.45; letter-spacing: -0.01em; max-width: 29em; color: #e4edf2; text-wrap: pretty; }
   .ruido-escena { position: relative; order: 2; width: min(88%, 420px); margin: 24px auto 38px; }
   .ruido-escena::before { content: ''; position: absolute; left: -20%; bottom: 0; width: 76%; aspect-ratio: 1; background: radial-gradient(closest-side, rgba(255, 215, 163, 0.85), rgba(255, 215, 163, 0.34) 52%, transparent); opacity: calc(0.45 + var(--p) * 0.55); }
   .ruido-escena :global(.rocio) { width: 125%; left: 6%; top: -14%; opacity: calc(0.42 + var(--p) * 0.58); }
   @media (min-width: 900px) {
     .ruido-escena { position: absolute; right: max(3vw, calc(50vw - 740px)); bottom: -1.2%; width: min(46vw, 86vh); margin: 0; }
-    .ruido-texto { max-width: 21em; }
-    .ruido h2 { max-width: 9.5em; }
+    .ruido-texto { max-width: 25em; }
+    .ruido h2 { max-width: 9.6em; }
     .ruido-fijo { min-height: 100svh; padding-block: 90px; }
-  }
-  @media (min-width: 900px) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
-    :global(.js) .ruido { height: 230vh; }
-    :global(.js) .ruido-fijo { position: sticky; top: 0; height: 100vh; }
   }
 
   /* HISTORIAS */
@@ -323,19 +328,16 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
     .genon h2 { max-width: 9em; }
   }
 
-  /* VENTANAS */
-  .ventanas { --p: 1; z-index: 2; overflow-x: clip; padding-block: clamp(400px, 108vw, 680px) clamp(120px, 12vw, 190px); background: var(--noche); }
-  .ventanas > :global(.borde) { color: #0f3148; }
-  .ventanas-foto { position: absolute; inset: 0 0 auto; height: clamp(400px, 104vw, 680px); overflow: hidden; }
-  .ventanas-foto :is(img, svg) { position: absolute; inset: 0; width: 100%; height: 112%; object-fit: cover; object-position: 100% 50%; transform: translateY(calc((0.5 - var(--p)) * 9%)); }
-  .ventanas-foto svg { z-index: 1; mask-image: linear-gradient(#000 70%, transparent 82%); }
+  /* VENTANAS: la foto va detrás del resultado. Arriba queda el cielo, para leer; abajo, las casas que se encienden. */
+  .ventanas { --p: 1; --cielo: #123048; position: relative; z-index: 2; overflow-x: clip; color: #fff; --texto: #e4edf2; padding-block: clamp(110px, 10vw, 160px) clamp(300px, 33vw, 600px); background: linear-gradient(180deg, var(--cielo) 40%, var(--noche)); }
+  .ventanas > :global(.borde) { color: var(--cielo); }
+  .ventanas-foto { position: absolute; inset: auto 0 0; height: max(56.3vw, 620px); overflow: hidden; }
+  .ventanas-foto :is(img, svg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 100%; }
+  .ventanas-foto img { mask-image: linear-gradient(transparent, #000 34%); }
+  .ventanas-foto svg { z-index: 1; }
   .luz-casa { fill: #ffd08a; opacity: clamp(0, calc((var(--p) - var(--t)) * 9), 1); }
-  .ventanas-foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #0f3148, rgba(15, 49, 72, 0) 22%, rgba(8, 28, 43, 0) 74%, var(--noche) 98%); }
-  .ventanas-foto .t-nota { position: absolute; z-index: 1; right: var(--margen); top: 26px; font-size: 0.78rem; color: #c6d6e0; }
-  @media (min-width: 900px) {
-    .ventanas { padding-top: clamp(500px, 53vw, 1000px); }
-    .ventanas-foto { height: clamp(500px, 53vw, 1000px); }
-  }
+  .ventanas-foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18, 48, 72, 0) 80%, var(--noche)); }
+  .ventanas-foto .t-nota { position: absolute; z-index: 1; right: var(--margen); bottom: 22px; font-size: 0.78rem; color: #c6d6e0; }
   .ventanas-in { display: grid; gap: 56px; }
   .ventanas-texto { display: grid; gap: 22px; justify-items: start; align-content: center; }
   .ventanas-texto .t-guia:first-child { font-size: clamp(1.4rem, 2.1vw, 2rem); color: #fff; font-weight: 540; }
@@ -383,6 +385,7 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
   .caso-foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, var(--noche) 0, rgba(8, 28, 43, 0) 14%, rgba(8, 28, 43, 0.06) 44%, rgba(8, 28, 43, 0.86) 72%, var(--noche) 94%); }
   .caso-in { display: grid; align-content: end; gap: clamp(24px, 3vw, 44px); min-height: 118svh; padding-block: 56vh clamp(72px, 8vw, 120px); }
   .caso h2 { max-width: 9.6em; text-shadow: 0 2px 40px rgba(8, 28, 43, 0.7); }
+  .caso-titulo { display: grid; gap: 20px; justify-items: start; }
   .caso-lado { display: grid; gap: 36px; }
   .caso .t-guia { max-width: 48ch; }
   .mesas ul { display: flex; flex-wrap: wrap; gap: 9px; max-width: 520px; }

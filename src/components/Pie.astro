@@ -9,7 +9,7 @@ const anio = new Date().getFullYear();
   <div class="caja">
     <div class="pie-mapa">
       <div class="pie-marca"><Marca /><p class="t-texto">Bogotá, Colombia</p></div>
-      <div><p class="pie-t">Geniality</p><ul>{menu.map((m) => <li><a href={m.href}>{m.nombre}</a></li>)}<li><a href="/contacto/">Contacto</a></li><li><a href="/politica-de-datos/">Política de datos</a></li></ul></div>
+      <div><p class="pie-t">Geniality</p><ul>{menu.map((m) => <li><a href={m.fuera ?? m.href}>{m.nombre}</a></li>)}<li><a href="/contacto/">Contacto</a></li><li><a href="/politica-de-datos/">Política de datos</a></li></ul></div>
       <div><p class="pie-t">Productos</p><ul>{productos.filter((p) => !p.href?.startsWith('http')).map((p) => <li><a href={p.href}>{p.nombre}</a></li>)}</ul></div>
       <div><p class="pie-t">Nuestros otros sitios</p><ul>
         <li><a href={familia.genhealth}>Gen.Health</a></li><li><a href={familia.magnetic}>Magnetic</a></li><li><a href={familia.kinemo}>KINEMO</a></li>
