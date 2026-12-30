@@ -10,12 +10,12 @@ import Trazos from '@/components/Trazos.astro';
 import Tramo from '@/components/pagina/Tramo.astro';
 import buho from '@/assets/marca/simbolo-oscuro-grande.webp';
 ---
-<Base titulo="Nosotros: quiénes están detrás de Geniality" descripcion="Un ingeniero que inventa productos y una fonoaudióloga que estudia la comunicación crearon Geniality para ampliar lo que las personas pueden hacer." ocultarEnBuscadores>
+<Base titulo="Nosotros: quiénes están detrás de Geniality" descripcion="Juan Carlos y Lina crearon Geniality para ampliar lo que las personas pueden hacer. Conozca al equipo y la manera en que trabaja." ocultarEnBuscadores>
   <Trazos />
   <section class="nos muro">
     <div class="caja nos-in">
       <div><h1 class="t-1">Del ruido al mensaje</h1>
-        <p class="t-guia">Nuestro logo empieza con fragmentos sueltos. De ellos aparece un búho que observa y comprende, y su contorno termina siendo un globo de diálogo. Así nos gusta trabajar: escuchamos con calma hasta encontrar lo esencial y lo convertimos en algo que las personas puedan usar.</p></div>
+        <p class="t-guia">En nuestro logo, varios fragmentos sueltos forman un búho y también un globo de diálogo. Representa la manera en que trabajamos: escuchamos, tratamos de comprender lo esencial y lo convertimos en algo útil para las personas.</p></div>
       <div class="nos-buho"><Rocio densidad={0.8} /><img src={buho.src} width={buho.width} height={buho.height} alt="Símbolo de Geniality: fragmentos sueltos que se juntan hasta formar un búho dentro de un globo de diálogo" /></div>
     </div>
   </section>
@@ -26,25 +26,25 @@ import buho from '@/assets/marca/simbolo-oscuro-grande.webp';
   </section>
 
   <Tramo semilla={16} al="debajo" grande titulo="Ampliar lo que las personas pueden hacer">
-    <Fragment slot="texto"><p class="t-guia" data-ver>Eso nació del encuentro: que la tecnología sea el medio y las personas, el propósito. A veces es un médico que aprende en vivo con colegas de otros países. A veces, dos empresarios que no se conocían y encontraron una oportunidad. Y a veces, alguien que retomó el curso que había dejado.</p></Fragment>
+    <Fragment slot="texto"><p class="t-guia" data-ver>Esa es la idea que nos une: la tecnología es el medio y las personas son el propósito. Con ella trabajamos para que un médico pueda aprender con colegas de otros países, dos empresarios se conozcan y una persona retome el curso que había dejado.</p></Fragment>
     <RuidoOrden semilla={3} />
   </Tramo>
 
-  <Tramo piel="noche" semilla={28} titulo="Un año que se puede contar" al="debajo" texto="Trabajamos en Bogotá, Medellín, Cartagena y Cúcuta." nota="Cifras de 2026. Las de Gen.Live van hasta el 18 de noviembre.">
+  <Tramo piel="noche" semilla={28} titulo="Nuestro trabajo en 2026" al="debajo" texto="Trabajamos en Bogotá, Medellín, Cartagena y Cúcuta." nota="Cifras de 2026. Las de Gen.Live van hasta el 18 de noviembre.">
     <div class="cifras" data-ver><p><strong>12.032</strong><span>personas asistieron en vivo a alguno de los 61 eventos de Gen.Live</span></p><p><strong>5.048</strong><span>solicitudes de reunión en diez encuentros con Magnetic</span></p><p><strong>259</strong><span>investigaciones en los pósters digitales del congreso de ACHO</span></p></div>
   </Tramo>
 
-  <Tramo piel="alba" semilla={39} titulo="Personas que miran el mismo problema desde lugares distintos"
-    texto="En la misma mesa se sientan ingenieros, diseñadores, productores y comunicadoras que también son profesionales de la salud. Esa mezcla hace que las conversaciones sean más largas y las soluciones, más completas.">
+  <Tramo piel="alba" semilla={39} titulo="Un equipo con distintas profesiones"
+    texto="En nuestro equipo trabajan ingenieros, diseñadores, productores y comunicadoras que también son profesionales de la salud. Tener miradas distintas nos ayuda a entender mejor cada proyecto.">
     <svg class="mesa" viewBox="0 0 520 460" aria-hidden="true"><ellipse cx="260" cy="230" rx="150" ry="118" fill="#fff" /><use href="#t-globo-t" transform="translate(180 148) scale(1.18)" fill="#fa9209" />
       {[['r', 260, 48], ['t', 432, 122], ['c', 462, 292], ['r', 330, 408], ['t', 176, 408], ['c', 58, 292], ['t', 88, 122]].map(([f, x, y], i) => <g transform={`translate(${x} ${y})`}><g class="sienta" style={`--n:${i}`}>{f === 'r' ? <rect x="-32" y="-32" width="64" height="64" /> : f === 'c' ? <circle r="35" /> : <path d="M0-40L40 32H-40Z" />}</g></g>)}</svg>
   </Tramo>
 
-  <Tramo semilla={50} al="debajo" titulo="La confianza de quien nos abre la puerta">
-    <ol class="cuidar"><li data-ver>La inteligencia artificial apoya y las personas deciden.</li><li data-ver>Sus datos y su conocimiento siguen siendo suyos.</li><li data-ver>Cuando un patrocinador participa, se dice.</li></ol>
+  <Tramo semilla={50} al="debajo" titulo="Lo que puede esperar de nosotros">
+    <ol class="cuidar"><li data-ver>La inteligencia artificial apoya y las personas deciden.</li><li data-ver>Sus datos y su conocimiento siguen siendo suyos.</li><li data-ver>Cuando un patrocinador participa, lo informamos.</li></ol>
   </Tramo>
 
-  <section class="nos-fin"><Borde semilla={61} /><div class="caja"><h2 class="t-1" data-palabras>Nos encantaría conocer su historia</h2><p class="t-guia" data-ver>Escríbanos cuando quiera. Siempre empezamos por escuchar.</p><a class="boton boton--azul" href="/contacto/" data-ver>Contarles mi historia <Flecha /></a></div></section>
+  <section class="nos-fin"><Borde semilla={61} /><div class="caja"><h2 class="t-1" data-palabras>Nos gustaría conocer su organización</h2><p class="t-guia" data-ver>Cuéntenos qué quiere lograr y conversemos sobre cómo podemos ayudarle.</p><a class="boton boton--azul" href="/contacto/" data-ver>Escribirnos <Flecha /></a></div></section>
 </Base>
 <script>import '@/scripts/portada.js';</script>
 <style>
