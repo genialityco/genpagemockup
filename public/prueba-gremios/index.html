@@ -1,0 +1,4 @@
+<!doctype html><meta name="robots" content="noindex"><meta charset="utf-8"><title>Prueba</title><style>body{margin:0;display:flex;gap:16px;background:#ccc}iframe{border:0;height:844px;flex:none}</style><script>
+const q=new URLSearchParams(location.search),v=(q.get('v')||'0,1,2').split(','),w=+(q.get('w')||390),p=q.get('p')||'/gremios/',alto=844,salto=+(q.get('s')||760);
+v.forEach(n=>{const f=document.createElement('iframe');f.src=p;f.style.width=w+'px';document.body.append(f);f.onload=()=>{const W=f.contentWindow;let y=0,m=n*salto;W.document.documentElement.style.scrollBehavior='auto';const a=setInterval(()=>{y=Math.min(m,y+400);W.scrollTo(0,y);if(y>=m)clearInterval(a)},60)}})
+</script>
