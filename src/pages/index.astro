@@ -247,8 +247,8 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
   @media (min-width: 900px) {
     .ruido-escena { position: absolute; right: max(3vw, calc(50vw - 740px)); bottom: -1.2%; width: min(46vw, 86vh); margin: 0; }
     .ruido-texto { max-width: 25em; }
-    .ruido h2 { max-width: 9.6em; }
-    .ruido-fijo { min-height: 100svh; padding-block: 90px; }
+    .ruido h2 { font-size: clamp(2.6rem, 4.4vw, 4.6rem); max-width: 10.6em; }
+    .ruido-fijo { min-height: 100svh; padding-block: calc(var(--cabeza) + 40px) 90px; }
   }
 
   /* HISTORIAS */
