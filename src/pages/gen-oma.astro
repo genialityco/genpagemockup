@@ -10,16 +10,16 @@ const dudas = ['¿Dónde quedó el acta?', '¿Por qué se decidió así?', '¿A 
   titulo="Gen.oma: el conocimiento de su organización, con IA"
   descripcion="Gen.oma responde las preguntas de su equipo con los documentos y las charlas de su organización, y muestra la fuente. Puede funcionar en sus propios equipos."
   frase="Todo lo que su equipo sabe, a la mano"
-  texto="Su equipo lleva años aprendiendo. Gen.oma reúne lo que ha aprendido y responde con ello, mostrando siempre de dónde sale cada respuesta."
-  cierre={{ titulo: 'Tráiganos tres videos y una pregunta', texto: 'Con ese material le mostramos cómo Gen.oma encuentra el momento exacto en que su experto lo explicó.' }}
+  texto="Gen.oma reúne lo que su organización ha aprendido durante años y con eso responde las preguntas de su equipo. Siempre muestra de dónde sale cada respuesta."
+  cierre={{ titulo: 'Tráiganos tres videos y una pregunta', texto: 'Con ese material le mostramos cómo Gen.oma encuentra el momento en que su experto lo explicó.' }}
   preguntas={[
-    { p: '¿Se puede equivocar?', r: 'Sí, como cualquier herramienta. Por eso muestra la fuente, y por eso quienes conocen el tema lo prueban antes de abrirlo a los demás.' },
-    { p: '¿Lo nuestro se mezcla con lo de otras organizaciones?', r: 'No. Cada organización tiene su propio Gen.oma.' },
-    { p: '¿Qué necesitamos para empezar?', r: 'Unos cuantos documentos o grabaciones, y alguien que conozca bien el tema.' },
+    { p: '¿Se puede equivocar?', r: 'Sí, como cualquier herramienta. Por eso muestra la fuente, y por eso quienes conocen el tema lo prueban antes de abrirlo a todo el equipo.' },
+    { p: '¿Nuestra información se mezcla con la de otras organizaciones?', r: 'No. Cada organización tiene su propio Gen.oma.' },
+    { p: '¿Qué necesitamos para empezar?', r: 'Algunos documentos o grabaciones, y una persona que conozca bien el tema.' },
   ]}>
 
   <Tramo semilla={6} titulo="Siempre hay alguien que se acuerda"
-    texto="En casi todas las organizaciones hay una persona a la que todos le preguntan. Sabe por qué se tomó aquella decisión, dónde quedó el documento y cómo se resolvió la última vez. Cuando sale a vacaciones, el equipo espera. Cuando se va, hay que empezar de nuevo.">
+    texto="En muchas organizaciones hay una persona a la que todos le preguntan, porque conoce la historia de las decisiones y sabe dónde está cada documento. Cuando esa persona no está, el trabajo se demora o hay que empezar de nuevo.">
     <div class="memoria" aria-hidden="true">
       {dudas.map((d, i) => <p style={`--t:${(0.1 + i * 0.07).toFixed(2)};--i:${i}`}>{d}</p>)}
       <svg viewBox="190 0 300 470"><use href="#t-da-cabeza" /><use href="#t-da-cuerpo" /><use href="#t-da-brazo" /></svg>
@@ -27,7 +27,7 @@ const dudas = ['¿Dónde quedó el acta?', '¿Por qué se decidió así?', '¿A 
   </Tramo>
 
   <Tramo piel="naranja" semilla={15} al="inverso" titulo="Su equipo ya le pregunta a la inteligencia artificial"
-    texto="Esas herramientas no conocen lo que su organización ha aprendido. Gen.oma parte justamente de ahí: de sus documentos y de lo que sus expertos han explicado en charlas y clases.">
+    texto="Las herramientas de uso general no conocen la experiencia de su organización. Gen.oma parte de sus documentos y de lo que sus expertos han explicado en charlas y clases.">
     <figure class="ochenta" data-ver>
       <Cien valor={82} forma="circulo" />
       <figcaption><strong>82 %</strong><span>de los empleados consultados en Colombia dijo apoyarse, de forma usual u ocasional, en herramientas personales de inteligencia artificial para su trabajo. Encuesta de EY, publicada en febrero de 2026.</span></figcaption>
@@ -35,7 +35,7 @@ const dudas = ['¿Dónde quedó el acta?', '¿Por qué se decidió así?', '¿A 
   </Tramo>
 
   <Tramo piel="azul" semilla={26} titulo="Cada respuesta dice de dónde viene"
-    texto="La persona pregunta con sus palabras y recibe la respuesta con el documento, el año y la página. Así puede confiar en ella o ir a revisar el original.">
+    texto="La persona pregunta con sus palabras y recibe la respuesta con el documento, el año y la página. Así puede revisar el original cuando lo necesite.">
     <figure class="fuente">
       <p class="fuente-p">¿Cuántas personas hacen falta para aprobar un cambio en los estatutos?</p>
       <div class="hoja"><span>Estatutos · 2019</span><i></i><i></i><i style="--w:72%"></i>
@@ -45,8 +45,8 @@ const dudas = ['¿Dónde quedó el acta?', '¿Por qué se decidió así?', '¿A 
     </figure>
   </Tramo>
 
-  <Tramo piel="noche" semilla={37} al="inverso" titulo="Su conocimiento puede quedarse en casa"
-    texto="Gen.oma puede funcionar en los equipos de su propia organización, sin enviar los documentos a un servicio externo. Y ustedes deciden quién lo consulta.">
+  <Tramo piel="noche" semilla={37} al="inverso" titulo="Su información puede quedarse en su organización"
+    texto="Gen.oma puede funcionar en sus propios equipos, sin enviar los documentos a un servicio externo. Ustedes deciden quién lo consulta.">
     <div class="casa" aria-hidden="true">
       <Rocio color="#ffd7a3" densidad={0.9} />
       <svg viewBox="0 0 600 520"><path class="techo" d="M300 18L574 214 540 252 508 230V506H92V230L60 252 26 214Z" /><path class="luz-c" d="M168 506V286Q168 178 300 178T432 286V506Z" />
@@ -56,13 +56,13 @@ const dudas = ['¿Dónde quedó el acta?', '¿Por qué se decidió así?', '¿A 
     </div>
   </Tramo>
 
-  <Tramo semilla={48} al="debajo" titulo="Para quienes han construido algo que vale la pena conservar">
+  <Tramo semilla={48} al="debajo" titulo="Para organizaciones con experiencia que vale la pena conservar">
     <Quienes lista={[
-      { nombre: 'Una asociación médica', texto: 'Cuyos especialistas llevan décadas escribiendo guías.' },
-      { nombre: 'Un gremio', texto: 'Que responde cada semana las mismas dudas sobre normas y convenios.' },
-      { nombre: 'Una empresa', texto: 'Que quiere que quien llega hoy aprenda de quienes llevan veinte años.' },
+      { nombre: 'Una asociación médica', texto: 'Que quiere facilitar la consulta de las guías que han escrito sus especialistas.' },
+      { nombre: 'Un gremio', texto: 'Que recibe con frecuencia las mismas preguntas sobre normas y convenios.' },
+      { nombre: 'Una empresa', texto: 'Que quiere que las personas nuevas aprendan de quienes tienen más experiencia.' },
     ]} />
-    <div class="luego" data-ver><h3 class="t-3">Y después, que adelante trabajo</h3><p class="t-guia">Ese mismo conocimiento puede ayudar a preparar un informe o a dejar listo un primer borrador. Es el paso siguiente, y lo damos con cada organización a partir de una tarea concreta.</p></div>
+    <div class="luego" data-ver><h3 class="t-3">También puede adelantar trabajo</h3><p class="t-guia">Ese mismo conocimiento sirve para preparar un informe o un primer borrador. Lo hacemos con cada organización como un segundo paso, a partir de una tarea concreta.</p></div>
   </Tramo>
 </Producto>
 <style>

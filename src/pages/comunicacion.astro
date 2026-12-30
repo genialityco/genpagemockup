@@ -5,28 +5,28 @@ import Tramo from '@/components/pagina/Tramo.astro';
 <Producto id="comunicacion" viva="globos" piel="muro" tono="dia"
   titulo="Comunicación para asociaciones y gremios"
   descripcion="Redes, web, diseño y prensa para asociaciones y gremios, con comunicadoras que son profesionales de la salud. Casos de COLFI y ASCOFAME."
-  frase="Que lo encuentren cuando lo buscan"
-  texto="Su asociación o su gremio trabaja todo el año por su gente. A veces su gente es la última en enterarse. Le ayudamos a contarlo."
+  frase="Que más personas conozcan lo que ustedes hacen"
+  texto="Las asociaciones y los gremios trabajan todo el año por su gente y no siempre alcanzan a contarlo. Los acompañamos en redes, web, diseño y prensa."
   mensaje="Hola, quiero conversar sobre la comunicación de mi organización"
-  cierre={{ titulo: '¿Qué hicieron este año que casi nadie supo?', texto: 'Empecemos por ahí.' }}>
+  cierre={{ titulo: 'Conversemos sobre su organización', texto: 'Nos gustaría conocer lo que hacen y a quiénes les interesa llegar.' }}>
 
-  <Tramo piel="bruma" semilla={11} titulo="Un buen trabajo que nadie vio"
-    texto="Se logró cambiar una norma, se capacitó a cientos de personas, se defendió a un colega. Y en las redes, ese día, salió una felicitación genérica. Muchas veces lo importante ya pasó y solo falta que alguien lo cuente bien.">
+  <Tramo piel="bruma" semilla={11} titulo="Un buen trabajo que pocos conocieron"
+    texto="Muchas organizaciones logran cosas importantes para sus afiliados y en sus redes solo aparecen felicitaciones y fechas especiales. Les ayudamos a identificar esas noticias y a contarlas con claridad.">
     <div class="muro-c" aria-hidden="true">{Array.from({ length: 9 }, (_, i) => i === 4
       ? <p class="importa"><span>Se cambió la norma. Desde hoy, cientos de colegas trabajan más tranquilos.</span></p>
       : <p style={`--i:${i}`}>¡Feliz día!</p>)}</div>
   </Tramo>
 
   <Tramo piel="azul" semilla={23} al="inverso" titulo="Primero entendemos, después publicamos"
-    texto="En salud escriben comunicadoras que también son profesionales de la salud. Leen el estudio, le preguntan al experto y buscan las palabras que un paciente o un residente entendería.">
+    texto="En los temas de salud trabajan comunicadoras que también son profesionales de la salud. Leen el estudio, consultan al experto y lo explican con palabras que un paciente o un residente puede entender.">
     <figure class="traduce">
       <blockquote class="antes"><span>Como llega</span><p>La baja adherencia terapéutica en patologías crónicas se asocia a la percepción de mejoría sintomática temprana.</p></blockquote>
-      <blockquote class="despues"><span>Como lo contamos</span><p>Muchas personas dejan el tratamiento cuando empiezan a sentirse mejor. Justo ahí es cuando más conviene seguir.</p></blockquote>
+      <blockquote class="despues"><span>Como lo contamos</span><p>Muchas personas dejan el tratamiento cuando empiezan a sentirse mejor. Por eso es importante conversar con su médico antes de suspenderlo.</p></blockquote>
       <figcaption class="t-nota">Ejemplo para mostrar cómo trabajamos.</figcaption>
     </figure>
   </Tramo>
 
-  <Tramo piel="naranja" semilla={35} al="debajo" grande titulo="El día en que una profesión se sintió orgullosa">
+  <Tramo piel="naranja" semilla={35} al="debajo" grande titulo="Una profesión celebró su día">
     <Fragment slot="texto"><p class="t-guia" data-ver>En septiembre de 2026, la publicación del Colegio Colombiano de Fisioterapeutas por el Día Mundial de la Fisioterapia tuvo 44.916 reproducciones.</p></Fragment>
     <div class="colfi" data-ver>
       <p class="colfi-n">44.916</p>
@@ -36,13 +36,13 @@ import Tramo from '@/components/pagina/Tramo.astro';
     </div>
   </Tramo>
 
-  <Tramo semilla={46} al="debajo" titulo="Un congreso mundial que se hizo ver"
+  <Tramo semilla={46} al="debajo" titulo="La comunicación de un congreso mundial"
     texto="Entre febrero y abril de 2026, la cuenta de Instagram de la Asociación Colombiana de Facultades de Medicina acompañó su congreso, desde los preparativos hasta el último día.">
     <div class="ascofame" data-ver><p>222.564</p><span>visualizaciones en esos tres meses</span></div>
   </Tramo>
 
-  <Tramo piel="noche" semilla={57} titulo="¿Qué responde la inteligencia artificial cuando le preguntan por ustedes?"
-    texto="Cada vez más personas le preguntan primero a un asistente. Ayudamos a que la respuesta incluya lo que su organización sabe y ha hecho.">
+  <Tramo piel="noche" semilla={57} titulo="Que la inteligencia artificial también los conozca"
+    texto="Cada vez más personas consultan primero a un asistente de inteligencia artificial. Ayudamos a que la respuesta incluya lo que su organización sabe y ha hecho.">
     <div class="busca-c" aria-hidden="true"><p class="busca-p"><span>¿Quién me puede orientar sobre esto en Colombia?</span></p>
       <ul>{[86, 64, 78].map((w, i) => <li style={`--n:${i}`}><i style={`width:${w}%`}></i><i style={`width:${w - 22}%`}></i></li>)}<li class="ustedes"><b>Su organización</b><span>lo que sabe y lo que ha hecho</span></li></ul></div>
   </Tramo>

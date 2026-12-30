@@ -7,14 +7,14 @@ import Rocio from '@/components/Rocio.astro';
 import Trazos from '@/components/Trazos.astro';
 import { sitio, soluciones } from '@/data/sitio';
 ---
-<Base titulo="Contacto: cuéntenos en qué está pensando · Geniality" descripcion="Un evento con fecha, una idea que apenas empieza o algo que hoy no está saliendo como quisiera. Le responde una persona de nuestro equipo.">
+<Base titulo="Contacto: cuéntenos en qué está pensando · Geniality" descripcion="Cuéntenos de su evento, su proyecto o lo que quiere mejorar en su organización. Le responde una persona de nuestro equipo.">
   <Trazos />
   <section class="contacto muro">
     <div class="contacto-luz" aria-hidden="true"><Rocio color="#fdbb68" densidad={0.9} /></div>
     <div class="caja contacto-in">
       <div class="contacto-dice">
         <h1 class="t-1">Cuéntenos en qué está pensando</h1>
-        <p class="t-guia">Puede ser un evento con fecha, una idea que apenas empieza o algo que hoy no está saliendo como quisiera. Le responde una persona de nuestro equipo.</p>
+        <p class="t-guia">Puede ser un evento, un proyecto nuevo o algo que quiera mejorar en su organización. Le responde una persona de nuestro equipo.</p>
         <div class="contacto-escena"><Escena nombre="latas" alt="Una niña y un niño conversan con dos latas unidas por un hilo" /></div>
       </div>
       <form data-contacto novalidate action={`mailto:${sitio.correo}`} method="post" enctype="text/plain">
@@ -32,7 +32,7 @@ import { sitio, soluciones } from '@/data/sitio';
     </div>
   </section>
   <section class="directo grano"><Borde semilla={19} />
-    <div class="caja"><h2 class="t-2" data-palabras>O escríbanos como a un conocido</h2>
+    <div class="caja"><h2 class="t-2" data-palabras>También puede escribirnos directamente</h2>
       <div class="directo-b" data-ver><a class="boton" href={sitio.whatsappHref} target="_blank" rel="noopener">WhatsApp {sitio.whatsapp} <Flecha fuera /></a><a class="boton boton--linea" href={`mailto:${sitio.correo}`}>{sitio.correo}</a></div></div>
   </section>
 </Base>
@@ -43,7 +43,7 @@ import { sitio, soluciones } from '@/data/sitio';
   const q = new URLSearchParams(location.search), sobre = nombres[q.get('sobre') ?? ''], con = (q.get('con') ?? '').replace(/[^\p{L}, ]/gu, '').slice(0, 80);
   const campo = (n: string) => forma.elements.namedItem(n) as HTMLInputElement;
   if (sobre) campo('mensaje').value = con ? `Quiero conversar sobre ${con} de un evento.` : `Quiero conversar sobre ${sobre}.`;
-  const falta: Record<string, string> = { nombre: 'Nos falta su nombre.', mensaje: 'Cuéntenos, aunque sea en una frase, qué le gustaría lograr.', contacto: 'Déjenos un correo o un WhatsApp para responderle.', autoriza: 'Para responderle necesitamos su autorización.' };
+  const falta: Record<string, string> = { nombre: 'Nos falta su nombre.', mensaje: 'Cuéntenos qué le gustaría lograr.', contacto: 'Déjenos un correo o un WhatsApp para responderle.', autoriza: 'Para responderle necesitamos su autorización.' };
   forma.addEventListener('submit', (e) => {
     e.preventDefault(); listo.hidden = true;
     const vacio = Object.keys(falta).find((n) => !campo(n).checkValidity() || (n !== 'autoriza' && !campo(n).value.trim()));

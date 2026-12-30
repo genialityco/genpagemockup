@@ -12,23 +12,23 @@ import andicom from '@/assets/fotos/andicom.webp';
 import { familia, productos } from '@/data/sitio';
 const grupos = [{ id: 'salud', nombre: 'Salud' }, { id: 'gremios', nombre: 'Gremios y cámaras' }, { id: 'eventos', nombre: 'Organizadores de eventos' }, { id: 'empresas', nombre: 'Empresas' }];
 const casos = [
-  { quien: 'Cámara Colombo Venezolana', cuando: 'octubre de 2026', titulo: 'Faltaron mesas, y fue una gran noticia', texto: '308 personas de 230 empresas se encontraron en Cúcuta. Para esos dos días se pidieron 1.256 reuniones, y hubo que pasar de 15 a 22 mesas.', producto: 'magnetic', de: ['gremios'], href: familia.magnetic, foto: cucuta, alt: 'Un salón lleno de mesas con personas conversando', ancho: true },
+  { quien: 'Cámara Colombo Venezolana', cuando: 'octubre de 2026', titulo: 'Faltaron mesas, y fue una gran noticia', texto: '308 personas de 230 empresas se encontraron en Cúcuta. Para esos dos días se pidieron 1.256 reuniones, y fue necesario pasar de 15 a 22 mesas.', producto: 'magnetic', de: ['gremios'], href: familia.magnetic, foto: cucuta, alt: 'Un salón lleno de mesas con personas conversando', ancho: true },
   { quien: 'Asociación Colombiana de Endocrinología', cuando: 'noviembre de 2026', titulo: '«Lo retomo pronto»', texto: 'Volvió el 28,7 % de quienes habían dejado un curso y recibieron los mensajes. Sin ellos volvió el 2,1 %.', producto: 'gen-on', de: ['salud'], href: '/gen-on/' },
-  { quien: 'ACHO', cuando: 'noviembre de 2026', titulo: '259 investigaciones con público', texto: '427 médicos votaron por los trabajos que más les gustaron. Al 93 % de los pósters lo abrió por lo menos una persona.', producto: 'gen-posters', de: ['salud', 'eventos'], href: '/gen-posters/', foto: acho, alt: 'Dos asistentes, de espaldas, leen un póster en una pantalla táctil' },
-  { quien: 'Fenalco Norte de Santander', cuando: 'septiembre de 2026', titulo: 'Una feria que Cúcuta no tenía', texto: '1.360 personas de 618 empresas se registraron en la 1.ª Feria Binacional de la Construcción y Ferretería. Se sentaron a conversar en 226 citas.', producto: 'magnetic', de: ['gremios', 'eventos'], href: familia.magnetic, foto: fenalco, alt: 'Una sala de citas con el reloj del turno en la pantalla', ancho: true },
-  { quien: 'COLFI', cuando: 'septiembre de 2026', titulo: 'El día en que una profesión se sintió orgullosa', texto: '44.916 reproducciones de una sola publicación, la del Día Mundial de la Fisioterapia.', producto: 'comunicacion', de: ['salud', 'gremios'], href: '/comunicacion/' },
-  { quien: 'ANDICOM', cuando: 'septiembre de 2026', titulo: 'Dos días y medio de fotos', texto: '574 personas se registraron para verse transformadas en las pantallas que recorrían el evento.', producto: 'kinemo', de: ['empresas', 'eventos'], href: familia.kinemo, foto: andicom, alt: 'Una visitante, de espaldas, usa su celular frente a la pantalla que alguien lleva en la espalda' },
-  { quien: 'ASCOFAME', cuando: 'febrero a abril de 2026', titulo: 'Un congreso mundial que se hizo ver', texto: '222.564 visualizaciones en Instagram mientras preparaba y vivía su congreso.', producto: 'comunicacion', de: ['salud', 'gremios'], href: '/comunicacion/' },
-  { quien: 'Asociación Colombiana de Neurología', titulo: 'Aliados que dijeron que sí', texto: 'Se superó la meta comercial con la industria.', producto: 'gen-lab', de: ['salud', 'eventos'], href: '/gen-lab/' },
+  { quien: 'ACHO', cuando: 'noviembre de 2026', titulo: '427 médicos votaron por las investigaciones', texto: 'El congreso presentó 259 trabajos en pósters digitales. El 93 % lo abrió por lo menos una persona.', producto: 'gen-posters', de: ['salud', 'eventos'], href: '/gen-posters/', foto: acho, alt: 'Dos asistentes, de espaldas, leen un póster en una pantalla táctil' },
+  { quien: 'Fenalco Norte de Santander', cuando: 'septiembre de 2026', titulo: 'La primera feria binacional de la construcción', texto: '1.360 personas de 618 empresas se registraron en la 1.ª Feria Binacional de la Construcción y Ferretería. Durante la feria hubo 226 citas de negocios.', producto: 'magnetic', de: ['gremios', 'eventos'], href: familia.magnetic, foto: fenalco, alt: 'Una sala de citas con el reloj del turno en la pantalla', ancho: true },
+  { quien: 'COLFI', cuando: 'septiembre de 2026', titulo: 'Una profesión celebró su día', texto: 'La publicación por el Día Mundial de la Fisioterapia tuvo 44.916 reproducciones.', producto: 'comunicacion', de: ['salud', 'gremios'], href: '/comunicacion/' },
+  { quien: 'ANDICOM', cuando: 'septiembre de 2026', titulo: 'Una experiencia que recorrió el evento', texto: 'Durante dos días y medio, 574 personas se registraron para verse transformadas en pantallas móviles.', producto: 'kinemo', de: ['empresas', 'eventos'], href: familia.kinemo, foto: andicom, alt: 'Una visitante, de espaldas, usa su celular frente a la pantalla que alguien lleva en la espalda' },
+  { quien: 'ASCOFAME', cuando: 'febrero a abril de 2026', titulo: 'La comunicación de un congreso mundial', texto: 'Su cuenta de Instagram tuvo 222.564 visualizaciones durante la preparación y los días del congreso.', producto: 'comunicacion', de: ['salud', 'gremios'], href: '/comunicacion/' },
+  { quien: 'Asociación Colombiana de Neurología', titulo: 'Una meta comercial superada', texto: 'La asociación superó su meta comercial con la industria.', producto: 'gen-lab', de: ['salud', 'eventos'], href: '/gen-lab/' },
 ].map((c) => ({ ...c, p: productos.find((p) => p.id === c.producto)! }));
 const usados = productos.filter((p) => casos.some((c) => c.producto === p.id));
 ---
-<Base titulo="Casos: lo que la gente alcanzó a hacer · Geniality" descripcion="Ruedas de negocios, congresos, cursos y campañas de 2026, contados con sus cifras: Cámara Colombo Venezolana, Fenalco, ACHO, ACE, COLFI, ASCOFAME y ANDICOM." viva tono="noche">
+<Base titulo="Casos: proyectos y resultados · Geniality" descripcion="Ruedas de negocios, congresos, cursos y campañas de 2026, contados con sus cifras: Cámara Colombo Venezolana, Fenalco, ACHO, ACE, COLFI, ASCOFAME y ANDICOM." viva tono="noche">
   <section class="casos-abre grano">
     <Rocio color="#fa9209" densidad={0.8} />
     <div class="caja">
-      <h1 class="t-1">Lo que la gente alcanzó a hacer</h1>
-      <p class="t-guia">Detrás de cada cifra hay alguien que llegó, preguntó, encontró a otra persona o terminó lo que había dejado a medias.</p>
+      <h1 class="t-1">Proyectos y resultados de 2026</h1>
+      <p class="t-guia">Estos son algunos de los proyectos que hicimos en 2026 junto con asociaciones, gremios y organizadores de eventos.</p>
     </div>
     <RuidoOrden semilla={8} />
   </section>
@@ -36,7 +36,7 @@ const usados = productos.filter((p) => casos.some((c) => c.producto === p.id));
     <Borde semilla={13} />
     <div class="caja">
       <div class="filtros solo-js" data-filtros>
-        <div role="group" aria-label="Por quién lo vivió"><button type="button" aria-pressed="true" data-ve="todos">Todos</button>{grupos.map((g) => <button type="button" aria-pressed="false" data-ve={g.id}>{g.nombre}</button>)}</div>
+        <div role="group" aria-label="Por tipo de organización"><button type="button" aria-pressed="true" data-ve="todos">Todos</button>{grupos.map((g) => <button type="button" aria-pressed="false" data-ve={g.id}>{g.nombre}</button>)}</div>
         <div role="group" aria-label="Por producto">{usados.map((p) => <button type="button" aria-pressed="false" data-ve={p.id}><Distintivo id={p.id} />{p.nombre}</button>)}</div>
         <p class="solo-lector" aria-live="polite" data-cuantos></p>
       </div>
@@ -51,7 +51,7 @@ const usados = productos.filter((p) => casos.some((c) => c.producto === p.id));
     </div>
   </section>
   <section class="casos-fin"><Borde semilla={27} />
-    <div class="caja"><h2 class="t-2" data-palabras>El siguiente podría ser el suyo</h2><a class="boton boton--azul" href="/contacto/" data-ver>Cuéntenos en qué está pensando <Flecha /></a></div>
+    <div class="caja"><h2 class="t-2" data-palabras>Conversemos sobre su proyecto</h2><a class="boton boton--azul" href="/contacto/" data-ver>Escríbanos <Flecha /></a></div>
   </section>
 </Base>
 <script>

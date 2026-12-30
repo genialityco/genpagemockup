@@ -12,20 +12,20 @@ const canales = ['WhatsApp', 'SMS', 'Correo', 'Su plataforma'];
   titulo="Gen.On: seguimiento que ayuda a las personas a continuar"
   descripcion="Gen.On acompaña a pacientes, estudiantes y afiliados por WhatsApp, SMS o correo para que completen lo que empezaron: un tratamiento, un curso o un hábito."
   frase="Para que lo que empieza llegue hasta el final"
-  texto="Hay días en que seguir cuesta. Gen.On acompaña a cada persona para que complete lo que empezó, sea un tratamiento, un curso o un hábito, con mensajes que la entienden y le devuelven las ganas."
-  cierre={{ titulo: 'Empecemos con un grupo pequeño', texto: 'Piense en esas personas que hoy están a punto de irse. Las acompañamos durante tres meses y al final usted verá cuántas volvieron y cuántas habrían vuelto sin los mensajes.' }}
+  texto="Gen.On acompaña a cada persona para que complete lo que empezó, sea un tratamiento, un curso o un hábito. Le escribe, tiene en cuenta su respuesta y la ayuda a continuar."
+  cierre={{ titulo: 'Empecemos con un grupo pequeño', texto: 'Acompañamos durante tres meses a un grupo de personas que podrían abandonar. Al final, usted podrá ver cuántas volvieron y cuántas habrían vuelto sin los mensajes.' }}
   preguntas={[
-    { p: '¿Es un programa de recordatorios?', r: 'Un recordatorio avisa y ahí termina. Gen.On espera la respuesta y con ella decide cómo continuar.' },
-    { p: '¿Reemplaza a mi equipo?', r: 'No. Le muestra a quién conviene llamar hoy. En salud, las decisiones siguen siendo del profesional.' },
-    { p: '¿No terminará cansando a la gente?', r: 'En el curso de la Asociación Colombiana de Endocrinología nadie recibió más de dos mensajes por semana.' },
+    { p: '¿Es un programa de recordatorios?', r: 'Es más que eso. Un recordatorio solo avisa. Gen.On recibe la respuesta de la persona y a partir de ella decide cómo continuar.' },
+    { p: '¿Reemplaza a mi equipo?', r: 'No. Le ayuda a saber a quién conviene llamar. En salud, las decisiones siguen siendo del profesional.' },
+    { p: '¿Los mensajes pueden llegar a cansar?', r: 'Cuidamos mucho la frecuencia. En el curso de la Asociación Colombiana de Endocrinología nadie recibió más de dos mensajes por semana.' },
     { p: '¿Qué pasa con los datos?', r: 'Cada persona autoriza su uso antes del primer mensaje, como lo pide la Ley 1581 de 2012.' },
   ]}>
 
-  <Tramo semilla={5} titulo="El abandono casi nunca hace ruido"
-    texto="Primero es un día que se salta, después una semana. Cuando la clínica, la universidad o el gremio se dan cuenta, la persona ya se fue y nadie alcanzó a preguntarle qué pasó.">
+  <Tramo semilla={5} titulo="El abandono suele pasar inadvertido"
+    texto="Una persona falta un día y después una semana. Cuando la clínica, la universidad o el gremio lo notan, muchas veces ya se fue y nadie alcanzó a preguntarle qué había pasado.">
     <figure class="dias">
       <div aria-hidden="true">{dias.map((d, i) => <i class:list={{ si: d }} style={`--t:${(0.12 + (i / dias.length) * 0.72).toFixed(3)}`} />)}</div>
-      <figcaption class="t-nota">Seis semanas de cualquiera. Cada cuadro es un día.</figcaption>
+      <figcaption class="t-nota">Un ejemplo de seis semanas. Cada cuadro es un día.</figcaption>
     </figure>
     <div class="mitad" slot="texto" data-ver>
       <p class="mitad-diez" aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <i class:list={{ si: i < 5 }} />)}</p>
@@ -33,8 +33,8 @@ const canales = ['WhatsApp', 'SMS', 'Correo', 'Su plataforma'];
     </div>
   </Tramo>
 
-  <Tramo piel="azul" semilla={12} al="inverso" titulo="Una conversación que se acuerda de cada quien"
-    texto="Gen.On pregunta cómo va la persona y continúa desde su respuesta. Si avanza, lo celebra con ella. Si se detuvo, quiere saber qué se le dificultó y le propone un paso pequeño para volver. Y cuando alguien necesita hablar con una persona, le avisa a su equipo.">
+  <Tramo piel="azul" semilla={12} al="inverso" titulo="Una conversación que tiene en cuenta a cada persona"
+    texto="Gen.On le pregunta a la persona cómo va y continúa a partir de lo que ella cuenta. Si avanza, la felicita. Si se detuvo, le pregunta qué se le dificultó y le propone un paso más sencillo para volver. Cuando alguien necesita hablar con una persona, avisa a su equipo.">
     <Charla nombre="Su clínica" mensajes={[
       { de: 'ellos', texto: 'Hola, Marta. La vez pasada me contó que las caminatas se le estaban complicando. ¿Cómo le fue esta semana?' },
       { de: 'persona', texto: 'No pude ninguna. Salgo muy tarde del trabajo.' },
@@ -44,8 +44,8 @@ const canales = ['WhatsApp', 'SMS', 'Correo', 'Su plataforma'];
     ]} />
   </Tramo>
 
-  <Tramo piel="alba" semilla={21} titulo="Donde su gente ya conversa"
-    texto="Puede ser WhatsApp, SMS o correo, o la plataforma que ustedes ya usan, por medio de un conector. Los mensajes llegan de parte de su organización, que es a quien la persona conoce y le tiene confianza.">
+  <Tramo piel="alba" semilla={21} titulo="Por los medios que su gente ya usa"
+    texto="Puede ser WhatsApp, SMS, correo o la plataforma que ustedes ya tienen, por medio de un conector. Los mensajes llegan de parte de su organización, que es la que la persona conoce.">
     <svg class="canales" viewBox="0 0 520 440" role="img" aria-label="WhatsApp, SMS, correo y la plataforma de su organización llegan a la misma conversación">
       {canales.map((c, i) => { const y = 55 + i * 110; return <g style={`--n:${i}`}>
         <path d={`M196 ${y}C300 ${y} 270 220 372 220`} pathLength="100" /><path class="pasa" d={`M196 ${y}C300 ${y} 270 220 372 220`} pathLength="100" />
@@ -56,18 +56,18 @@ const canales = ['WhatsApp', 'SMS', 'Correo', 'Su plataforma'];
 
   <Tramo piel="noche" semilla={33} al="inverso" titulo="Respondieron «lo retomo pronto», y casi la mitad ya volvió">
     <Fragment slot="texto">
-      <p class="t-guia" data-ver>En noviembre acompañamos un curso en línea de la Asociación Colombiana de Endocrinología. Para saber si los mensajes de verdad servían, una parte de los inscritos, elegida al azar, no los recibió.</p>
+      <p class="t-guia" data-ver>En noviembre acompañamos un curso en línea de la Asociación Colombiana de Endocrinología. Para saber si los mensajes servían, una parte de los inscritos, elegida al azar, no los recibió.</p>
       <p class="t-guia" data-ver>En seis días volvió el 28,7 % de quienes habían dejado el curso y recibieron los mensajes. Entre quienes no los recibieron volvió el 2,1 %.</p>
     </Fragment>
     <Regreso />
   </Tramo>
 
-  <Tramo semilla={44} al="debajo" titulo="Para quien sabe que lo importante pasa después"
-    texto="Después de la consulta, después de la matrícula, después de la bienvenida. Ahí es donde a uno lo empiezan a extrañar.">
+  <Tramo semilla={44} al="debajo" titulo="Para organizaciones que quieren seguir acompañando"
+    texto="Gen.On ayuda a mantener el contacto después de la consulta, la matrícula o la afiliación.">
     <Quienes sube lista={[
-      { nombre: 'Una clínica', texto: 'Que quiere volver a ver a su paciente en el próximo control.' },
-      { nombre: 'Una universidad', texto: 'Que se alegra más por un curso terminado que por uno vendido.' },
-      { nombre: 'Un gremio', texto: 'Que acompaña a su nuevo afiliado durante el primer año, cuando todavía está decidiendo si se queda.' },
+      { nombre: 'Una clínica', texto: 'Que quiere que sus pacientes regresen al próximo control.' },
+      { nombre: 'Una universidad', texto: 'Que quiere que más estudiantes terminen sus cursos.' },
+      { nombre: 'Un gremio', texto: 'Que quiere acompañar a sus nuevos afiliados durante el primer año.' },
     ]} />
   </Tramo>
 </Producto>

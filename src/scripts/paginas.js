@@ -49,7 +49,7 @@ document.querySelectorAll('[data-armar]').forEach((armar) => {
   const cajas = [...armar.querySelectorAll('input')], enlace = armar.querySelector('[data-llevar]'), dice = armar.querySelector('[data-dice]');
   const poner = () => {
     const l = cajas.filter((c) => c.checked).map((c) => c.value), frase = l.length > 1 ? `${l.slice(0, -1).join(', ')} y ${l.at(-1)}` : l[0];
-    armar.dataset.van = l.length; dice.textContent = l.length === cajas.length ? 'Vamos juntos en todo el camino.' : frase ? `Empecemos por ${frase}.` : 'Escoja una parte, o cuéntenos y la encontramos juntos.';
+    armar.dataset.van = l.length; dice.textContent = l.length === cajas.length ? 'Podemos acompañarlo en todo el proceso.' : frase ? `Podemos empezar por ${frase}.` : 'Escoja una parte o cuéntenos qué necesita.';
     enlace.href = `/contacto/?sobre=gen-lab${frase ? `&con=${encodeURIComponent(frase)}` : ''}`;
   };
   cajas.forEach((c) => c.addEventListener('change', poner)); poner();

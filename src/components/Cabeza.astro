@@ -4,15 +4,18 @@ import Flecha from '@/components/Flecha.astro';
 import { menu, soluciones, productos, sitio } from '@/data/sitio';
 interface Props { viva?: boolean }
 const { viva = false } = Astro.props;
+const enPortada = Astro.url.pathname === '/';
+const ir = (m: typeof menu[number]) => (enPortada ? m.href : m.fuera ?? m.href);
 const conSitio = productos.filter((p) => p.href?.startsWith('http'));
 ---
 <header class:list={['cabeza', { 'cabeza--viva': viva }]} data-cabeza>
   <div class="caja cabeza-in">
     <a href="/" class="cabeza-marca" aria-label="Geniality, inicio"><Marca /></a>
     <nav aria-label="Principal">
-      <ul>{menu.map((m) => <li><a href={m.href}>{m.nombre}</a></li>)}</ul>
+      <ul>{menu.map((m) => <li><a href={ir(m)} data-seccion={m.href.split('#')[1]}>{m.nombre}</a></li>)}</ul>
     </nav>
     <a class="boton cabeza-boton" href="/contacto/">Hablemos</a>
+    {enPortada && <span class="cabeza-donde" data-donde aria-hidden="true"></span>}
     <button type="button" class="cabeza-menu" aria-expanded="false" aria-controls="menu" data-menu-boton>
       <span class="solo-lector">Abrir el menú</span><i></i><i></i>
     </button>
@@ -21,13 +24,13 @@ const conSitio = productos.filter((p) => p.href?.startsWith('http'));
 
 <div class="menu azul" id="menu" data-menu hidden>
   <nav class="caja menu-in" aria-label="Menú">
-    <ul class="menu-grande">{menu.map((m) => <li><a href={m.href}>{m.nombre}</a></li>)}</ul>
+    <ul class="menu-grande">{menu.map((m) => <li><a href={ir(m)}>{m.nombre}</a></li>)}</ul>
     <div class="menu-lista">
-      <p>Lo que hemos creado</p>
+      <p>Productos</p>
       <ul>{productos.filter((p) => !p.href?.startsWith('http')).map((p) => <li><a href={p.href}>{p.nombre}</a></li>)}</ul>
     </div>
     <div class="menu-lista">
-      <p>Historias que quizá le suenen</p>
+      <p>Soluciones</p>
       <ul>{soluciones.map((s) => <li><a href={s.href}>{s.nombre}</a></li>)}</ul>
     </div>
     <div class="menu-lista">
@@ -39,7 +42,7 @@ const conSitio = productos.filter((p) => p.href?.startsWith('http'));
 </div>
 
 <style>
-  .cabeza { position: fixed; inset: 0 0 auto; z-index: 100; height: var(--cabeza); color: var(--azul); transition: transform 0.5s var(--curva), background-color 0.3s; }
+  .cabeza { position: fixed; inset: 0 0 auto; z-index: 100; height: var(--cabeza); color: var(--azul); transition: transform 0.5s var(--curva), background-color 0.2s, color 0.2s; }
   .cabeza.bajo { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--raya); }
   .cabeza.oculta:not(:focus-within) { transform: translateY(calc(-100% - 2px)); }
   :global(.noche) .cabeza--viva:not(.bajo) { color: #fff; }
@@ -52,6 +55,13 @@ const conSitio = productos.filter((p) => p.href?.startsWith('http'));
   .cabeza nav ul { display: flex; gap: clamp(20px, 2.6vw, 40px); }
   .cabeza nav a { display: block; padding-block: 12px; font-weight: 540; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 9px) / 0 1.5px no-repeat; transition: background-size 0.4s var(--curva); }
   .cabeza nav a:hover { background-size: 100% 1.5px; }
+  .cabeza nav a[aria-current] { background-image: linear-gradient(var(--naranja), var(--naranja)); background-size: 100% 3px; }
+  /* Sobre las secciones oscuras de la portada, la cabecera también se oscurece */
+  .cabeza.bajo.honda { background: rgba(8, 28, 43, 0.86); color: #fff; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.14); }
+  .cabeza.honda :global(.marca-claro) { display: block !important; }
+  .cabeza.honda :global(.marca-oscuro) { display: none !important; }
+  .cabeza-donde { margin-left: auto; font-weight: 600; font-size: 0.98rem; }
+  .cabeza-donde + .cabeza-menu { margin-left: 0; }
   .cabeza-boton { min-height: 46px; padding: 10px 22px; display: none; }
   .cabeza-menu { margin-left: auto; width: 48px; height: 48px; margin-right: -10px; display: grid; place-content: center; gap: 7px; }
   :global(.no-js) .cabeza { position: absolute; }
@@ -61,7 +71,7 @@ const conSitio = productos.filter((p) => p.href?.startsWith('http'));
   .cabeza-menu[aria-expanded='true'] i:last-of-type { transform: translateY(-4.5px) rotate(-45deg); }
   @media (min-width: 1000px) {
     .cabeza nav, .cabeza-boton { display: inline-flex; }
-    .cabeza-menu { display: none; }
+    .cabeza-menu, .cabeza-donde { display: none; }
   }
   .menu { position: fixed; inset: 0; z-index: 99; overflow-y: auto; padding-block: calc(var(--cabeza) + 24px) 36px; }
   .menu-in { display: grid; gap: 32px; justify-items: start; align-content: start; }

@@ -2,11 +2,27 @@
 const raiz = document.documentElement;
 
 const cabeza = document.querySelector('[data-cabeza]');
+
+/* En la portada el menú señala la sección que se está viendo, y la cabecera toma el tono de lo que tiene detrás */
+const ancha = matchMedia('(min-width: 1000px)'), donde = cabeza.querySelector('[data-donde]');
+const partes = donde ? [...cabeza.querySelectorAll('[data-seccion]')].map((a) => ({ a, el: document.getElementById(a.dataset.seccion) })).filter((p) => p.el) : [];
+/* De noche, la escena que abre la página también es oscura */
+const hondas = [...document.querySelectorAll(document.documentElement.classList.contains('noche') ? '[data-hondo], .cambia-de-noche' : '[data-hondo]')];
+const ubicar = () => {
+  if (!donde) return;
+  const en = (el, y) => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y; };
+  const actual = partes.find((p) => en(p.el, innerHeight * 0.45));
+  partes.forEach((p) => (p === actual ? p.a.setAttribute('aria-current', 'true') : p.a.removeAttribute('aria-current')));
+  donde.textContent = actual ? actual.a.textContent : '';
+  cabeza.classList.toggle('honda', hondas.some((el) => en(el, 42)));
+};
+
 let antes = 0;
 const alBajar = () => {
   const y = scrollY;
   cabeza.classList.toggle('bajo', y > 30);
-  cabeza.classList.toggle('oculta', y > 500 && y > antes && !raiz.classList.contains('menu-abierto'));
+  cabeza.classList.toggle('oculta', y > 500 && y > antes && !raiz.classList.contains('menu-abierto') && !(donde && ancha.matches));
+  ubicar();
   antes = y;
 };
 addEventListener('scroll', alBajar, { passive: true });

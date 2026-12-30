@@ -8,9 +8,9 @@ const tramos = [...document.querySelectorAll('[data-avance]')].map((el) => ({ el
 const medir = () => {
   const vh = innerHeight;
   for (const t of tramos) {
-    const r = t.el.getBoundingClientRect(), fijo = t.el.dataset.avance === 'fijo' && r.height > vh * 1.5;
+    const r = t.el.getBoundingClientRect();
     if (r.bottom < -vh || r.top > vh * 2) continue;
-    const p = quieto ? 1 : entre(fijo ? (vh * 0.35 - r.top) / (r.height - vh * 0.85) : (vh * 0.85 - r.top) / (Math.min(r.height, vh * 1.2) * 0.85));
+    const p = quieto ? 1 : entre(t.el.dataset.avance === 'lento' ? (vh * 0.62 - r.top) / (vh * 0.86) : (vh * 0.85 - r.top) / (Math.min(r.height, vh * 1.2) * 0.85));
     if (Math.abs(p - t.p) < 0.001) continue;
     t.p = p; t.el.style.setProperty('--p', p.toFixed(3)); t.oye.forEach((f) => f(p));
   }
