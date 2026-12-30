@@ -117,9 +117,16 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
 
   <!-- Resultados: Gen.On, Magnetic y las cifras del año, en una sola noche que termina al amanecer -->
   <div class="resultados" id="casos" data-hondo>
+  <header class="casos-cabeza grano">
+    <Borde semilla={14} />
+    <div class="caja">
+      <p class="rotulo">Casos</p>
+      <h2 class="t-2" data-palabras>Lo que hemos logrado junto a nuestros clientes</h2>
+      <p class="t-guia" data-ver>Le presentamos dos proyectos de 2026, un curso médico y una rueda de negocios en Cúcuta, y algunas cifras del año.</p>
+    </div>
+  </header>
   <!-- Gen.On: el valor de un empujón pequeño -->
   <section class="genon grano" data-avance>
-    <Borde semilla={14} />
     <div class="caja genon-in">
       <p class="nombre"><Distintivo id="gen-on" /> Gen.On</p>
       <h2 class="t-1" data-palabras>Empezar es fácil. Seguir es otra historia</h2>
@@ -258,9 +265,6 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
   /* HISTORIAS */
   .historias { background: linear-gradient(180deg, #fff, var(--bruma)); padding-top: clamp(110px, 12vw, 180px); }
   .historias > :global(.borde) { color: #fff; }
-  /* El nombre de la sección, para saber en qué parte de la página se está */
-  .rotulo { display: flex; align-items: center; gap: 12px; margin-bottom: clamp(14px, 1.4vw, 20px); font-size: clamp(1.1rem, 1.35vw, 1.35rem); font-weight: 640; letter-spacing: -0.02em; color: var(--azul); }
-  .rotulo::before { content: ''; width: 0.62em; height: 0.62em; background: var(--naranja); }
   .historias h2 { max-width: 12em; }
   .historias ul { margin-top: clamp(36px, 5vw, 72px); display: grid; gap: 20px; }
   .historia { position: relative; overflow: hidden; display: grid; border-radius: 28px; isolation: isolate; color: #fff; --texto: #dbe7ee; }
@@ -320,8 +324,11 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
   @keyframes atras { to { transform: scale(0.94); } }
 
   /* GEN.ON */
-  .genon { overflow-x: clip; color: #fff; --texto: #dbe7ee; --p: 1; background: linear-gradient(180deg, var(--noche), var(--azul) 34%, #3f7797 66%, #f6cd9c 92%, #fdbb68); padding-top: clamp(120px, 13vw, 200px); }
-  .genon > :global(.borde) { color: var(--noche); }
+  .genon { overflow-x: clip; color: #fff; --texto: #dbe7ee; --p: 1; background: linear-gradient(180deg, var(--noche), var(--azul) 34%, #3f7797 66%, #f6cd9c 92%, #fdbb68); padding-top: clamp(56px, 6vw, 96px); }
+  .casos-cabeza { position: relative; color: #fff; --texto: #dbe7ee; background: var(--noche); padding-block: clamp(96px, 10vw, 160px) clamp(56px, 6vw, 96px); }
+  .casos-cabeza > :global(.borde) { color: var(--noche); }
+  .casos-cabeza h2 { max-width: 11em; }
+  .casos-cabeza .t-guia { max-width: 40ch; margin-top: 26px; }
   .genon-in { display: grid; gap: 26px; justify-items: start; }
   .genon h2 { max-width: 8.4em; }
   .genon .t-guia { max-width: 35ch; }

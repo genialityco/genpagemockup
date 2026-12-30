@@ -12,7 +12,7 @@ const conSitio = productos.filter((p) => p.href?.startsWith('http'));
   <div class="caja cabeza-in">
     <a href="/" class="cabeza-marca" aria-label="Geniality, inicio"><Marca /></a>
     <nav aria-label="Principal">
-      <ul>{menu.map((m) => <li><a href={ir(m)} data-seccion={m.href.split('#')[1]}>{m.nombre}</a></li>)}</ul>
+      <ul>{menu.map((m) => <li><a href={ir(m)} data-seccion={m.href.split('#')[1]} aria-current={m.fuera && Astro.url.pathname.replace(/\/?$/, '/') === m.fuera ? 'page' : undefined}>{m.nombre}</a></li>)}</ul>
     </nav>
     <a class="boton cabeza-boton" href="/contacto/">Hablemos</a>
     {enPortada && <span class="cabeza-donde" data-donde aria-hidden="true"></span>}
