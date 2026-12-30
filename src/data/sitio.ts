@@ -40,7 +40,7 @@ export const productos: Producto[] = [
 
 export const soluciones = [
   { id: 'salud', nombre: 'Salud', frase: 'Usted sabe cuánto cabe en una consulta de pocos minutos. Queremos que eso que explicó acompañe al paciente hasta la casa, y que le llegue a tiempo al colega que lo necesita.', destino: 'Gen.Health', href: familia.genhealth },
-  { id: 'gremios', nombre: 'Gremios y cámaras', frase: 'Sus afiliados se saludan en cada evento y a veces no saben cuánto podrían hacer juntos. Ya se tienen confianza. Falta sentarlos a conversar.', destino: 'Magnetic', href: familia.magnetic },
+  { id: 'gremios', nombre: 'Gremios y cámaras', frase: 'Sus afiliados se saludan en cada evento y a veces no saben cuánto podrían hacer juntos. Ya se tienen confianza. Falta sentarlos a conversar.', destino: 'los servicios para gremios', href: '/gremios/' },
   { id: 'eventos', nombre: 'Organizadores de eventos', frase: 'Lleva meses imaginando ese día y hay noches en que se despierta pensando en un detalle. Nos encantaría ayudarle a que se parezca a lo que soñó.', destino: 'Gen.Lab', href: '/gen-lab/' },
   { id: 'empresas', nombre: 'Empresas', frase: 'Piense en la última marca que le sacó una sonrisa. Así quisiéramos que se acordaran de la suya: por haber jugado, participado y pasado un buen rato.', destino: 'KINEMO', href: familia.kinemo },
   { id: 'agencias', nombre: 'Agencias', frase: 'Le contó la idea a su cliente y se le iluminaron los ojos. Ahora hay que hacerla realidad, y para eso cuenta con nosotros.', destino: 'KINEMO', href: familia.kinemo },
