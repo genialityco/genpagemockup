@@ -6,7 +6,8 @@ const cabeza = document.querySelector('[data-cabeza]');
 /* En la portada el menú señala la sección que se está viendo, y la cabecera toma el tono de lo que tiene detrás */
 const ancha = matchMedia('(min-width: 1000px)'), donde = cabeza.querySelector('[data-donde]');
 const partes = donde ? [...cabeza.querySelectorAll('[data-seccion]')].map((a) => ({ a, el: document.getElementById(a.dataset.seccion) })).filter((p) => p.el) : [];
-const hondas = [...document.querySelectorAll('[data-hondo]')];
+/* De noche, la escena que abre la página también es oscura */
+const hondas = [...document.querySelectorAll(document.documentElement.classList.contains('noche') ? '[data-hondo], .cambia-de-noche' : '[data-hondo]')];
 const ubicar = () => {
   if (!donde) return;
   const en = (el, y) => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y; };
