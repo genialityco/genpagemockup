@@ -10,6 +10,7 @@ import Rocio from '@/components/Rocio.astro';
 import Trazos from '@/components/Trazos.astro';
 import buho from '@/assets/marca/simbolo-oscuro-grande.webp';
 import cucuta from '@/assets/fotos/rueda-cucuta.webp';
+import afiche from '@/assets/fotos/afiche-frontera.webp';
 import amanece from '@/assets/fotos/ventanas.webp';
 import { productos, sitio, soluciones } from '@/data/sitio';
 
@@ -155,8 +156,12 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
     <Borde semilla={23} />
     <div class="caso-foto"><img src={cucuta.src} width={cucuta.width} height={cucuta.height} alt="Un salón lleno de mesas con personas conversando durante la rueda de negocios en Cúcuta" loading="lazy" decoding="async" /></div>
     <div class="caja caso-in">
-      <div class="caso-titulo"><p class="nombre"><Distintivo id="magnetic" /> Magnetic</p>
-      <h2 class="t-1" data-palabras>Faltaron mesas, y fue una gran noticia</h2></div>
+      <div class="caso-titulo">
+        <div class="caso-nombre"><p class="nombre"><Distintivo id="magnetic" /> Magnetic</p>
+        <h2 class="t-2" data-palabras>Caso Gran Encuentro de la Frontera - Cúcuta</h2>
+        <p class="caso-sub" data-ver>Faltaron mesas, y fue una gran noticia</p></div>
+        <img class="caso-afiche" src={afiche.src} width={afiche.width} height={afiche.height} alt="Afiche del Gran Encuentro de la Frontera, 14 y 15 de octubre de 2026 en Cúcuta, Colombia" loading="lazy" decoding="async" data-ver />
+      </div>
       <div class="caso-lado">
         <p class="t-guia" data-ver>En octubre, la Cámara Colombo Venezolana reunió en Cúcuta a 308 personas de 230 empresas. Los participantes solicitaron 1.256 reuniones para esos dos días, y las 15 mesas del comienzo no alcanzaron. Fue necesario llegar a 22 para que más personas pudieran reunirse.</p>
         <figure class="mesas" data-ver>
@@ -398,8 +403,12 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
   .caso-foto img { position: absolute; inset: -6% 0; width: 100%; height: 112%; object-fit: cover; object-position: 62% 40%; transform: translateY(calc((0.5 - var(--p)) * 6%)); }
   .caso-foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, var(--noche) 0, rgba(8, 28, 43, 0) 14%, rgba(8, 28, 43, 0.06) 44%, rgba(8, 28, 43, 0.86) 72%, var(--noche) 94%); }
   .caso-in { display: grid; align-content: end; gap: clamp(24px, 3vw, 44px); min-height: 118svh; padding-block: 56vh clamp(72px, 8vw, 120px); }
-  .caso h2 { max-width: 9.6em; text-shadow: 0 2px 40px rgba(8, 28, 43, 0.7); }
-  .caso-titulo { display: grid; gap: 20px; justify-items: start; }
+  .caso h2 { max-width: 10.5em; text-shadow: 0 2px 40px rgba(8, 28, 43, 0.7); }
+  .caso-titulo { display: grid; gap: clamp(28px, 4vw, 72px); }
+  .caso-nombre { display: grid; gap: 20px; justify-items: start; }
+  .caso-sub { font-size: clamp(1.4rem, 2.3vw, 2.2rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.024em; text-wrap: balance; text-shadow: 0 2px 30px rgba(8, 28, 43, 0.7); }
+  /* El afiche se ve completo y nunca más grande que el archivo original (724 px). */
+  .caso-afiche { width: 100%; max-width: 560px; height: auto; border-radius: 18px; box-shadow: 0 24px 60px rgba(8, 28, 43, 0.5); }
   .caso-lado { display: grid; gap: 36px; }
   .caso .t-guia { max-width: 48ch; }
   .mesas ul { display: flex; flex-wrap: wrap; gap: 9px; max-width: 520px; }
@@ -416,7 +425,7 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
     .caso-foto::after { background: linear-gradient(180deg, var(--noche) 0, rgba(8, 28, 43, 0) 16%, rgba(8, 28, 43, 0) 42%, rgba(8, 28, 43, 0.86) 76%, var(--noche) 97%); }
     .caso-in { min-height: 0; padding-top: 48svh; }
   }
-  @media (min-width: 1000px) { .caso-lado { grid-template-columns: 6fr 5fr; gap: 72px; align-items: end; } }
+  @media (min-width: 1000px) { .caso-titulo { grid-template-columns: 1fr minmax(0, 40%); align-items: end; } .caso-afiche { justify-self: end; } .caso-lado { grid-template-columns: 6fr 5fr; gap: 72px; align-items: end; } }
   @media (prefers-reduced-motion: no-preference) {
     :global(.js) .mesas .nueva { transform: scale(0); transition: transform 0.6s var(--curva) calc(0.6s + (var(--n) - 15) * 130ms); }
     :global(.js) .mesas.visto .nueva { transform: none; }
