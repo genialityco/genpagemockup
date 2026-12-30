@@ -7,53 +7,53 @@ import Flecha from '@/components/Flecha.astro';
 const ratos = [
   { hora: '1:10 p. m.', donde: 'Entre un turno y otro', va: 20, piel: 'dia' },
   { hora: '6:40 p. m.', donde: 'En el bus, de regreso', va: 45, piel: 'tarde' },
-  { hora: '9:50 p. m.', donde: 'Cuando los niños ya se durmieron', va: 70, piel: 'noche' },
+  { hora: '9:50 p. m.', donde: 'En la casa, al final del día', va: 70, piel: 'noche' },
 ];
 const cursos = 23;
 ---
 <Producto id="gen-campus" viva="avion" piel="cielo" tono="dia"
   titulo="Gen.Campus: cursos en línea con la marca de su organización"
   descripcion="Una escuela en línea con el nombre de su organización, un asistente que responde con sus clases, casos para practicar y certificados."
-  frase="Cada paso deja ver un poco más"
-  texto="Gen.Campus es la escuela en línea de su organización, con su nombre y con lo que su gente sabe enseñar."
-  cierre={{ titulo: 'Seguro hay algo que solo ustedes saben enseñar', texto: 'Empecemos por un curso. Cuéntenos cuál es el que siempre le piden.' }}>
+  frase="La escuela en línea de su organización"
+  texto="Gen.Campus reúne sus cursos en un solo lugar, con su nombre, su imagen y los temas que su equipo sabe enseñar."
+  cierre={{ titulo: 'Podemos empezar por un curso', texto: 'Cuéntenos qué le gustaría enseñar y a quiénes. Le ayudamos a organizarlo.' }}>
 
-  <Tramo semilla={8} al="debajo" titulo="Casi nadie estudia con la tarde libre"
-    texto="Se estudia entre un turno y otro, en el bus o cuando los niños ya se durmieron. Por eso aquí cada persona avanza cuando puede y, al volver, encuentra el curso donde lo dejó.">
+  <Tramo semilla={8} al="debajo" titulo="Cada persona estudia cuando puede"
+    texto="La mayoría estudia en los ratos que le deja el trabajo. Por eso cada persona avanza a su ritmo y, al volver, encuentra el curso donde lo dejó.">
     <ol class="ratos">{ratos.map((r, i) => <li class={`rato rato--${r.piel} grano`} style={`--d:${i * 160}ms;--desde:${i ? ratos[i - 1].va : 0}%;--va:${r.va}%`} data-ver><i aria-hidden="true"></i><b>{r.hora}</b><p class="t-3">{r.donde}</p><span aria-hidden="true"><em></em></span></li>)}</ol>
   </Tramo>
 
   <Tramo piel="noche" semilla={19} titulo="Alguien a quien preguntarle"
-    texto="El profesor ya se fue a dormir y la duda acaba de aparecer. Gen.Campus tiene un asistente que responde a partir de lo que se dijo en las clases, para que nadie se quede atascado hasta el lunes.">
+    texto="Cuando aparece una duda y el profesor no está disponible, un asistente responde a partir de lo que se explicó en las clases, y dice en cuál.">
     <Charla nombre="El asistente de su curso" hora="11:00 p. m." rotulo="Ejemplo de una consulta" mensajes={[
       { de: 'persona', texto: '¿Por qué la profesora insiste en preguntar antes de explicar?' },
-      { de: 'ellos', texto: 'Porque primero hay que saber qué entendió la persona. Ella cuenta el caso de alguien que decía que sí a todo y salía con dudas.', fuente: 'Clase 3, minuto 12' },
-      { de: 'persona', texto: 'Ah, ya. Voy a ver ese pedazo otra vez.' },
+      { de: 'ellos', texto: 'Porque primero conviene saber qué entendió la persona. En la clase cuenta el caso de alguien que decía que sí a todo y salía con dudas.', fuente: 'Clase 3, minuto 12' },
+      { de: 'persona', texto: 'Gracias. Voy a repasar esa parte.' },
     ]} />
   </Tramo>
 
-  <Tramo piel="alba" semilla={30} al="inverso" titulo="Casos que se parecen a los de todos los días"
-    texto="Además de ver las clases, la persona practica con casos, simulacros y preguntas. Quien enseña puede ver en qué parte del curso su grupo necesita una mano.">
+  <Tramo piel="alba" semilla={30} al="inverso" titulo="Casos para practicar"
+    texto="Además de ver las clases, las personas practican con casos, simulacros y preguntas. Los profesores pueden ver en qué temas el grupo necesita más apoyo.">
     <div class="caso-p" data-caso data-ver>
       <p class="t-nota">Un caso de ejemplo. Escoja una respuesta.</p>
       <p class="t-3">Alguien le cuenta que dejó el tratamiento porque ya se sentía bien. ¿Por dónde empezaría?</p>
       <div>
-        <button type="button" aria-pressed="false" data-respuesta="Es lo primero que a uno le sale. Pero esa persona ya había oído la indicación. Quizá todavía falta entender por qué la dejó.">Le repito la indicación</button>
-        <button type="button" aria-pressed="false" data-buena data-respuesta="Buen comienzo. Al preguntar aparece la razón de verdad, y desde ahí la explicación tiene a qué agarrarse.">Le pregunto qué ha notado y qué le preocupa</button>
-        <button type="button" aria-pressed="false" data-respuesta="Puede servir más adelante. Sin una conversación antes, es probable que el folleto termine en un cajón.">Le doy un folleto</button>
+        <button type="button" aria-pressed="false" data-respuesta="Es una reacción natural, pero la persona ya conocía la indicación. Quizá primero convenga entender por qué la dejó.">Le repito la indicación</button>
+        <button type="button" aria-pressed="false" data-buena data-respuesta="Es un buen comienzo. Al preguntar se conoce la razón, y la explicación puede responder a ella.">Le pregunto qué ha notado y qué le preocupa</button>
+        <button type="button" aria-pressed="false" data-respuesta="Puede servir más adelante. Sin una conversación previa, es posible que no resuelva lo que le preocupa.">Le doy un folleto</button>
       </div>
       <p class="caso-dice" data-dice aria-live="polite"></p>
     </div>
   </Tramo>
 
   <Tramo piel="azul" semilla={40} al="debajo" titulo="23 cursos nuevos en un año" nota="Datos al 1 de octubre de 2026.">
-    <Fragment slot="texto"><p class="t-guia" data-ver>En 2026 se crearon 23 cursos, con 1.480 inscripciones. Aquí hay un escalón por cada curso.</p></Fragment>
+    <Fragment slot="texto"><p class="t-guia" data-ver>En 2026 se crearon 23 cursos, con 1.480 inscripciones. Cada escalón representa un curso.</p></Fragment>
     <svg class="escalera" viewBox="0 0 1150 420" aria-hidden="true">{Array.from({ length: cursos }, (_, i) => <rect x={i * 50} y={420 - 34 - i * 16.6} width="46" height={34 + i * 16.6} style={`--t:${(0.1 + i * 0.03).toFixed(3)}`} class:list={{ ultimo: i === cursos - 1 }} />)}
       <g transform="translate(618 -52) scale(.5)"><use href="#t-lanza-cuerpo" /><use href="#t-lanza-cabeza" /><use href="#t-lanza-brazo" /></g></svg>
   </Tramo>
 
-  <Tramo semilla={51} al="debajo" titulo="Lo más difícil es terminar lo que se empezó"
-    texto="En cualquier curso en línea, muchos empiezan y pocos llegan al final. Cuando su organización quiere cambiar eso, Gen.On acompaña a quienes se están quedando atrás.">
+  <Tramo semilla={51} al="debajo" titulo="Apoyo para terminar el curso"
+    texto="En los cursos en línea es común que muchas personas empiecen y pocas terminen. Si su organización quiere mejorar eso, Gen.On puede acompañar a quienes se están quedando atrás.">
     <Fragment slot="texto"><a class="boton" href="/gen-on/" data-ver>Conozca Gen.On <Flecha /></a></Fragment>
     <div data-avance class="fichas"><Escena nombre="domino" alt="Un niño empuja una ficha pequeña y al final de la fila se mueve una enorme" /></div>
   </Tramo>
