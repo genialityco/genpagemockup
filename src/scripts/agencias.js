@@ -96,7 +96,7 @@ const MODOS = {
     const s = Math.sin(t * 3.4) * 0.02, X = e.x, partes = [];
     const cuello = [X + s, 0.33], cadera = [X - s, 0.6];
     partes.push([...cuello, ...cadera, 0.062], [cadera[0], 0.6, X - 0.1 - s, 0.79, 0.036], [X - 0.1 - s, 0.79, X - 0.15, 0.97, 0.03], [cadera[0], 0.6, X + 0.1 - s, 0.79, 0.036], [X + 0.1 - s, 0.79, X + 0.15, 0.97, 0.03]);
-    for (const l of [-1, 1]) { const g = e.b + (l > 0 ? 0 : Math.sin(t * 2.3) * 0.12), cx = cuello[0] + l * (0.05 + Math.cos(g * 0.8) * 0.13), cy = 0.35 - Math.sin(g * 0.8) * 0.13; partes.push([cuello[0] + l * 0.05, 0.35, cx, cy, 0.031], [cx, cy, cx + l * Math.cos(g * 1.2 + 0.55) * 0.13, cy - Math.sin(g * 1.2 + 0.55) * 0.13, 0.027]); }
+    for (const l of [-1, 1]) { const g = e.b + (l > 0 ? 0 : Math.sin(t * 2.3) * 0.12), cx = cuello[0] + l * (0.05 + Math.cos(g * 0.6) * 0.13), cy = 0.35 - Math.sin(g * 0.6) * 0.13; partes.push([cuello[0] + l * 0.05, 0.35, cx, cy, 0.031], [cx, cy, cx + l * Math.cos(g * 0.6 + 0.45) * 0.13, cy - Math.sin(g * 0.6 + 0.45) * 0.13, 0.027]); }
     return (x, y) => { let d = Math.hypot(x - cuello[0] - s, y - 0.16) - 0.062; for (const p of partes) d = Math.min(d, segmento(x, y, p[0], p[1], p[2], p[3]) - p[4]); return d < 0 ? 1 : 0.35 * entre(1 - d / 0.11); };
   } },
   celular: { estado: () => ({ l: [], falta: 0 }), paso: (e, { t, dt, a, toques }) => {
