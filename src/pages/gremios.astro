@@ -326,7 +326,7 @@ const datos = [
   /* CONGRESOS */
   .g-foto { --p: 1; overflow-x: clip; color: #fff; --texto: #e4edf2; background: var(--noche); display: grid; }
   .g-foto > :global(.borde) { color: var(--noche); }
-  .g-foto > :not(:global(.borde)) { grid-area: 1 / 1; }
+  .g-foto-img, .g-foto-in { grid-area: 1 / 1; min-width: 0; }
   .g-foto-img { position: relative; overflow: hidden; }
   .g-foto-img img { position: absolute; inset: -6% 0; width: 100%; height: 112%; object-fit: cover; object-position: 50% 30%; transform: translateY(calc((0.5 - var(--p)) * 6%)); }
   .g-foto-in { display: grid; gap: 28px; align-content: end; padding-block: 60px clamp(90px, 10vw, 150px); }
