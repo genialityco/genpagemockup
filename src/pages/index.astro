@@ -330,7 +330,17 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
     .historia--empresas :global(.rocio) { width: 50%; right: 2%; top: 2%; }
     .historia--agencias :global(.escena) { width: 56%; right: 3%; }
     .historia--agencias :global(.rocio) { width: 40%; right: -14%; top: -30%; }
+    /* El dibujo ocupa solo la mitad derecha, para no pasar por debajo del texto en ningún ancho. */
+    .historia--gremios .historia-texto .t-guia { max-width: min(33em, 84%); }
+    .historia--gremios .historia-arte :global(.escena) { width: 47%; right: 3%; }
+    @supports (width: 1cqw) {
+      .historia-arte { container-type: size; }
+      .historia--salud .historia-arte :global(.escena) { height: auto; width: min(60cqw, 84cqh * 700 / 610); }
+      .historia--eventos .historia-arte :global(.escena) { height: auto; width: min(52cqw, 96cqh * 1070 / 1064); }
+      .historia--empresas .historia-arte :global(.escena) { height: auto; width: min(48cqw, 88cqh * 1080 / 963); }
+    }
   }
+  @media (min-width: 900px) and (max-width: 1199px) { .historia--agencias .historia-arte :global(.escena) { width: 50%; } }
   @media (min-width: 900px) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
     .historias li { position: sticky; top: calc(96px + var(--i) * 12px); }
     .historias ul { gap: 40px; }
