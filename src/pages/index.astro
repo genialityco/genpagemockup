@@ -337,7 +337,7 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
   .ventanas-foto svg { z-index: 1; }
   .luz-casa { fill: #ffd08a; opacity: clamp(0, calc((var(--p) - var(--t)) * 9), 1); }
   .ventanas-foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18, 48, 72, 0) 80%, var(--noche)); }
-  .ventanas-foto .t-nota { position: absolute; z-index: 1; right: var(--margen); bottom: 22px; font-size: 0.78rem; color: #c6d6e0; }
+  .ventanas-foto .t-nota { position: absolute; z-index: 1; right: var(--margen); bottom: clamp(64px, 6vw, 96px); font-size: 0.78rem; color: #dbe6ed; text-shadow: 0 1px 6px #081c2b, 0 0 14px #081c2b; }
   .ventanas-in { display: grid; gap: 56px; }
   .ventanas-texto { display: grid; gap: 22px; justify-items: start; align-content: center; }
   .ventanas-texto .t-guia:first-child { font-size: clamp(1.4rem, 2.1vw, 2rem); color: #fff; font-weight: 540; }
