@@ -12,7 +12,7 @@ const retratos = [
 ---
 {id === 'robot-pintor' && <svg class="sorpresa" viewBox="0 0 700 330" aria-hidden="true">
   {retratos.map((r, i) => <g transform={`translate(${r.x} ${r.y}) rotate(${r.g} 90 110)`}><rect class="c" width="180" height="222" rx="4" /><g class="traza" style={`--i:${i}`}>{r.d.map((d, k) => <path d={d} pathLength="100" style={`--k:${k}`} />)}</g></g>)}
-  <g transform="translate(446 26) rotate(-2 90 110)"><rect class="c" width="180" height="222" rx="4" /><g class="traza ultima" transform="translate(-100 -78) scale(.36)">{nina.map((d, k) => <path d={d} pathLength="100" style={`--k:${k}`} />)}</g></g>
+  <g transform="translate(446 26) rotate(-2 90 110)"><rect class="c" width="180" height="222" rx="4" /><g class="traza ultima" transform="translate(-46.2 5.7) scale(0.299)">{nina.map((d, k) => <path d={d} pathLength="100" style={`--k:${k}`} />)}</g></g>
   <path class="c" d="M646 330L656 298H722L732 330z" /><g class="pinta"><path class="a" d={eslabon([690, 300], [688, 236], 27, 21)} /><path class="a" d={eslabon([688, 236], [596, 196], 22, 11)} /><path class="t" d={eslabon([598, 197], [562, 184], 6, 1.5)} /><circle class="t" cx="688" cy="236" r="9" /></g>
 </svg>}
 
@@ -68,7 +68,7 @@ const retratos = [
   .sorpresa .t { fill: var(--s-t); } .sorpresa .a { fill: var(--s-a); } .sorpresa .c { fill: var(--s-c); } .sorpresa .fondo { fill: var(--s-f); }
   .sorpresa .raya, .sorpresa .traza path { fill: none; stroke: var(--s-c); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
   .sorpresa .t-raya { stroke: var(--s-t); } .sorpresa .a-raya { stroke: var(--s-a); } .sorpresa .gruesa { stroke-width: 9; } .sorpresa .brazo-l { stroke-width: 11; }
-  .sorpresa .traza path { stroke: #133851; stroke-dasharray: 101; } .sorpresa .ultima path { stroke-width: 13; }
+  .sorpresa .traza path { stroke: #133851; stroke-dasharray: 101; } .sorpresa .ultima path { stroke-width: 16.7; }
   .sorpresa .pata { fill: var(--s-t); } .sorpresa .cara-2, .sorpresa .cara-3 { opacity: 0; }
   .sorpresa .canto { fill: #c98a3c; } .sorpresa .masa { fill: #f3c988; } .sorpresa .panal { fill: none; stroke: #dca55b; stroke-width: 4; } .sorpresa .gira-poco > g { transform-origin: 230px 162px; }
   .sorpresa .cerros { fill: #2a6486; } .sorpresa .salta { transform: translate(330px, 104px); }
