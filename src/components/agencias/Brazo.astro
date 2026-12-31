@@ -1,0 +1,28 @@
+---
+/** Un brazo robótico dibuja el retrato de una niña que lo mira. Con JavaScript cambia de dibujo y sigue a quien lo visita. */
+import { BRAZO, DIBUJOS, cable, eslabon, postura, recorrido, tinta } from '@/scripts/brazo.js';
+interface Props { alt: string }
+const { alt } = Astro.props;
+const puntos = recorrido(DIBUJOS[0]), { codo, muneca, punta } = postura(puntos.at(-1)!), [hx, hy] = BRAZO.hombro;
+const mano = [punta[0] + 30, punta[1] - 11], lapiz = [punta[0] + 34, punta[1] - 12];
+---
+<svg class="brazo" viewBox="0 0 1360 860" role="img" aria-label={alt} data-brazo>
+  <path class="b-tinta b-seca" data-seca />
+  <path class="b-tinta" d={tinta(puntos)} data-tinta />
+  <g transform="translate(40 500) scale(.62)"><use href="#t-nina-cuerpo" /><g class="b-mira"><use href="#t-nina-trenza" /><use href="#t-nina-cabeza" /></g></g>
+  <path class="b-cable" d={cable(codo, muneca)} data-cable />
+  <path d={`M${hx - 126} 880L${hx - 86} 700Q${hx - 80} 660 ${hx - 50} 640L${hx - 54} ${hy}H${hx + 54}L${hx + 50} 640Q${hx + 80} 660 ${hx + 86} 700L${hx + 126} 880Z`} />
+  <path d={eslabon([hx, hy], codo, 62, 44)} data-pieza="1" /><path d={eslabon(codo, muneca, 46, 24)} data-pieza="2" /><path d={eslabon(muneca, mano, 20, 10)} data-pieza="3" />
+  <path class="b-lapiz" d={eslabon(lapiz, punta, 11, 3)} data-pieza="4" />
+  {[[...BRAZO.hombro, 34], [...codo, 24], [...muneca, 12]].map(([x, y, r]) => <g transform={`translate(${x} ${y})`} data-giro><circle class="b-aro" r={r} /><circle r={r * 0.45} /></g>)}
+</svg>
+<style is:global>
+  .brazo { width: 100%; height: auto; overflow: visible; fill: var(--azul); touch-action: pan-y; cursor: crosshair; }
+  .brazo .b-tinta { fill: none; stroke: #fffaf0; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+  .brazo .b-seca { opacity: 0; transition: opacity 0.9s; } .brazo .b-seca.queda { opacity: 1; transition: none; }
+  .brazo .b-cable { fill: none; stroke: var(--azul); stroke-width: 9; stroke-linecap: round; }
+  .brazo .b-lapiz { fill: #fffaf0; } .brazo .b-aro { fill: #fdb75a; }
+  .brazo .b-mira { transform-origin: 148px 150px; }
+  @media (prefers-reduced-motion: no-preference) { .js .brazo .b-mira { animation: b-mira 4.5s ease-in-out infinite alternate; } }
+  @keyframes b-mira { from { transform: rotate(-5deg); } to { transform: rotate(3deg); } }
+</style>
