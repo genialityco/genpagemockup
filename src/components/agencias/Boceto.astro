@@ -1,0 +1,24 @@
+---
+/** Del boceto a la pieza que funciona: el mismo dibujo, primero a línea sobre papel de plano y después construido. Al bajar (--p) se termina. */
+import Escena from '@/components/Escena.astro';
+interface Props { alt: string }
+const { alt } = Astro.props;
+const piezas = ['sentado-suelo', 'sentado-cuerpo', 'sentado-alaI', 'sentado-alaD', 'sentado-antena', 'sentado-cabeza', 'llave-t', 'da-cuerpo', 'da-cabeza', 'da-brazo'];
+---
+<div class="boceto" role="img" aria-label={alt}>
+  <svg class="b-plano" viewBox="180 0 1080 963" aria-hidden="true">
+    {piezas.map((p) => <use href={`#t-${p}`} />)}
+    <path class="b-cota" d="M790 128V850M776 128h28M776 850h28M810 906H1180M810 892v28M1180 892v28M640 470V560M560 609H720" />
+    <circle class="b-cota" cx="640" cy="609" r="132" /><circle class="b-cota" cx="990" cy="268" r="214" />
+  </svg>
+  <div class="b-hecho" aria-hidden="true"><Escena nombre="cuerda" /></div>
+  <i class="b-linea" aria-hidden="true"></i>
+</div>
+<style>
+  .boceto { --va: clamp(0, calc((var(--p, 1) - 0.3) * 1.75), 1); position: relative; width: 100%; max-width: 760px; margin-inline: auto; aspect-ratio: 1080 / 963; }
+  .b-plano { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: #cfe2ea; stroke-width: 3.5; stroke-dasharray: 9 7; clip-path: inset(-10% -10% -10% calc(var(--va) * 100%)); }
+  .b-cota { stroke: #ffb657; stroke-width: 2.5; stroke-dasharray: none; opacity: 0.75; }
+  .b-hecho { position: absolute; inset: 0; clip-path: inset(-10% calc((1 - var(--va)) * 100%) -10% -10%); }
+  .b-hecho :global(.escena) { color: #eaf2f6; }
+  .b-linea { position: absolute; top: -4%; bottom: -4%; left: calc(var(--va) * 100%); width: 3px; border-radius: 3px; background: var(--naranja); opacity: clamp(0, calc((1 - var(--va)) * 12), 1); }
+</style>

@@ -1,5 +1,5 @@
 ---
-/** Un brazo robótico dibuja el retrato de una niña que lo mira. Con JavaScript cambia de dibujo y sigue a quien lo visita. */
+/** Un brazo robótico dibuja un cohete frente a una niña. Con JavaScript el cohete despega, siguen otros dibujos y el brazo sigue a quien lo visita. */
 import { BRAZO, DIBUJOS, cable, eslabon, postura, recorrido, tinta } from '@/scripts/brazo.js';
 interface Props { alt: string }
 const { alt } = Astro.props;
@@ -23,6 +23,8 @@ const mano = [punta[0] + 30, punta[1] - 11], lapiz = [punta[0] + 34, punta[1] - 
   .brazo .b-cable { fill: none; stroke: var(--azul); stroke-width: 9; stroke-linecap: round; }
   .brazo .b-lapiz { fill: #fffaf0; } .brazo .b-aro { fill: #fdb75a; }
   .brazo .b-mira { transform-origin: 148px 150px; }
+  .brazo .b-seca.despega { animation: b-despega 2.1s cubic-bezier(0.6, 0, 0.9, 0.55) both; }
+  @keyframes b-despega { 0% { opacity: 1; transform: none; } 6%, 14%, 22% { transform: translate(-5px, 4px); } 10%, 18%, 26% { transform: translate(5px, 0); } 30% { transform: translate(0, 6px); } 88% { opacity: 1; } 100% { opacity: 0; transform: translate(60px, -1150px) rotate(3deg); } }
   @media (prefers-reduced-motion: no-preference) { .js .brazo .b-mira { animation: b-mira 4.5s ease-in-out infinite alternate; } }
   @keyframes b-mira { from { transform: rotate(-5deg); } to { transform: rotate(3deg); } }
 </style>
