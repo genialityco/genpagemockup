@@ -1,0 +1,59 @@
+---
+/** Lo que hace cada tecnología, contado con un dibujo. Quieto se ve completo; se mueve cuando está en pantalla (.corre). */
+import { eslabon } from '@/scripts/brazo.js';
+interface Props { id: 'ia' | 'robotica' | 'sensores' | 'interactiva' }
+const { id } = Astro.props;
+const hojas = [0, 1, 2, 3].flatMap((f) => Array.from({ length: 21 - (f % 2) }, (_, i) => ({ x: 30 + (f % 2) * 14 + i * 29, y: 122 + f * 66, l: 58 + f * 7 })));
+---
+{id === 'ia' && <svg class="capacidad" viewBox="0 0 640 360" aria-hidden="true">
+  <g class="k-mira"><circle class="k-t" cx="150" cy="176" r="82" /><path class="k-a" d="M70 160C64 84 118 70 156 74C214 68 244 108 230 164C214 134 184 122 150 126C112 130 86 140 70 160z" /><circle class="k-c" cx="124" cy="184" r="8" /><circle class="k-c" cx="180" cy="184" r="8" /><path class="k-raya" d="M118 214Q152 244 186 214" />
+    <path class="k-marco" d="M34 92V56H70M230 56H266V92M266 260V296H230M70 296H34V260" /></g>
+  <path class="k-n" d="M344 40H578Q606 40 606 68V236Q606 264 578 264H396L332 312L346 264Q318 262 318 236V68Q318 40 344 40z" />
+  <g class="k-crea" style="--i:0"><use href="#t-estrella-t" transform="translate(462 152) scale(1.05) translate(-805 -90)" /></g>
+  <g class="k-crea" style="--i:1"><path d="M462 222C380 172 384 104 428 100Q452 98 462 122Q472 98 496 100C540 104 544 172 462 222z" /></g>
+  <g class="k-crea" style="--i:2"><circle cx="462" cy="112" r="30" /><circle cx="498" cy="140" r="30" /><circle cx="484" cy="184" r="30" /><circle cx="440" cy="184" r="30" /><circle cx="426" cy="140" r="30" /><circle class="k-c" cx="462" cy="150" r="24" /></g>
+</svg>}
+
+{id === 'robotica' && <svg class="capacidad" viewBox="0 0 640 360" aria-hidden="true">
+  <g class="k-hombro"><path class="k-t" d={eslabon([512, 262], [416, 96], 40, 28)} />
+    <g class="k-codo"><path class="k-t" d={eslabon([416, 96], [268, 118], 30, 16)} />
+      <g class="k-mano"><path class="k-t" d="M276 104L232 92L214 118L228 122L242 108L262 116zM274 132L240 152L214 142L224 130L240 136L260 122z" /><use class="k-a" href="#t-estrella-t" transform="translate(200 128) scale(.62) translate(-805 -90)" /></g>
+      <circle class="k-a" cx="268" cy="118" r="7" /></g>
+    <circle class="k-a" cx="416" cy="96" r="13" /></g>
+  <path class="k-t" d="M458 360L472 282Q476 258 512 258T552 282L566 360z" /><circle class="k-a" cx="512" cy="262" r="17" />
+  <g transform="translate(6 97) scale(.46)"><use class="k-t" href="#t-nina-cuerpo" /><g class="k-cabeza"><use class="k-t" href="#t-nina-trenza" /><use class="k-t" href="#t-nina-cabeza" /></g><use class="k-t" href="#t-nina-brazo" /></g>
+</svg>}
+
+{id === 'sensores' && <svg class="capacidad" viewBox="0 0 640 360" aria-hidden="true" data-hierba>
+  {hojas.map((h) => <path class="k-hoja" d={`M${h.x - 4} ${h.y}Q${h.x - 3} ${h.y - h.l * 0.6} ${h.x} ${h.y - h.l}Q${h.x + 3} ${h.y - h.l * 0.6} ${h.x + 4} ${h.y}z`} data-x={h.x} data-y={h.y} />)}
+  <circle class="k-a k-presencia" r="17" cx="330" cy="150" data-presencia />
+</svg>}
+
+{id === 'interactiva' && <svg class="capacidad" viewBox="0 0 640 360" aria-hidden="true">
+  <rect class="k-t" x="60" y="10" width="520" height="216" rx="18" />
+  {[[170, 'k-a', <circle r="36" />], [320, 'k-c', <path d="M0-40L40 32H-40z" />], [470, 'k-a', <rect x="-33" y="-33" width="66" height="66" rx="8" />]].map(([x, c, f], i) => <>
+    <g transform={`translate(${x} 122)`}><g class:list={['k-figura', c]} style={`--i:${i}`}>{f}</g></g>
+    <path class="k-hilo" d={`M${x} 254V176`} /><circle class="k-pulso" cx={x} cy="254" r="7" style={`--i:${i}`} />
+    <g transform={`translate(${x} 262)`}><rect class="k-t" x="-27" width="54" height="94" rx="10" /><rect class="k-f" x="-20" y="9" width="40" height="70" rx="4" /><circle class="k-a k-dedo" cy="44" r="10" style={`--i:${i}`} /></g></>)}
+</svg>}
+
+<style is:global>
+  .capacidad { width: 100%; height: auto; overflow: visible; }
+  .capacidad .k-t { fill: var(--k-t, var(--azul)); } .capacidad .k-a { fill: var(--k-a, var(--naranja)); } .capacidad .k-c { fill: #fff6e8; } .capacidad .k-f { fill: var(--k-f, #fff); } .capacidad .k-n { fill: var(--k-t, var(--azul)); }
+  .capacidad .k-raya { fill: none; stroke: #fff6e8; stroke-width: 7; stroke-linecap: round; } .capacidad .k-marco { fill: none; stroke: var(--k-a, var(--naranja)); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+  .capacidad .k-crea { fill: var(--naranja); } .capacidad .k-crea:not(:nth-last-child(3)) { opacity: 0; }
+  .capacidad .k-hoja { fill: var(--k-t, var(--azul)); } .capacidad .k-hilo { fill: none; stroke: var(--k-t, var(--azul)); stroke-width: 4; stroke-dasharray: 1 11; stroke-linecap: round; } .capacidad .k-pulso { fill: var(--k-a, var(--naranja)); }
+  @media (prefers-reduced-motion: no-preference) {
+    .corre .k-marco { transform-origin: 150px 176px; animation: k-marco 2.4s ease-in-out infinite alternate; }
+    .corre .k-crea { transform-origin: 462px 152px; animation: k-crea 6.6s calc(var(--i) * 2.2s - 6.6s) infinite both; }
+    .corre .k-hombro { transform-origin: 512px 262px; animation: k-hombro 3.6s ease-in-out infinite alternate; } .corre .k-codo { transform-origin: 416px 96px; animation: k-codo 3.6s ease-in-out infinite alternate; } .corre .k-mano { transform-origin: 268px 118px; animation: k-mano 3.6s ease-in-out infinite alternate; }
+    .corre .k-cabeza { transform-origin: 148px 150px; animation: mece 3.6s ease-in-out infinite alternate; }
+    .corre .k-figura { animation: k-figura 3.6s ease-in-out calc(var(--i) * 0.7s) infinite; } .corre .k-pulso { animation: k-pulso 3.6s ease-in calc(var(--i) * 0.7s) infinite; } .corre .k-dedo { transform-box: fill-box; transform-origin: 50% 50%; animation: k-dedo 3.6s ease-out calc(var(--i) * 0.7s) infinite; }
+  }
+  @keyframes k-marco { from { transform: scale(1.05); } to { transform: scale(0.95); } }
+  @keyframes k-crea { 0% { opacity: 0; transform: scale(0.3) rotate(-30deg); } 6%, 28% { opacity: 1; transform: none; } 33.3%, 100% { opacity: 0; transform: scale(1.1); } }
+  @keyframes k-hombro { from { transform: rotate(-3deg); } to { transform: rotate(5deg); } } @keyframes k-codo { from { transform: rotate(5deg); } to { transform: rotate(-9deg); } } @keyframes k-mano { from { transform: rotate(-10deg); } to { transform: rotate(12deg); } }
+  @keyframes k-figura { 0%, 22%, 70%, 100% { transform: none; } 38% { transform: translateY(-46px) rotate(120deg); } 54% { transform: translateY(4px) rotate(120deg) scale(1.06, 0.94); } }
+  @keyframes k-pulso { 0%, 6% { transform: none; opacity: 1; } 24% { transform: translateY(-84px); opacity: 1; } 25%, 100% { transform: translateY(-84px); opacity: 0; } }
+  @keyframes k-dedo { 0% { transform: scale(1); } 6% { transform: scale(1.7); } 20%, 100% { transform: scale(1); } }
+</style>

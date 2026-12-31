@@ -28,15 +28,15 @@ if (!quieto) document.querySelectorAll('[data-brazo]').forEach((svg) => {
     return punta;
   };
   /* lo dibujado se borra despacio mientras empieza lo siguiente */
-  const guardar = () => {
-    seca.setAttribute('d', viva.getAttribute('d')); viva.setAttribute('d', ''); seca.classList.add('queda');
-    void seca.getBoundingClientRect(); seca.classList.remove('queda');
+  const guardar = (despega) => {
+    seca.setAttribute('d', viva.getAttribute('d')); viva.setAttribute('d', ''); seca.classList.remove('despega'); seca.classList.add('queda');
+    void seca.getBoundingClientRect(); seca.classList.remove('queda'); if (despega) seca.classList.add('despega');
   };
   const pasoSolo = (dt) => {
     const p = dibujos[cual];
     if (va >= p.length) {
       espera -= dt;
-      if (espera <= 0) { guardar(); cual = (cual + 1) % dibujos.length; va = 0; espera = 2.8; }
+      if (espera <= 0) { guardar(DIBUJOS[cual].nombre === 'cohete'); cual = (cual + 1) % dibujos.length; va = 0; espera = 2.8; }
       return;
     }
     /* antes de empezar, el lápiz viaja hasta el primer punto */
@@ -108,8 +108,8 @@ const MODOS = {
   } },
 };
 document.querySelectorAll('[data-muro]').forEach((muro) => {
-  const lienzo = muro.querySelector('canvas'), c = lienzo.getContext('2d'), marco = lienzo.parentElement, botones = [...muro.querySelectorAll('[data-modo]')];
-  let modo = botones[0].dataset.modo, estado = MODOS[modo].estado(), t = 3, W = 0, H = 0, puntos = [], mano = null, toques = [], v = new Float32Array(0);
+  const lienzo = muro.querySelector('canvas'), c = lienzo.getContext('2d'), marco = lienzo.parentElement;
+  let modo = 'acercarse', estado = MODOS[modo].estado(), t = 3, W = 0, H = 0, puntos = [], mano = null, toques = [], v = new Float32Array(0);
   const armar = () => {
     W = lienzo.clientWidth; H = lienzo.clientHeight; if (!W || !H) return;
     const dpr = Math.min(devicePixelRatio || 1, 2), paso = entre(W / 46, 10, 19), nx = Math.floor(W / paso), ny = Math.floor(H / paso), ox = (W - (nx - 1) * paso) / 2, oy = (H - (ny - 1) * paso) / 2;
@@ -125,15 +125,17 @@ document.querySelectorAll('[data-muro]').forEach((muro) => {
     lotes.forEach((l, k) => { if (!l.length) return; c.fillStyle = colores[k]; c.beginPath(); for (const i of l) { const r = puntos.r * (0.3 + v[i] * 0.7), [x, y] = puntos[i]; c.moveTo(x + r, y); c.arc(x, y, r, 0, 6.29); } c.fill(); });
   };
   const quieta = () => { estado = MODOS[modo].estado(); for (let i = 0; i < 40; i++) { t += 0.05; pintar(0.05, true); } };
-  const elegir = (b) => {
-    modo = b.dataset.modo; estado = MODOS[modo].estado(); mano = null;
-    botones.forEach((o) => { const si = o === b; o.setAttribute('aria-expanded', String(si)); o.closest('li').classList.toggle('activo', si); });
-    if (quieto) quieta();
+  /* La frase: cada ranura tiene varias palabras. La última dice qué hace la gente, y con eso cambia el muro */
+  const elegir = (n) => { modo = n; estado = MODOS[modo].estado(); mano = null; if (quieto) quieta(); };
+  const ranuras = [...muro.querySelectorAll('[data-ranura]')].map((b) => ({ b, lista: JSON.parse(b.dataset.ranura), va: 0 }));
+  const enlace = muro.querySelector('[data-idea]'), lee = muro.querySelector('[data-lee]'), saludo = enlace.href.split('?text=')[0];
+  const poner = (r, va) => {
+    r.va = va % r.lista.length; const [texto, n] = [r.lista[r.va]].flat(); r.b.textContent = texto; if (n) elegir(n);
+    if (!quieto) r.b.animate([{ opacity: 0, transform: 'translateY(0.35em)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
   };
-  /* en el celular el muro queda fijo arriba: si al abrir una opción su título queda tapado, la página baja lo justo para verlo */
-  const destapar = (b) => { if (matchMedia('(min-width: 900px)').matches) return; const falta = b.getBoundingClientRect().top - lienzo.parentElement.getBoundingClientRect().bottom - 12; if (falta < 0) scrollBy({ top: falta, behavior: quieto ? 'auto' : 'smooth' }); };
-  botones.forEach((b) => b.addEventListener('click', () => { elegir(b); setTimeout(destapar, quieto ? 0 : 480, b); }));
-  elegir(botones[0]);
+  const contar = () => { const [a, b, d] = ranuras.map((r) => r.b.textContent), idea = `¿Y si ${a} ${b} cuando ${d}?`; lee.textContent = idea; enlace.href = `${saludo}?text=${encodeURIComponent(`Hola, trabajo en una agencia y me quedé pensando: ${idea}`)}`; };
+  ranuras.forEach((r) => r.b.addEventListener('click', () => { poner(r, r.va + 1); contar(); }));
+  muro.querySelector('[data-otra]').addEventListener('click', () => { ranuras.forEach((r) => poner(r, r.va + 1 + Math.floor(Math.random() * (r.lista.length - 1)))); contar(); });
   const donde = (e) => { const r = lienzo.getBoundingClientRect(); return [(e.clientX - r.left) / H, (e.clientY - r.top) / H]; };
   if (!quieto) {
     marco.addEventListener('pointermove', (e) => { mano = donde(e); }, { passive: true }); marco.addEventListener('pointerleave', () => { mano = null; }); marco.addEventListener('pointercancel', () => { mano = null; });
@@ -141,4 +143,21 @@ document.querySelectorAll('[data-muro]').forEach((muro) => {
     correr(lienzo, (dt) => { t += dt; pintar(dt); });
   }
   new ResizeObserver(() => { if (Math.abs(lienzo.clientWidth - W) + Math.abs(lienzo.clientHeight - H) > 2) { armar(); if (quieto) quieta(); } }).observe(lienzo);
+});
+
+/* Los dibujos se mueven solo mientras se ven */
+const vive = new IntersectionObserver((l) => l.forEach((e) => e.target.classList.toggle('corre', e.isIntersecting)), { rootMargin: '80px' });
+document.querySelectorAll('[data-vive]').forEach((el) => vive.observe(el));
+
+/* La hierba: se aparta de quien pasa. Sola, algo la recorre; con el cursor o el dedo, sigue a quien la visita */
+if (!quieto) document.querySelectorAll('[data-hierba]').forEach((svg) => {
+  const hojas = [...svg.querySelectorAll('[data-x]')].map((el) => ({ el, x: +el.dataset.x, y: +el.dataset.y, g: 0 })), quien = svg.querySelector('[data-presencia]');
+  let t = 0, x = 330, y = 150, mano = null;
+  correr(svg, (dt) => {
+    t += dt; const k = 1 - Math.exp(-dt * 7), [mx, my] = mano ?? [320 + Math.sin(t * 0.8) * 290, 180 + Math.sin(t * 1.9) * 90];
+    x += (mx - x) * k; y += (my - y) * k; quien.setAttribute('cx', x.toFixed(1)); quien.setAttribute('cy', y.toFixed(1));
+    for (const h of hojas) { const dx = h.x - x, d = Math.hypot(dx, (h.y - 34 - y) * 1.1), g = Math.sin(t * 1.3 + h.x * 0.012 + h.y) * 3 + (dx < 0 ? -1 : 1) * 74 * entre(1 - d / 150) ** 1.3; h.g += (g - h.g) * (1 - Math.exp(-dt * 9)); h.el.setAttribute('transform', `rotate(${h.g.toFixed(1)} ${h.x} ${h.y})`); }
+  });
+  const ver = (e) => { const m = svg.getScreenCTM(); if (!m) return; const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()); mano = [entre(q.x, 0, 640), entre(q.y, 0, 360)]; };
+  svg.addEventListener('pointermove', ver, { passive: true }); svg.addEventListener('pointerdown', ver, { passive: true }); ['pointerleave', 'pointercancel'].forEach((n) => svg.addEventListener(n, () => { mano = null; }));
 });
