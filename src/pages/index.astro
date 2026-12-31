@@ -65,10 +65,11 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
     <Borde semilla={9} />
     <div class="caja">
       <p class="rotulo">Soluciones</p>
-      <h2 class="t-2" data-palabras>Soluciones pensadas para organizaciones como la suya</h2>
+      <h2 class="t-2" data-palabras>Cada organización tiene algo importante y único por hacer</h2>
       <div class="historias-intro" data-ver>
-        <p class="t-guia">Cada organización tiene retos distintos. En Geniality combinamos tecnología, comunicación y diseño de experiencias para responder a las necesidades de cinco sectores.</p>
-        <p>Soluciones para salud, gremios y asociaciones, empresas, agencias y organizadores de eventos.</p>
+        <p class="t-guia">Crecer, llegar a más personas, fortalecer la relación con sus clientes, hacer mejor su trabajo, aprovechar su conocimiento o transformar la manera en que presta sus servicios. Cada organización tiene sus propias metas, desafíos y posibilidades por explorar.</p>
+        <p class="t-guia">En un mundo que cambia rápidamente, con la inteligencia artificial, los agentes inteligentes, los nuevos canales de comunicación y la robótica, también están surgiendo nuevas formas de hacer las cosas y de llegar más lejos.</p>
+        <p class="t-guia">Por eso, hemos integrado productos, servicios y capacidades en soluciones para diferentes sectores:</p>
       </div>
       <ul>
         {soluciones.map((s, i) => (
@@ -285,7 +286,7 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
   .historia { position: relative; overflow: hidden; display: grid; border-radius: 28px; isolation: isolate; color: #fff; --texto: #dbe7ee; }
   .historia::after { content: ''; position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity 0.4s; pointer-events: none; background: radial-gradient(420px at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.2), transparent); }
   .historia-texto { position: relative; z-index: 2; margin-top: 18px; display: grid; gap: 18px; align-content: end; justify-items: start; padding: 0 clamp(24px, 4vw, 64px) clamp(28px, 4vw, 60px); }
-  .historias-intro { margin-top: 26px; display: grid; gap: 12px; max-width: 40em; }
+  .historias-intro { margin-top: 26px; display: grid; gap: 18px; max-width: 40em; }
   .historia-texto .t-2 { font-size: clamp(1.8rem, 2.9vw, 3rem); line-height: 1.05; letter-spacing: -0.034em; }
   .historia-quien { display: block; margin-bottom: 14px; font-size: clamp(1.1rem, 1.35vw, 1.35rem); line-height: 1.2; letter-spacing: -0.02em; font-weight: 640; }
   .historia-texto .t-guia { max-width: 33em; font-size: clamp(1.05rem, 1.25vw, 1.25rem); }
