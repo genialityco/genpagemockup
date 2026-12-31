@@ -1,5 +1,5 @@
 ---
-/** Página para agencias: experiencias de KINEMO listas para usar, desarrollos a la medida y el equipo que construye la tecnología. */
+/** Página para agencias: lo que se puede imaginar y construir con Geniality. Primero las experiencias, después la tecnología. */
 import Base from '@/layouts/Base.astro';
 import Borde from '@/components/Borde.astro';
 import Escena from '@/components/Escena.astro';
@@ -7,173 +7,174 @@ import Flecha from '@/components/Flecha.astro';
 import Rocio from '@/components/Rocio.astro';
 import Trazos from '@/components/Trazos.astro';
 import Tramo from '@/components/pagina/Tramo.astro';
+import Boceto from '@/components/agencias/Boceto.astro';
 import Brazo from '@/components/agencias/Brazo.astro';
-import Capas from '@/components/agencias/Capas.astro';
-import Figura from '@/components/agencias/Figura.astro';
+import Capacidad from '@/components/agencias/Capacidad.astro';
+import Sorpresa from '@/components/agencias/Sorpresa.astro';
 import andicom from '@/assets/fotos/andicom.webp';
+import acho from '@/assets/fotos/acho-votando.webp';
 import { familia } from '@/data/sitio';
 
-const titulo = 'Experiencias interactivas para agencias · Geniality';
-const descripcion = 'Experiencias de KINEMO listas para usar y desarrollos a la medida para las campañas y activaciones de su agencia, con ingenieros mecatrónicos y desarrolladores.';
+const titulo = 'Tecnología creativa para agencias y activaciones de marca · Geniality';
+const descripcion = 'Ayudamos a las agencias a expandir sus ideas y activaciones de marca con tecnología interactiva, inteligencia artificial, robótica y sensores.';
 const url = new URL(Astro.url.pathname, Astro.site).href;
-const whatsapp = `https://wa.me/573224387523?text=${encodeURIComponent('Hola, trabajo en una agencia y quiero conversar sobre una campaña')}`;
+const wa = 'https://wa.me/573224387523';
+const whatsapp = `${wa}?text=${encodeURIComponent('Hola, trabajo en una agencia y quiero conversar sobre una idea')}`;
 
-const FEBRERO = 'Desde febrero de 2027';
-const grupos: { nombre: string; lista: { id: string; nombre: string; texto: string; estado?: string }[] }[] = [
-  { nombre: 'Para llevarse un recuerdo', lista: [
-    { id: 'robot-pintor', nombre: 'Robot pintor', texto: 'Un brazo robótico dibuja el retrato de cada persona en unos tres minutos, a la vista de todos.' },
-    { id: 'photobooth-ia-movil', nombre: 'Photobooth IA móvil', texto: 'Nuestro equipo recorre el evento con una pantalla, y la inteligencia artificial convierte la foto en un personaje.' },
-    { id: 'cara-impresa-en-oblea', nombre: 'Cara impresa en oblea', texto: 'La foto queda impresa en un minuto, con tintas comestibles. El borde puede llevar la marca.' },
-    { id: 'mininovelas-con-ia', nombre: 'Mininovelas con IA', texto: 'La persona actúa treinta segundos y aparece como protagonista de una escena de telenovela.', estado: FEBRERO },
-    { id: 'photo-wall-interactivo', nombre: 'Photo Wall', texto: 'Todos aparecen en una misma escena ilustrada, y parte del juego es encontrarse.', estado: FEBRERO },
-  ] },
-  { nombre: 'Para jugar un rato', lista: [
-    { id: 'minitejo-con-mecha-digital', nombre: 'Minitejo con mecha digital', texto: 'El tejo de siempre, sin pólvora y en un tamaño que cabe en un stand. La pantalla celebra cada acierto.' },
-    { id: 'totems-touch', nombre: 'Tótems táctiles', texto: 'Juegos de uno o dos minutos con la imagen de la marca y la tabla de puntajes del día.' },
-  ] },
-  { nombre: 'Para participar en grupo', lista: [
-    { id: 'cadena-humana', nombre: 'El toque', texto: 'Un personaje avanza cuando las personas se dan la mano. También se puede jugar con todo un auditorio.' },
-    { id: 'arena-de-interacciones', nombre: 'Arena con el celular', texto: 'Cada celular es un control, y todos juegan al tiempo en la pantalla grande.', estado: FEBRERO },
-    { id: 'medusas-de-luz', nombre: 'Medusas de luz', texto: 'Flotan sobre el salón. Al tocar una, se enciende y entrega el mensaje que otra persona escribió.', estado: FEBRERO },
-  ] },
+/* Solo las que ya se pueden llevar a una campaña; las demás se ven en kinemo.co */
+const sorpresas = [
+  { id: 'robot-pintor', nombre: 'Robot pintor', titulo: 'Un robot que dibuja a sus invitados', texto: 'El retrato aparece trazo a trazo, a la vista de todos.' },
+  { id: 'photobooth-ia-movil', nombre: 'Photobooth IA móvil', titulo: 'Una foto que lo vuelve personaje', texto: 'La pantalla recorre el evento, y la inteligencia artificial hace el resto.' },
+  { id: 'cara-impresa-en-oblea', nombre: 'Cara impresa en oblea', titulo: 'Un retrato que se puede comer', texto: 'La cara de cada persona, impresa con tintas comestibles.' },
+  { id: 'cadena-humana', nombre: 'El toque', titulo: 'Un saludo que mueve la pantalla', texto: 'El personaje avanza cuando las personas se dan la mano. Se puede jugar con todo un auditorio.' },
+  { id: 'minitejo-con-mecha-digital', nombre: 'Minitejo con mecha digital', titulo: 'Un tejo que estalla sin pólvora', texto: 'El juego de siempre, con una pantalla que celebra cada acierto.' },
+  { id: 'totems-touch', nombre: 'Tótems táctiles', titulo: 'Una marca convertida en juego', texto: 'Sus personajes y su imagen, en retos que se juegan con un dedo.' },
 ];
-const modos = [
-  { id: 'acercarse', nombre: 'Acercarse', texto: 'Con sensores de proximidad o cámaras, la pieza sabe que alguien llegó y empieza a responderle.' },
-  { id: 'tocar', nombre: 'Tocar', texto: 'Un muro, una mesa o un objeto de la marca pueden responder al tacto con marcos infrarrojos y otros sensores.' },
-  { id: 'ruido', nombre: 'Hacer ruido', texto: 'Un micrófono mide los gritos o los aplausos, y con ellos cambia lo que pasa en la pantalla.' },
-  { id: 'latido', nombre: 'Prestar su latido', texto: 'La persona pone el dedo en un sensor de pulso, y su ritmo se convierte en luz, en música o en un dibujo.' },
-  { id: 'cuerpo', nombre: 'Mover el cuerpo', texto: 'Una cámara de profundidad reconoce los gestos. La persona participa sin ponerse nada ni sostener un control.' },
-  { id: 'celular', nombre: 'Usar el celular', texto: 'Con un código QR y sin instalar nada, muchas personas participan al tiempo en una misma pantalla.' },
+/* Cada palabra combina con todas las demás. La última lista escoge también lo que hace el muro de luces */
+const ranuras: (string | [string, string])[][] = [
+  ['una valla', 'un robot', 'una mesa', 'un empaque', 'el techo del salón', 'una vitrina'],
+  ['cuenta una historia', 'se despierta', 'empieza a cantar', 'cambia de color', 'hace un dibujo', 'da las gracias'],
+  [['alguien se acerca', 'acercarse'], ['alguien le pone la mano', 'tocar'], ['el público grita', 'ruido'], ['siente un latido', 'latido'], ['alguien baila', 'cuerpo'], ['todos sacan el celular', 'celular']],
 ];
-const pasos = [
-  { nombre: 'La propuesta', agencia: 'Nos cuenta la campaña, el lugar, la fecha y lo que espera su cliente.', nosotros: 'Le decimos qué se puede hacer, cómo funcionaría y cuánto costaría, para que lo incluya en su presentación.' },
-  { nombre: 'El diseño', agencia: 'Define el concepto, los mensajes y la línea gráfica.', nosotros: 'Dibujamos cada paso de la experiencia para que usted lo revise con su cliente antes de programar.' },
-  { nombre: 'El desarrollo y las pruebas', agencia: 'Revisa los avances y nos da sus comentarios.', nosotros: 'Programamos, armamos y probamos todo con los equipos que se van a usar en el evento.' },
-  { nombre: 'El día del evento', agencia: 'Acompaña a su cliente.', nosotros: 'Nos encargamos del montaje, la operación y el desmontaje.' },
-  { nombre: 'El informe', agencia: 'Presenta los resultados.', nosotros: 'Le entregamos cuántas personas participaron y cómo usaron la experiencia.' },
+const palabra = (x: string | [string, string]) => (typeof x === 'string' ? x : x[0]);
+const idea = `¿Y si ${palabra(ranuras[0][0])} ${palabra(ranuras[1][0])} cuando ${palabra(ranuras[2][0])}?`;
+
+const capacidades = [
+  { id: 'ia', nombre: 'Inteligencia artificial', texto: 'Experiencias que conversan, reconocen, generan contenidos, personalizan interacciones y responden a las personas.' },
+  { id: 'robotica', nombre: 'Robótica', texto: 'Robots y mecanismos que se mueven, interactúan y convierten una activación en algo difícil de olvidar.' },
+  { id: 'sensores', nombre: 'Sensores e interacción', texto: 'Espacios, objetos y dispositivos que reaccionan al movimiento, la presencia, los gestos y las acciones de las personas.' },
+  { id: 'interactiva', nombre: 'Tecnología interactiva', texto: 'Interfaces, pantallas, dispositivos y experiencias digitales que invitan a participar y descubrir.' },
+] as const;
+const mensajes = [
+  { titulo: 'Expandimos las ideas', texto: 'Ayudamos a los creativos a descubrir nuevas posibilidades para sus campañas y activaciones.' },
+  { titulo: 'Creamos nuevas capacidades', texto: 'Aportamos ingeniería, inteligencia artificial, robótica, sensores y desarrollo tecnológico.' },
+  { titulo: 'Hacemos que suceda', texto: 'Convertimos las ideas en experiencias reales, funcionales y memorables.' },
 ];
-const preguntas = [
-  { p: '¿Pueden ayudarnos cuando todavía estamos preparando la propuesta?', r: 'Sí. Muchas ideas cambian cuando se sabe qué se puede construir y con qué presupuesto. Podemos revisar la suya con usted y explicarle la parte técnica, para que la presente con tranquilidad.' },
-  { p: '¿Cuánto cuesta?', r: 'Depende de la experiencia, los días y la ciudad. Si ya tiene un presupuesto aprobado, compártalo con nosotros y le proponemos lo que se puede hacer con él.' },
-  { p: '¿Trabajan en otras ciudades?', r: 'Sí. Estamos en Bogotá y viajamos con los equipos y las personas que los operan.' },
-  { p: '¿Qué pasa con las fotos y los datos de los asistentes?', r: 'Cada persona autoriza su uso antes de participar, como lo pide la Ley 1581 de 2012. Desde el comienzo acordamos con usted qué datos se piden y quién los recibe.' },
+/* Un punto que se multiplica, se conecta y termina encendido */
+const orbita = Array.from({ length: 26 }, (_, i) => { const g = i * 2.4, r = 20 + Math.sqrt(i) * 24; return [160 + Math.cos(g) * r, 150 + Math.sin(g) * r * 0.92, 4 + (i % 5) * 2.2]; });
+const nudos = [[160, 34], [262, 92], [262, 208], [160, 266], [58, 208], [58, 92], [160, 150]];
+const uniones = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [0, 6], [1, 6], [2, 6], [3, 6], [4, 6], [5, 6]];
+const casos = [
+  { donde: 'ANDICOM 2026, en Cartagena', titulo: '¿Y si la pantalla camina hasta la gente?', texto: 'Nuestro equipo recorrió el congreso con las pantallas en la espalda, y en ellas cada persona se veía transformada. En dos días y medio se registraron 574.', foto: andicom, alt: 'Una visitante, de espaldas, usa su celular frente a la pantalla que alguien lleva en la espalda' },
+  { donde: 'Congreso de ACHO 2026', titulo: '¿Y si los asistentes votan por la ciencia?', texto: 'Convertimos 259 investigaciones en pósteres digitales que se podían abrir, leer y votar en la sala. Votaron 427 médicos.', foto: acho, alt: 'Dos asistentes, de espaldas, leen un póster en una pantalla táctil' },
 ];
-const datos = [
-  { '@context': 'https://schema.org', '@type': 'Service', name: 'Experiencias interactivas para agencias', description: descripcion, url, areaServed: 'CO', audience: { '@type': 'Audience', audienceType: 'Agencias de publicidad, BTL, eventos y producción' }, provider: { '@id': new URL('/#organizacion', Astro.site).href } },
-  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: preguntas.map((q) => ({ '@type': 'Question', name: q.p, acceptedAnswer: { '@type': 'Answer', text: q.r } })) },
-];
+const datos = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Tecnología creativa para agencias', description: descripcion, url, areaServed: 'CO', audience: { '@type': 'Audience', audienceType: 'Agencias creativas, de publicidad, BTL y de eventos' }, provider: { '@id': new URL('/#organizacion', Astro.site).href } }];
 ---
 <Base titulo={titulo} descripcion={descripcion} datos={datos} viva tono="dia">
   <Trazos />
 
   <section class="a-abre grano">
     <div class="caja a-abre-in">
-      <h1 class="t-1">Construimos con usted la experiencia que le propuso a su cliente</h1>
+      <h1 class="t-1">Tecnología para llevar las ideas creativas mucho más lejos</h1>
       <div class="a-abre-texto">
         <p class="a-para">Para agencias</p>
-        <p class="t-guia">Puede escoger una experiencia de KINEMO que ya está lista o crear una nueva para su campaña, con nuestros ingenieros mecatrónicos y desarrolladores.</p>
-        <a class="boton boton--azul" href="#hablemos">Hablemos <Flecha /></a>
+        <p class="t-guia">Ayudamos a las agencias a expandir sus ideas y activaciones de marca con tecnología interactiva, inteligencia artificial, robótica y sensores.</p>
+        <p class="a-abre-mas">Exploramos nuevas formas de sorprender, conectar e involucrar a las personas, convirtiendo conceptos creativos en experiencias que se viven, se recuerdan y se comparten.</p>
+        <a class="boton boton--azul" href="#hablemos">Cuéntenos su idea <Flecha /></a>
       </div>
       <div class="a-escena">
-        <Brazo alt="Un brazo robótico dibuja en el muro el retrato de una niña que lo mira" />
+        <Brazo alt="Un brazo robótico dibuja en el muro un cohete frente a una niña que lo mira" />
         <p class="a-pista" aria-hidden="true">Dibuje usted también: el brazo sigue su mano.</p>
       </div>
     </div>
   </section>
 
-  <section class="a-listas muro" id="listas">
+  <section class="a-sorprende muro" id="experiencias">
     <Borde semilla={6} />
     <div class="caja">
       <div class="a-cabeza">
-        <h2 class="t-2" data-palabras>Experiencias listas para su próxima activación</h2>
+        <h2 class="t-2" data-palabras>Hay muchas maneras de sorprender a las personas</h2>
         <div class="a-dice" data-ver>
-          <p class="t-guia">Son las experiencias de KINEMO, nuestra línea de juegos y activaciones. Las adaptamos al concepto y a la imagen de la marca, y nuestro equipo las opera durante el evento.</p>
-          <a class="enlace a-fuerte" href={familia.kinemo}>Ver KINEMO</a>
+          <p class="t-guia">Una marca puede convertirse en un juego, una fotografía en un recuerdo especial, un robot en el protagonista de una activación o una interacción en una experiencia que nadie esperaba.</p>
+          <p class="a-texto">Tenemos experiencias listas para adaptar a diferentes campañas y también podemos crear propuestas completamente nuevas a partir de las ideas de su equipo.</p>
         </div>
       </div>
-      {grupos.map((g) => (
-        <div class="a-grupo">
-          <h3 class="t-3" data-ver>{g.nombre}</h3>
-          <ul>{g.lista.map((x) => (
-            <li data-ver><a href={`${familia.kinemo}${x.id}`}>
-              <Figura id={x.id} />
-              <span class="a-nombre"><b>{x.nombre}</b>{x.estado && <small>{x.estado}</small>}</span>
-              <span class="a-que">{x.texto}</span>
-              <Flecha fuera />
-            </a></li>))}</ul>
-        </div>))}
+      <ul class="a-mosaico">{sorpresas.map((s) => (
+        <li class={`m-${s.id}`} data-ver><a class="grano" href={`${familia.kinemo}${s.id}`} data-vive>
+          <Sorpresa id={s.id} />
+          <span class="a-letrero"><b class="t-3">{s.titulo}</b><span>{s.texto}</span><small>{s.nombre} <Flecha fuera /></small></span>
+        </a></li>))}</ul>
+      <p class="a-kinemo t-3" data-ver>Hacen parte de KINEMO, nuestra línea de juegos y experiencias interactivas. <a class="enlace" href={familia.kinemo}>Conozca KINEMO</a></p>
     </div>
   </section>
 
-  <section class="a-medida grano" id="a-la-medida">
+  <section class="a-ysi grano" id="ideas">
     <Borde semilla={21} />
     <div class="caja">
       <div class="a-cabeza">
-        <h2 class="t-2" data-palabras>O una hecha para esta campaña</h2>
-        <p class="t-guia" data-ver>Empezamos por una pregunta: ¿qué quiere que haga la gente? De esa respuesta salen los sensores, los programas y las piezas que hay que construir.</p>
+        <h2 class="t-2" data-palabras>¿Y si hacemos algo que todavía no existe?</h2>
+        <div class="a-dice" data-ver>
+          <p class="t-guia">Hay ideas que necesitan algo más que los recursos habituales de una activación. Un objeto que responde a las personas, robots que interactúan con los asistentes, espacios que reaccionan al movimiento o experiencias impulsadas por inteligencia artificial.</p>
+          <p class="a-texto">Nos gusta explorar esas posibilidades junto a los equipos creativos y encontrar la tecnología, los mecanismos y las interacciones que pueden convertir una buena idea en algo extraordinario.</p>
+        </div>
       </div>
-      <div class="a-muro" data-muro>
-        <ul>{modos.map((m) => (
-          <li>
-            <h3><button type="button" data-modo={m.id} aria-controls={`modo-${m.id}`}>{m.nombre}</button></h3>
-            <div class="a-modo" id={`modo-${m.id}`}><p>{m.texto}</p></div>
-          </li>))}</ul>
+      <div class="a-juego solo-js" data-muro>
+        <div class="a-frase">
+          <p class="a-dicho">¿Y si <button type="button" data-ranura={JSON.stringify(ranuras[0])}>{palabra(ranuras[0][0])}</button> <button type="button" data-ranura={JSON.stringify(ranuras[1])}>{palabra(ranuras[1][0])}</button> cuando <button type="button" data-ranura={JSON.stringify(ranuras[2])}>{palabra(ranuras[2][0])}</button>?</p>
+          <p class="solo-lector" aria-live="polite" data-lee></p>
+          <p class="a-ayuda">Toque las palabras naranjas y arme la suya.</p>
+          <div class="a-botones"><button class="boton" type="button" data-otra>Otra idea</button><a class="boton boton--linea" data-idea href={`${wa}?text=${encodeURIComponent(`Hola, trabajo en una agencia y me quedé pensando: ${idea}`)}`} target="_blank" rel="noopener">Conversemos sobre esta <Flecha fuera /></a></div>
+        </div>
         <div class="a-lienzo"><canvas aria-hidden="true"></canvas></div>
       </div>
-      <p class="t-nota a-nota">Son ejemplos de lo que podemos construir. En la campaña de su cliente, lo que responda será una pantalla, un objeto o un espacio con su propia imagen.</p>
     </div>
   </section>
 
-  <Tramo id="equipo" piel="azul" semilla={33} al="inverso" titulo="Las personas que construyen la tecnología">
+  <section class="a-puede muro" id="tecnologias">
+    <Borde semilla={33} />
+    <div class="caja">
+      <h2 class="t-2" data-palabras>Las tecnologías que amplían las posibilidades</h2>
+      <ul>{capacidades.map((c) => (
+        <li class={`p-${c.id}`} data-ver><div class="a-dibujo" data-vive><Capacidad id={c.id} /></div><h3>{c.nombre}</h3><p class="t-guia">{c.texto}</p></li>))}</ul>
+    </div>
+  </section>
+
+  <Tramo id="equipo" piel="azul" semilla={39} al="inverso" titulo="Un equipo que disfruta hacer realidad lo que otros imaginan">
     <Fragment slot="texto">
       <div class="a-dice" data-ver>
-        <p class="t-guia">En nuestro equipo hay ingenieros mecatrónicos, desarrolladores, diseñadores y productores. Trabajan juntos desde el primer día, y usted puede hablar directamente con ellos.</p>
-        <dl class="a-roles">
-          <div><dt>Ingenieros mecatrónicos</dt><dd>Robots, sensores, motores y todo lo que se mueve o reacciona.</dd></div>
-          <div><dt>Desarrolladores</dt><dd>Juegos, inteligencia artificial, visión por computador y páginas para el celular.</dd></div>
-          <div><dt>Diseñadores y productores</dt><dd>Lo que la gente ve, y lo que hace falta para que funcione el día del evento.</dd></div>
-        </dl>
+        <p class="t-guia">Detrás de cada experiencia hay personas que disfrutan resolver problemas, explorar tecnologías y construir cosas nuevas.</p>
+        <p class="a-texto">Ingenieros, desarrolladores, diseñadores y productores trabajan juntos para darle forma a las ideas, desde los primeros bocetos y prototipos hasta su funcionamiento en el evento.</p>
       </div>
     </Fragment>
-    <Capas />
+    <Boceto alt="El boceto de un robot se convierte en un robot de verdad, y un niño le da cuerda con una llave" />
   </Tramo>
 
-  <section class="a-pasos muro" id="como-trabajamos">
+  <section class="a-aliado muro" id="como-trabajamos" data-avance>
     <Borde semilla={44} />
     <div class="caja">
       <div class="a-cabeza">
-        <h2 class="t-2" data-palabras>La idea y el cliente son suyos</h2>
-        <p class="t-guia" data-ver>Sabemos lo importante que es para usted cumplirle a su cliente. Por eso acordamos desde el comienzo quién hace cada parte y lo mantenemos informado durante todo el proyecto.</p>
+        <h2 class="t-2" data-palabras>Un aliado para explorar, crear y hacer realidad</h2>
+        <div class="a-dice" data-ver>
+          <p class="t-guia">Ustedes conocen a su cliente, su marca y lo que quieren conseguir. Nosotros aportamos las capacidades creativas y tecnológicas para explorar nuevas posibilidades y encontrar cómo hacerlas realidad.</p>
+          <p class="a-texto">Podemos acompañarlos desde la conceptualización de una idea, desarrollar la tecnología, construir prototipos, realizar pruebas y encargarnos de la operación durante el evento.</p>
+        </div>
       </div>
-      <ol>
-        <li class="a-titulos" aria-hidden="true"><span></span><span>Su agencia</span><span>Geniality</span></li>
-        {pasos.map((p) => (
-          <li data-ver>
-            <h3 class="t-3">{p.nombre}</h3>
-            <p><b>Su agencia</b>{p.agencia}</p>
-            <p class="a-nos"><b>Geniality</b>{p.nosotros}</p>
-          </li>))}
-      </ol>
+      <ol>{mensajes.map((m, i) => (
+        <li data-ver>
+          <svg viewBox="0 0 320 300" aria-hidden="true">
+            {i === 0 && <g class="q-expande">{orbita.map(([x, y, r], k) => <circle class={k % 4 === 1 ? 'q-t' : 'q-a'} cx={x.toFixed(1)} cy={y.toFixed(1)} r={r.toFixed(1)} style={`--k:${k}`} />)}<circle class="q-a" cx="160" cy="150" r="20" /></g>}
+            {i === 1 && <>{uniones.map(([a, b], k) => <path class="q-l" pathLength="100" d={`M${nudos[a]}L${nudos[b]}`} style={`--k:${k}`} />)}{nudos.map(([x, y], k) => <circle class={k === 6 ? 'q-a' : 'q-t'} cx={x} cy={y} r={k === 6 ? 26 : 15} />)}</>}
+            {i === 2 && <><circle class="q-a q-sol" cx="160" cy="132" r="92" />{Array.from({ length: 7 }, (_, k) => <g class="q-gente" transform={`translate(${28 + k * 44} ${k % 2 ? 236 : 226})`} style={`--k:${k}`}><g><circle class="q-t" r="13" /><path class="q-t" d="M-19 72V38Q-19 18 0 18T19 38V72z" /><path class="q-b" d={k % 2 ? 'M-15 30L-22-14' : 'M15 30L22-14'} /></g></g>)}</>}
+          </svg>
+          <h3>{m.titulo}</h3><p class="a-texto">{m.texto}</p>
+        </li>))}</ol>
+      <p class="a-parte" data-ver>Trabajamos como parte de su equipo, respetando la relación con su cliente y sumando nuevas capacidades a sus propuestas.</p>
     </div>
   </section>
 
-  <Tramo id="andicom" piel="alba" semilla={50} titulo="Dos marcas en ANDICOM 2026">
-    <Fragment slot="texto">
-      <div class="a-dice" data-ver>
-        <p class="t-guia">En Cartagena, nuestro equipo recorrió el congreso con pantallas móviles en las que las personas se veían transformadas. En dos días y medio se registraron 574.</p>
-        <a class="enlace a-fuerte" href="/casos/">Ver más casos</a>
+  <section class="a-casos" id="casos">
+    <Borde semilla={50} />
+    <div class="caja">
+      <div class="a-cabeza">
+        <h2 class="t-2" data-palabras>Ideas que ya se convirtieron en experiencias</h2>
+        <p class="t-guia" data-ver>Cada proyecto nos ha permitido explorar nuevas formas de combinar creatividad, tecnología e interacción. Conozca algunas de las experiencias que hemos desarrollado y llevado al mundo real junto a nuestros clientes y aliados.</p>
       </div>
-    </Fragment>
-    <figure class="a-foto" data-ver>
-      <img src={andicom.src} width={andicom.width} height={andicom.height} alt="Una visitante, de espaldas, usa su celular frente a la pantalla que alguien lleva en la espalda" loading="lazy" decoding="async" />
-    </figure>
-  </Tramo>
-
-  <section class="a-preguntas muro">
-    <Borde semilla={63} />
-    <div class="caja a-preguntas-in">
-      <h2 class="t-2" data-palabras>Preguntas frecuentes</h2>
-      <div>{preguntas.map((q) => <details><summary class="t-3">{q.p}<i aria-hidden="true"></i></summary><p class="t-guia">{q.r}</p></details>)}</div>
+      {casos.map((c) => (
+        <article data-ver>
+          <img src={c.foto.src} width={c.foto.width} height={c.foto.height} alt={c.alt} loading="lazy" decoding="async" />
+          <div><p class="a-donde">{c.donde}</p><h3>{c.titulo}</h3><p class="t-guia">{c.texto}</p></div>
+        </article>))}
+      <a class="enlace a-fuerte" href="/casos/" data-ver>Ver más casos</a>
     </div>
   </section>
 
@@ -181,9 +182,9 @@ const datos = [
     <Borde semilla={71} />
     <div class="a-cierre-luz"><Rocio color="#fff1dc" densidad={0.9} /></div>
     <div class="caja a-cierre-in">
-      <h2 class="t-1" data-palabras>Cuéntenos de su campaña</h2>
+      <h2 class="t-1" data-palabras>¿Qué le gustaría hacer posible?</h2>
       <div class="a-dice" data-ver>
-        <p class="t-guia">No necesita tener todo definido. Con la idea, la fecha y el lugar podemos empezar a conversar sobre lo que se puede hacer.</p>
+        <p class="t-guia">Cuéntenos esa idea que tiene en mente, el reto de una campaña o aquello que le gustaría proponerle a su cliente. Nos encantará explorar juntos hasta dónde podemos llevarla.</p>
         <div class="a-botones"><a class="boton boton--azul" href={whatsapp} target="_blank" rel="noopener">Escribir por WhatsApp <Flecha fuera /></a><a class="boton boton--linea" href="/contacto/">Contarnos por correo</a></div>
       </div>
     </div>
@@ -218,89 +219,84 @@ const datos = [
     .a-escena { align-self: end; justify-self: end; margin: 0; width: min(100%, calc((100svh - var(--cabeza) - 14vw) * 1.75)); min-width: min(100%, 560px); }
   }
 
-  .a-dice { display: grid; gap: 22px; justify-items: start; }
+  .a-abre-mas { color: var(--texto); max-width: 46ch; text-wrap: pretty; }
+
+  :global(.no-js) .solo-js { display: none; }
+  .a-dice { display: grid; gap: 18px; justify-items: start; }
+  .a-texto { color: var(--texto); font-size: 1.12rem; max-width: 50ch; text-wrap: pretty; }
   .a-fuerte { font-weight: 640; font-size: 1.12rem; }
   .a-cabeza { display: grid; gap: 28px; }
   .a-cabeza h2 { max-width: 11em; }
+  .a-botones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
   @media (min-width: 1000px) { .a-cabeza { grid-template-columns: 7fr 5fr; gap: 64px; align-items: end; } }
 
-  /* LISTAS PARA USAR */
-  .a-listas { background: #fff; padding-block: clamp(90px, 10vw, 160px) clamp(120px, 12vw, 190px); }
-  .a-listas > :global(.borde) { color: #fff; }
-  .a-grupo { margin-top: clamp(52px, 6vw, 96px); display: grid; gap: 20px; }
-  .a-grupo > h3 { font-size: clamp(1.25rem, 1.6vw, 1.6rem); }
-  .a-grupo ul { border-top: 2px solid var(--azul); }
-  .a-grupo li { border-bottom: 1.5px solid var(--raya); }
-  .a-grupo a { position: relative; display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 6px 20px; align-items: center; padding-block: 22px; }
-  .a-grupo a::before { content: ''; position: absolute; z-index: -1; inset: 0 calc(var(--margen) * -0.5); border-radius: 22px; background: linear-gradient(100deg, #fdb75a, var(--naranja)); opacity: 0; transition: opacity 0.35s; }
-  .a-grupo a > :global(.figura) { grid-row: span 2; align-self: start; margin-top: 4px; }
-  .a-nombre { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
-  .a-nombre b { font-weight: 700; font-size: clamp(1.4rem, 2.5vw, 2.5rem); line-height: 1.06; letter-spacing: -0.034em; }
-  .a-nombre small { font-size: 0.86rem; font-weight: 620; padding: 5px 12px; border-radius: 99px; background: var(--alba); color: #6d420b; }
-  .a-que { color: var(--texto); text-wrap: pretty; }
-  .a-grupo a > :global(svg:last-child) { display: none; width: 30px; height: 30px; transition: transform 0.4s var(--curva); }
-  @media (hover: hover) { .a-grupo a:hover { --detalle: #fff; } .a-grupo a:hover::before { opacity: 1; } .a-grupo a:hover .a-que { color: var(--azul); } .a-grupo a:hover > :global(svg:last-child) { transform: translate(4px, -4px); } }
+  /* LO QUE SORPRENDE */
+  .a-sorprende { background: #fff; padding-block: clamp(90px, 10vw, 160px) clamp(120px, 12vw, 190px); }
+  .a-sorprende > :global(.borde) { color: #fff; }
+  .a-mosaico { margin-top: clamp(44px, 5vw, 84px); display: grid; gap: 16px; }
+  .a-mosaico a { --s-t: #133851; --s-a: #fa9209; --s-c: #fff6e8; --s-f: #133851; position: relative; height: 100%; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; gap: 26px; border-radius: 30px; padding: 30px 26px 26px; background: var(--s-f); color: var(--s-l, #133851); transition: border-radius 0.5s var(--curva); }
+  .a-mosaico a > * { position: relative; z-index: 1; }
+  .a-mosaico a > :global(.sorpresa) { height: clamp(210px, 60vw, 300px); }
+  .a-letrero { display: grid; gap: 8px; }
+  .a-letrero b { font-size: clamp(1.65rem, 2.5vw, 2.6rem); line-height: 1.02; letter-spacing: -0.038em; }
+  .a-letrero > span { font-size: 1.08rem; line-height: 1.4; max-width: 40ch; opacity: 0.86; text-wrap: pretty; }
+  .a-letrero small { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 0.98rem; font-weight: 640; } .a-letrero small :global(svg) { width: 18px; transition: transform 0.4s var(--curva); }
+  .m-robot-pintor a { --s-f: #133851; --s-l: #fff; } .m-photobooth-ia-movil a { --s-f: #fa9209; --s-a: #fdc27a; } .m-cara-impresa-en-oblea a { --s-f: #cfe2ea; }
+  .m-cadena-humana a { --s-f: #ffdcb0; } .m-minitejo-con-mecha-digital a { --s-f: #1f5675; --s-l: #fff; } .m-totems-touch a { --s-f: #fdb75a; --s-a: #fa9209; }
+  @media (hover: hover) { .a-mosaico a:hover { border-radius: 64px; } .a-mosaico a:hover small :global(svg) { transform: translate(3px, -3px); } }
   @media (min-width: 900px) {
-    .a-grupo { grid-template-columns: minmax(0, 2.4fr) minmax(0, 9.6fr); gap: 40px; } .a-grupo > h3 { max-width: 8em; padding-top: 22px; }
-    .a-grupo a { grid-template-columns: 72px minmax(0, 5fr) minmax(0, 6fr) 30px; gap: 32px; padding-block: 24px; }
-    .a-grupo a > :global(.figura) { grid-row: auto; align-self: center; margin: 0; } .a-grupo a > :global(svg:last-child) { display: block; } .a-que { font-size: 1.1rem; }
+    .a-mosaico { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; } .a-mosaico a { padding: 40px 38px 34px; min-height: 560px; }
+    .a-mosaico li { grid-column: span 7; } .m-photobooth-ia-movil, .m-cara-impresa-en-oblea, .m-totems-touch { grid-column: span 5 !important; }
+    .a-mosaico a > :global(.sorpresa) { height: 330px; }
   }
+  .a-kinemo { margin-top: clamp(32px, 3.4vw, 54px); max-width: 30em; font-weight: 560; line-height: 1.3; } .a-kinemo a { font-weight: 700; white-space: nowrap; }
 
-  /* A LA MEDIDA */
-  .a-medida { color: #fff; --texto: #dbe7ee; --tinta: #fff; --fondo: var(--noche); --raya: rgba(255, 255, 255, 0.24); background: var(--noche); padding-block: clamp(100px, 11vw, 180px) clamp(120px, 12vw, 190px); }
-  .a-medida > :global(.borde) { color: var(--noche); }
-  .a-muro { margin-top: clamp(40px, 5vw, 80px); display: grid; gap: 28px; }
-  .a-muro li { border-bottom: 1.5px solid var(--raya); padding-block: 18px; } .a-muro li:first-child { border-top: 1.5px solid var(--raya); }
-  .a-muro button { display: block; width: 100%; text-align: left; font-weight: 700; font-size: clamp(1.6rem, 2.7vw, 2.8rem); line-height: 1.06; letter-spacing: -0.036em; transition: color 0.3s; }
-  .a-muro h3 { font: inherit; }
-  .a-modo p { padding-top: 10px; font-size: 1.12rem; color: var(--texto); max-width: 40ch; text-wrap: pretty; }
-  .a-lienzo { display: none; }
-  :global(.js) .a-lienzo { display: block; order: -1; height: min(74vw, 46svh); cursor: pointer; touch-action: pan-y; position: sticky; top: calc(var(--cabeza) + 4px); z-index: 1; background: var(--noche); padding-bottom: 14px; }
-  .a-lienzo canvas { width: 100%; height: 100%; }
-  :global(.js) .a-muro li { padding-block: 14px; } :global(.js) .a-muro li button { color: #9db6c4; padding-block: 4px; }
-  :global(.js) .a-muro li:global(.activo) button { color: #ffb657; }
-  @media (hover: hover) { :global(.js) .a-muro li button:hover { color: #fff; } :global(.js) .a-muro li:global(.activo) button:hover { color: #ffb657; } }
-  :global(.js) .a-modo { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.45s var(--curva), visibility 0.45s; } :global(.js) .a-modo > p { overflow: hidden; min-height: 0; padding-top: 0; }
-  :global(.js) :global(.activo) > .a-modo { grid-template-rows: 1fr; visibility: visible; } :global(.js) :global(.activo) > .a-modo > p { padding-top: 8px; }
-  .a-nota { margin-top: 32px; max-width: 62ch; }
-  @media (min-width: 900px) { .a-muro { grid-template-columns: 5fr 7fr; gap: clamp(36px, 5vw, 90px); } :global(.js) .a-lienzo { order: 0; position: relative; top: 0; height: clamp(520px, 44vw, 700px); padding: 0; } }
+  /* ¿Y SI...? */
+  .a-ysi { color: #fff; --texto: #dbe7ee; --tinta: #fff; --fondo: var(--noche); --raya: rgba(255, 255, 255, 0.34); background: var(--noche); padding-block: clamp(100px, 11vw, 180px) clamp(120px, 12vw, 190px); }
+  .a-ysi > :global(.borde) { color: var(--noche); }
+  .a-juego { margin-top: clamp(48px, 6vw, 100px); display: grid; gap: 34px; }
+  .a-frase { display: grid; gap: 22px; align-content: center; }
+  .a-dicho { font-weight: 700; font-size: clamp(2.2rem, 4.1vw, 4.4rem); line-height: 1.12; letter-spacing: -0.042em; min-height: 5.6em; }
+  .a-dicho button { display: inline; text-align: left; color: #ffb657; background: linear-gradient(currentColor, currentColor) 0 96% / 100% 0.05em no-repeat; transition: color 0.3s; }
+  .a-frase .boton:not(.boton--linea) { --tinta: #fff; --fondo: var(--azul); }
+  @media (hover: hover) { .a-dicho button:hover { color: #fff; } }
+  .a-ayuda { color: var(--texto); }
+  .a-lienzo { height: min(84vw, 56svh); cursor: pointer; touch-action: pan-y; } .a-lienzo canvas { width: 100%; height: 100%; }
+  @media (min-width: 900px) { .a-juego { grid-template-columns: 1fr 1fr; gap: clamp(36px, 5vw, 90px); } .a-lienzo { height: clamp(480px, 40vw, 640px); } }
 
-  /* EL EQUIPO */
-  .a-roles { width: 100%; margin-top: 8px; }
-  .a-roles > div { border-top: 1.5px solid var(--raya); padding-block: 16px; display: grid; gap: 4px; }
-  .a-roles dt { font-weight: 680; font-size: 1.25rem; letter-spacing: -0.02em; } .a-roles dd { color: var(--texto); font-size: 1.08rem; max-width: 46ch; text-wrap: pretty; }
+  /* LAS TECNOLOGÍAS */
+  .a-puede { background: #fff; padding-block: clamp(100px, 11vw, 170px) clamp(120px, 12vw, 190px); }
+  .a-puede > :global(.borde) { color: #fff; } .a-puede h2 { max-width: 10em; }
+  .a-puede ul { margin-top: clamp(44px, 5vw, 84px); display: grid; gap: clamp(52px, 6vw, 96px) clamp(32px, 5vw, 88px); }
+  .a-puede li { display: grid; gap: 14px; align-content: start; }
+  .a-dibujo { border-radius: 30px; padding: clamp(24px, 3vw, 48px); margin-bottom: 14px; background: var(--fondo-d); overflow: hidden; }
+  .a-puede h3 { font-weight: 700; font-size: clamp(1.9rem, 3.1vw, 3.2rem); line-height: 1.02; letter-spacing: -0.04em; }
+  .p-ia { --fondo-d: #cfe2ea; } .p-robotica { --fondo-d: #fdb75a; --k-a: #fff6e8; } .p-sensores { --fondo-d: #ffe8cc; } .p-interactiva { --fondo-d: #e3ecf0; --k-f: #e3ecf0; }
+  .p-robotica .a-dibujo { padding-bottom: 0; }
+  @media (min-width: 900px) { .a-puede ul { grid-template-columns: 1fr 1fr; } .a-puede li:nth-child(even) { margin-top: clamp(60px, 9vw, 150px); } }
 
-  /* QUIÉN HACE QUÉ */
-  .a-pasos { background: linear-gradient(180deg, #fff, var(--bruma)); padding-block: clamp(100px, 11vw, 180px) clamp(120px, 12vw, 190px); }
-  .a-pasos > :global(.borde) { color: #fff; }
-  .a-pasos ol { margin-top: clamp(40px, 5vw, 80px); display: grid; gap: 34px; }
-  .a-pasos li { display: grid; gap: 14px; }
-  .a-pasos .a-titulos { display: none; }
-  .a-pasos li p { background: #fff; border-radius: 20px; padding: 20px 22px; box-shadow: inset 0 0 0 1.5px var(--raya); font-size: 1.08rem; line-height: 1.42; text-wrap: pretty; }
-  .a-pasos li p.a-nos { background: linear-gradient(150deg, #fdbb68, var(--naranja)); box-shadow: none; color: var(--azul); }
-  .a-pasos li p b { display: block; font-size: 0.95rem; margin-bottom: 4px; }
-  .a-pasos .t-3 { font-size: clamp(1.6rem, 2.4vw, 2.4rem); }
-  @media (min-width: 900px) {
-    .a-pasos ol { gap: 14px; } .a-pasos li, .a-pasos .a-titulos { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 5fr); gap: 16px; align-items: stretch; }
-    .a-pasos .t-3 { align-self: center; max-width: 9em; } .a-pasos li p { padding: 26px 28px; font-size: 1.12rem; } .a-pasos li p b { display: none; }
-    .a-titulos span { font-weight: 640; padding-left: 28px; }
-  }
+  /* EL ALIADO */
+  .a-aliado { --p: 1; background: linear-gradient(180deg, #fff, var(--bruma)); padding-block: clamp(100px, 11vw, 180px) clamp(120px, 12vw, 190px); }
+  .a-aliado > :global(.borde) { color: #fff; }
+  .a-aliado ol { margin-top: clamp(48px, 6vw, 100px); display: grid; gap: 52px clamp(32px, 5vw, 80px); }
+  .a-aliado li { display: grid; gap: 12px; align-content: start; } .a-aliado li svg { width: min(100%, 320px); height: auto; overflow: visible; margin-bottom: 18px; }
+  .a-aliado h3 { font-weight: 700; font-size: clamp(1.6rem, 2.3vw, 2.3rem); line-height: 1.05; letter-spacing: -0.036em; }
+  .q-a { fill: var(--naranja); } .q-t { fill: var(--azul); } .q-b { stroke: var(--azul); stroke-width: 9; stroke-linecap: round; } .q-l { fill: none; stroke: var(--azul); stroke-width: 5; stroke-dasharray: 101; stroke-dashoffset: calc(101 * (1 - clamp(0, (var(--p) - 0.34 - var(--k) * 0.02) * 6, 1))); }
+  .q-expande circle { transform-origin: 160px 150px; } .q-expande circle:not(:last-child) { transform: scale(clamp(0, calc((var(--p) - 0.3 - var(--k) * 0.008) * 4), 1)); }
+  .q-sol { transform-origin: 160px 132px; transform: scale(clamp(0.25, calc((var(--p) - 0.36) * 2.8), 1)); }
+  .q-gente > g { transform: translateY(calc((1 - clamp(0, (var(--p) - 0.3 - var(--k) * 0.03) * 5, 1)) * 60px)); opacity: clamp(0, calc((var(--p) - 0.3 - var(--k) * 0.03) * 8), 1); }
+  .a-parte { margin-top: clamp(56px, 6vw, 100px); padding-top: clamp(28px, 3vw, 44px); border-top: 2px solid var(--azul); font-weight: 640; font-size: clamp(1.6rem, 2.9vw, 3rem); line-height: 1.14; letter-spacing: -0.034em; max-width: 24em; text-wrap: balance; }
+  @media (min-width: 900px) { .a-aliado ol { grid-template-columns: repeat(3, 1fr); } }
 
-  /* ANDICOM */
-  .a-foto { max-width: 620px; margin-inline: auto; overflow: hidden; border-radius: 28px; box-shadow: 0 34px 80px rgba(138, 85, 16, 0.3); }
-  .a-foto img { width: 100%; height: auto; aspect-ratio: 1 / 1.06; object-fit: cover; }
-
-  /* PREGUNTAS */
-  .a-preguntas { background: #fff; padding-block: clamp(100px, 11vw, 170px) clamp(120px, 12vw, 190px); }
-  .a-preguntas > :global(.borde) { color: #fff; }
-  .a-preguntas-in { display: grid; gap: clamp(32px, 5vw, 80px); }
-  .a-preguntas details { border-top: 2px solid var(--azul); } .a-preguntas details:last-child { border-bottom: 2px solid var(--azul); }
-  .a-preguntas summary { display: flex; justify-content: space-between; gap: 20px; align-items: center; padding-block: 24px; cursor: pointer; list-style: none; }
-  .a-preguntas summary::-webkit-details-marker { display: none; }
-  .a-preguntas summary i { flex: none; width: 22px; height: 22px; background: linear-gradient(currentColor, currentColor) 50% / 100% 3px no-repeat, linear-gradient(currentColor, currentColor) 50% / 3px 100% no-repeat; transition: transform 0.4s var(--curva); }
-  .a-preguntas details[open] summary i { transform: rotate(135deg); }
-  .a-preguntas details p { padding-bottom: 30px; max-width: 50ch; }
-  @media (min-width: 1000px) { .a-preguntas-in { grid-template-columns: 5fr 7fr; } .a-preguntas h2 { font-size: clamp(2.6rem, 4.2vw, 4.4rem); } }
+  /* LO QUE YA PASÓ */
+  .a-casos { position: relative; background: linear-gradient(180deg, #fff3e2, #ffdcb0); --texto: #46515a; padding-block: clamp(100px, 11vw, 180px) clamp(130px, 13vw, 200px); }
+  .a-casos > :global(.borde) { color: #fff3e2; }
+  .a-casos article { margin-top: clamp(52px, 6vw, 104px); display: grid; gap: 26px; }
+  .a-casos img { width: 100%; height: auto; aspect-ratio: 1.24; object-fit: cover; border-radius: 30px; box-shadow: 0 34px 80px rgba(138, 85, 16, 0.26); }
+  .a-casos article > div { display: grid; gap: 16px; align-content: center; }
+  .a-casos h3 { font-weight: 700; font-size: clamp(2rem, 3.6vw, 3.9rem); line-height: 1.02; letter-spacing: -0.042em; text-wrap: balance; } .a-donde { font-weight: 640; }
+  .a-casos .a-fuerte { display: inline-block; margin-top: clamp(44px, 5vw, 80px); }
+  @media (min-width: 900px) { .a-casos article { grid-template-columns: 7fr 5fr; gap: clamp(40px, 5vw, 88px); } .a-casos article:nth-of-type(even) { grid-template-columns: 5fr 7fr; } .a-casos article:nth-of-type(even) img { order: 2; } }
 
   /* CIERRE */
   .a-cierre { position: relative; overflow: clip; overflow-clip-margin: 60px; --p: 1; --tinta: var(--azul); --fondo: #fff; --texto: #133851; background: linear-gradient(180deg, var(--naranja), #fdb75a 60%, #ffd9a6); padding-top: clamp(100px, 12vw, 180px); }
@@ -308,7 +304,7 @@ const datos = [
   .a-cierre-luz { position: absolute; inset: 0; overflow: hidden; } .a-cierre-luz :global(.rocio) { width: min(110vw, 1000px); left: 50%; bottom: -24%; translate: -50% 0; opacity: 0.85; }
   .a-cierre-in { position: relative; display: grid; gap: 32px; }
   .a-cierre h2 { max-width: 8em; }
-  .a-botones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; } .a-cierre .boton--linea { box-shadow: inset 0 0 0 1.5px var(--azul); }
+  .a-cierre .boton--linea { box-shadow: inset 0 0 0 1.5px var(--azul); }
   .a-cierre-escena { position: relative; width: min(92%, 1180px); margin: min(18vw, 224px) auto 0; padding-bottom: 34px; } .a-cierre-escena :global(.escena) { --acento: #fff; }
   @media (min-width: 1000px) { .a-cierre-in { grid-template-columns: 7fr 5fr; gap: 64px; align-items: end; } }
 </style>
