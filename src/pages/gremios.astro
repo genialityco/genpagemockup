@@ -22,7 +22,8 @@ const whatsapp = `https://wa.me/573224387523?text=${encodeURIComponent('Hola, qu
 const servicios = [
   { id: 'negocios', figura: 'magnetic', nombre: 'Ruedas de negocios y encuentros', texto: 'Para que sus afiliados se conozcan y encuentren con quién trabajar.', con: 'Magnetic' },
   { id: 'formacion', figura: 'gen-campus', nombre: 'Formación durante el año', texto: 'Charlas en vivo y cursos en línea con el nombre de su organización.', con: 'Gen.Live y Gen.Campus' },
-  { id: 'congresos', figura: 'gen-lab', nombre: 'Congresos, ferias y asambleas', texto: 'Desde la idea y la convocatoria hasta el día del evento.', con: 'Gen.Lab y Gen.Pósters' },
+  { id: 'congresos', figura: 'gen-lab', nombre: 'Congresos y ferias', texto: 'Desde la idea y la convocatoria hasta el día del evento.', con: 'Gen.Lab y Gen.Pósters' },
+  { id: 'asambleas', figura: 'asambleas', nombre: 'Asambleas', texto: 'Registro, quórum, votaciones y memoria de la reunión, con un equipo que los acompaña.', con: 'Presencial, virtual o híbrida', href: '/asambleas/' },
   { id: 'comunicacion', figura: 'comunicacion', nombre: 'Comunicación', texto: 'Para que se conozca el trabajo que ustedes hacen.', con: 'Nuestro equipo de Comunicación' },
   { id: 'experiencias', figura: 'kinemo', nombre: 'Experiencias para sus eventos', texto: 'Actividades que los asistentes disfrutan y que un patrocinador puede apoyar.', con: 'KINEMO' },
 ];
@@ -84,11 +85,11 @@ const datos = [
         <p class="t-guia" data-ver>Estos son los servicios con los que trabajamos para cámaras, gremios y asociaciones. Pueden combinarse, o empezar por el que más les sirva hoy.</p>
       </div>
       <ul>{servicios.map((s) => (
-        <li><a href={`#${s.id}`} class="arma" data-ver>
+        <li><a href={s.href ?? `#${s.id}`} class:list={['arma', { 'g-sale': s.href }]} data-ver>
           <Distintivo id={s.figura} />
           <span class="g-nombre"><b class="t-3">{s.nombre}</b><span>{s.texto}</span></span>
           <span class="g-con">{s.con}</span>
-          <svg class="g-baja" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+          <svg class="g-baja" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={s.href ? 'M5 12h14M13 6l6 6-6 6' : 'M12 5v14M6 13l6 6 6-6'} /></svg>
         </a></li>))}</ul>
     </div>
   </section>
@@ -138,7 +139,7 @@ const datos = [
     <Borde semilla={33} />
     <div class="g-foto-img"><img src={acho.src} width={acho.width} height={acho.height} alt="Dos asistentes, de espaldas, leen un póster en una pantalla táctil" loading="lazy" decoding="async" /></div>
     <div class="caja g-foto-in">
-      <h2 class="t-2" data-palabras>Congresos, ferias y asambleas bien acompañados</h2>
+      <h2 class="t-2" data-palabras>Congresos y ferias bien acompañados</h2>
       <div class="g-dice" data-ver>
         <p class="t-guia">Organizar un encuentro así le exige mucho a un equipo que también atiende el día a día del gremio. Podemos trabajar con ustedes en la idea, la convocatoria, los patrocinadores y la operación, o encargarnos solo de la parte que más les preocupe.</p>
         <p class="t-guia">En los congresos científicos, los pósters digitales permiten que los asistentes lean cada investigación en pantalla y voten por la que más les gustó.</p>
@@ -281,7 +282,7 @@ const datos = [
   .g-cabeza h2 { max-width: 11em; }
   @media (min-width: 1000px) { .g-cabeza { grid-template-columns: 7fr 5fr; gap: 64px; align-items: end; } }
 
-  /* LOS CINCO SERVICIOS */
+  /* LOS SERVICIOS */
   .g-indice { background: linear-gradient(180deg, #fff, var(--bruma)); padding-block: clamp(90px, 10vw, 160px) clamp(110px, 12vw, 180px); }
   .g-indice > :global(.borde) { color: #fff; }
   .g-indice ul { margin-top: clamp(36px, 5vw, 72px); border-top: 2px solid var(--azul); }
@@ -292,7 +293,7 @@ const datos = [
   .g-nombre { display: grid; gap: 7px; } .g-nombre > span { color: var(--texto); text-wrap: pretty; }
   .g-con { grid-column: 2; font-weight: 620; font-size: 0.98rem; }
   .g-baja { display: none; width: 30px; height: 30px; transition: transform 0.4s var(--curva); }
-  @media (hover: hover) { .g-indice li a:hover { --detalle: #fff; } .g-indice li a:hover::before { opacity: 1; } .g-indice li a:hover .g-nombre > span { color: var(--azul); } .g-indice li a:hover .g-baja { transform: translateY(6px); } }
+  @media (hover: hover) { .g-indice li a:hover { --detalle: #fff; } .g-indice li a:hover::before { opacity: 1; } .g-indice li a:hover .g-nombre > span { color: var(--azul); } .g-indice li a:hover .g-baja { transform: translateY(6px); } .g-indice li a.g-sale:hover .g-baja { transform: translateX(6px); } }
   @media (min-width: 900px) {
     .g-indice li a { grid-template-columns: 92px minmax(0, 1fr) 250px 30px; gap: 36px; padding-block: 30px; }
     .g-indice li a > :global(.distintivo) { grid-row: auto; }

@@ -113,6 +113,7 @@ const datos: Record<string, unknown>[] = [
   :global(body:has(.piel--amanece) .cabeza-boton) { background: var(--azul); color: #fff; --tinta: #fff; --fondo: var(--azul); }
   /* Sin JavaScript, la lámina oscura se aclara sobre los fondos de noche. */
   :global(.no-js.noche .arte-escena img), :global(.no-js .noche .arte-escena img) { filter: brightness(0) invert(1); }
+  .piel--umbral { background: radial-gradient(52% 46% at 66% 100%, #ffe3ba, rgba(255, 227, 186, 0)), linear-gradient(180deg, #c3d8e3, #eaf1f4 88%); }
   .piel--muro { background: linear-gradient(180deg, #fff 50%, var(--bruma)); }
 
   .preguntas { background: #fff; padding-top: clamp(110px, 12vw, 180px); }

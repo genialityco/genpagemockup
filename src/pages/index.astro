@@ -412,14 +412,23 @@ const dibujo: Record<string, string> = { salud: 'cuidado', gremios: 'latas', eve
   }
   @media (min-width: 700px) {
     .productos-lista { grid-template-columns: repeat(2, 1fr); }
-    .productos-lista li:last-child { grid-column: 1 / -1; }
+    /* con un número impar, la última ocupa toda la fila */
+    .productos-lista li:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .producto { grid-template-columns: 1fr; grid-template-rows: 1fr auto; padding: clamp(24px, 2.4vw, 38px); min-height: clamp(330px, 32vw, 470px); }
     .producto > :global(svg) { width: min(62%, 230px); justify-self: end; align-self: start; }
     .producto .t-3 { font-size: clamp(1.7rem, 2.4vw, 2.5rem); }
     .producto p { font-size: 1.02rem; max-width: 40ch; }
     .producto .producto-que { font-size: 1.2rem; max-width: 26ch; }
   }
-  @media (min-width: 1000px) { .productos-lista { grid-template-columns: repeat(3, 1fr); } .productos-lista li:last-child { grid-column: auto; } }
+  @media (min-width: 1000px) {
+    .productos-lista { grid-template-columns: repeat(3, 1fr); }
+    .productos-lista li:last-child:nth-child(odd) { grid-column: auto; }
+    /* si queda sola en la fila, se abre a todo el ancho */
+    .productos-lista li:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
+    li:last-child:nth-child(3n + 1) .producto { grid-template-columns: 1fr auto; grid-template-rows: auto; align-items: end; min-height: 300px; }
+    li:last-child:nth-child(3n + 1) .producto > :global(svg) { order: 2; width: 230px; }
+    li:last-child:nth-child(3n + 1) .producto p { max-width: 40ch; }
+  }
 
   /* CASO */
   .caso { position: relative; overflow-x: clip; color: #fff; --texto: #e4edf2; --p: 1; background: var(--noche); display: grid; }

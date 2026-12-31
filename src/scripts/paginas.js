@@ -54,3 +54,57 @@ document.querySelectorAll('[data-armar]').forEach((armar) => {
   };
   cajas.forEach((c) => c.addEventListener('change', poner)); poner();
 });
+
+/* Asambleas: la línea de tiempo se recorre al bajar y cada momento se enciende cuando el sobre llega a él */
+document.querySelectorAll('[data-linea]').forEach((linea) => {
+  const momentos = [...linea.querySelectorAll('.etapa')], raya = linea.querySelector('.linea-raya');
+  if (quieto) { momentos.forEach((m) => m.classList.add('llego')); return; }
+  let pide = 0;
+  const poner = () => {
+    pide = 0;
+    const caja = raya.getBoundingClientRect(), guia = innerHeight * 0.6, va = entre((guia - caja.top) / caja.height);
+    linea.style.setProperty('--l', va.toFixed(4));
+    momentos.forEach((m) => m.classList.toggle('llego', m.getBoundingClientRect().top - caja.top <= va * caja.height + 1));
+  };
+  const pedir = () => { pide ||= requestAnimationFrame(poner); };
+  addEventListener('scroll', pedir, { passive: true }); addEventListener('resize', pedir); new ResizeObserver(pedir).observe(linea); poner();
+});
+
+/* Asambleas: el quórum sube a medida que llegan las personas; cada organización las cuenta a su manera */
+document.querySelectorAll('[data-quorum]').forEach((caja) => {
+  const zona = caja.closest('[data-avance]'), partes = [...caja.querySelectorAll('[data-pesos]')].map((el) => ({ el, orden: Number(el.dataset.o), pesos: el.dataset.pesos.split(',').map(Number) }));
+  const van = partes.filter((x) => x.orden >= 0).length, cifra = caja.querySelector('[data-cifra]'), dice = caja.querySelector('[data-dice]'), explica = zona.querySelector('[data-explica]');
+  let modo = 0, llegan = -1;
+  const poner = () => {
+    const n = quieto ? van : Math.round(van * entre((Number(zona.style.getPropertyValue('--p')) - 0.24) / 0.6));
+    if (n === llegan) return; llegan = n; contar();
+  };
+  const contar = () => {
+    let suma = 0;
+    partes.forEach((x) => { const esta = x.orden >= 0 && x.orden < llegan; x.el.classList.toggle('esta', esta); if (esta) suma += x.pesos[modo]; });
+    cifra.textContent = suma.toLocaleString('es-CO', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); caja.style.setProperty('--q', (suma / 100).toFixed(3));
+    dice.textContent = suma > 50 ? 'Más de la mitad está presente o representada' : 'Todavía falta para llegar a la mitad';
+  };
+  zona.querySelectorAll('[data-modo]').forEach((b, i, todos) => b.addEventListener('click', () => {
+    modo = i; caja.dataset.modo = String(i); explica.textContent = b.dataset.texto; todos.forEach((o) => o.setAttribute('aria-pressed', String(o === b))); contar();
+  }));
+  poner(); if (!quieto) new MutationObserver(poner).observe(zona, { attributes: true, attributeFilter: ['style'] });
+});
+
+/* Asambleas: falta un voto, el de quien visita la página. Al llegar, la votación se cierra y se ve el resultado */
+document.querySelectorAll('[data-votacion]').forEach((caja) => {
+  const base = { coeficiente: [38.4, 29.6, 3.6], persona: [58, 21, 5] }, suma = { coeficiente: 1.2, persona: 1 }, de = { coeficiente: 'de los coeficientes representados', persona: 'de los votos' };
+  const estado = caja.querySelector('[data-estado]'), dice = caja.querySelector('[data-dice]'), filas = [...caja.querySelectorAll('[data-fila]')], recibo = [...caja.querySelectorAll('[data-recibo]')];
+  let voto = null, modo = 'coeficiente';
+  const pintar = () => {
+    const abierta = voto === null, n = base[modo].map((x, i) => x + (i === voto ? suma[modo] : 0)), total = n.reduce((a, b) => a + b, 0);
+    caja.classList.toggle('abierta', abierta); estado.textContent = abierta ? 'Votación abierta' : 'Votación cerrada';
+    dice.textContent = abierta ? 'Han votado 84 de 85 personas. Falta su voto.' : `Aprobado con el ${Math.round((n[0] / total) * 100)} % ${de[modo]}.`;
+    filas.forEach((f, i) => { const v = abierta ? 0 : n[i] / total; f.style.setProperty('--v', v.toFixed(4)); f.querySelector('b').textContent = abierta ? '' : `${Math.round(v * 100)} %`; });
+    recibo.forEach((r) => { r.textContent = abierta ? r.dataset.recibo : 'Voto recibido'; });
+    caja.querySelectorAll('[data-voto]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.voto) === voto)));
+  };
+  caja.querySelectorAll('[data-voto]').forEach((b) => b.addEventListener('click', () => { voto = Number(b.dataset.voto); pintar(); }));
+  caja.querySelectorAll('[data-contar]').forEach((b, _, todos) => b.addEventListener('click', () => { modo = b.dataset.contar; todos.forEach((o) => o.setAttribute('aria-pressed', String(o === b))); pintar(); }));
+  pintar();
+});

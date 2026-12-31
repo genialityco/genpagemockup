@@ -39,7 +39,7 @@ import { sitio, soluciones } from '@/data/sitio';
 <script>
   import '@/scripts/portada.js';
   const forma = document.querySelector<HTMLFormElement>('[data-contacto]')!, aviso = forma.querySelector<HTMLElement>('[data-aviso]')!, listo = forma.querySelector<HTMLElement>('[data-listo]')!;
-  const nombres: Record<string, string> = { 'gen-on': 'Gen.On', 'gen-oma': 'Gen.oma', 'gen-live': 'Gen.Live', 'gen-campus': 'Gen.Campus', 'gen-posters': 'Gen.Pósters', 'gen-lab': 'Gen.Lab', comunicacion: 'Comunicación' };
+  const nombres: Record<string, string> = { 'gen-on': 'Gen.On', 'gen-oma': 'Gen.oma', 'gen-live': 'Gen.Live', 'gen-campus': 'Gen.Campus', 'gen-posters': 'Gen.Pósters', 'gen-lab': 'Gen.Lab', comunicacion: 'Comunicación', asambleas: 'una asamblea' };
   const q = new URLSearchParams(location.search), sobre = nombres[q.get('sobre') ?? ''], con = (q.get('con') ?? '').replace(/[^\p{L}, ]/gu, '').slice(0, 80);
   const campo = (n: string) => forma.elements.namedItem(n) as HTMLInputElement;
   if (sobre) campo('mensaje').value = con ? `Quiero conversar sobre ${con} de un evento.` : `Quiero conversar sobre ${sobre}.`;

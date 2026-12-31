@@ -1,0 +1,294 @@
+---
+import Flecha from '@/components/Flecha.astro';
+import Producto from '@/layouts/Producto.astro';
+import Charla from '@/components/pagina/Charla.astro';
+import Tramo from '@/components/pagina/Tramo.astro';
+
+const etapas = [
+  { cuando: 'Antes', texto: 'Apoyamos la convocatoria y el envío de la información, recibimos los poderes y organizamos el listado de participantes. Así ustedes van sabiendo quiénes asistirán y quiénes estarán representados.', lista: ['Convocatoria', 'Documentos', 'Poderes', 'Preguntas'] },
+  { cuando: 'Durante', texto: 'Registramos a cada asistente y mostramos cómo va el quórum. Las personas votan, el resultado aparece en pantalla y nuestro equipo está pendiente de la mesa directiva y de quien necesite ayuda.', lista: ['Registro', 'Quórum', 'Coeficientes', 'Votaciones', 'Resultados'] },
+  { cuando: 'Después', texto: 'Les entregamos la asistencia, el resultado de cada votación, la grabación y la transcripción, organizados para elaborar el acta.', lista: ['Grabación', 'Transcripción', 'Resultados', 'Apoyo al acta'] },
+];
+
+/* Un quórum de ejemplo: cuarenta participantes. Cada fila suma 20, así el ancho de cada cuadro es lo que pesa en el total. */
+const cuentas = [
+  { nombre: 'Conjunto residencial', texto: 'Cada apartamento o casa participa con su coeficiente. Quien lleva un poder suma también el de la vivienda que representa.' },
+  { nombre: 'Asociación o gremio', texto: 'Cada afiliado cuenta una vez, y los poderes se suman como lo indican los estatutos.' },
+  { nombre: 'Empresa', texto: 'Cada accionista participa según las acciones que tiene o que representa.' },
+];
+const conjunto = [2, 2.5, 3, 2.5, 2, 2.5, 3, 2.5], empresa = [1, 4, 1.5, 6, 2, 1, 3, 1.5];
+const llegada = [18, 5, 33, 11, 26, 2, 38, 21, 9, 30, 14, 0, 24, 36, 7, 17, 28, 3, 20, 35, 12, 39, 6, 23, 31, 10, 27, 15, 34];
+const conectados = [5, 2, 30, 24, 17, 35, 6, 31], poderes = [26, 9, 36, 20, 23, 15];
+const participantes = Array.from({ length: 40 }, (_, i) => {
+  const fila = Math.floor(i / 8), col = i % 8;
+  return { o: llegada.indexOf(i), pesos: [conjunto[(col + fila * 3) % 8], 2.5, empresa[(col + fila * 5) % 8]], como: poderes.includes(i) ? 'poder' : conectados.includes(i) ? 'conectado' : 'salon' };
+});
+const quorum = participantes.filter((x) => x.o >= 0).reduce((s, x) => s + x.pesos[0], 0);
+
+const opciones = ['A favor', 'En contra', 'En blanco'];
+const cierre = [39.6, 29.6, 3.6].map((x) => x / 72.8);
+
+/* La grabación: una onda y los momentos que quedan señalados en ella */
+const onda = Array.from({ length: 72 }, (_, i) => Math.round(18 + 62 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.43)) + (i % 5) * 4));
+const momentos = [
+  { barra: 14, hora: '42:10', quien: 'Presidencia de la asamblea', texto: 'Pasamos al punto cuatro, el presupuesto del próximo año.' },
+  { barra: 34, hora: '58:37', quien: 'Asistente', texto: '¿La cuota incluye el mantenimiento de los ascensores?' },
+  { barra: 55, hora: '1:12:05', quien: 'Decisión', texto: 'Se aprueba el presupuesto. El resultado de la votación queda junto a este punto.' },
+];
+
+const gente = (n: number, y: number, x0: number, paso: number) => Array.from({ length: n }, (_, i) => [x0 + i * paso, y]);
+const salon = [...gente(5, 92, 88, 36), ...gente(6, 128, 70, 36), ...gente(7, 164, 52, 36)];
+const casas = [0, 1, 2].flatMap((f) => [0, 1, 2, 3].map((c) => [40 + c * 62, 26 + f * 54]));
+const modalidades = [
+  { id: 'presencial', nombre: 'Presencial', texto: 'Recibimos a los asistentes en el ingreso y los registramos. Votan con su celular o con un control que les entregamos.', salon, casas: [] as number[][] },
+  { id: 'virtual', nombre: 'Virtual', texto: 'Cada persona se conecta desde donde esté, sigue la reunión, participa y vota.', salon: [] as number[][], casas },
+  { id: 'hibrida', nombre: 'Híbrida', texto: 'Quienes están en el salón y quienes se conectan participan en la misma votación, y el quórum los tiene en cuenta a todos.', salon: [...gente(3, 92, 48, 34), ...gente(4, 128, 31, 34), ...gente(4, 164, 31, 34)], casas: [0, 1, 2].flatMap((f) => [0, 1].map((c) => [174 + c * 62, 26 + f * 54])) },
+];
+const experiencia = [
+  { que: 'Registro', cifra: '1.360', unidad: 'personas', texto: 'Se registraron en una feria de Fenalco Norte de Santander que duró tres días.' },
+  { que: 'Votación', cifra: '427', unidad: 'médicos', texto: 'Votaron desde pantallas digitales en el congreso de ACHO.' },
+  { que: 'Transmisión', cifra: '36.109', texto: 'Asistencias en vivo a los eventos que transmitimos con Gen.Live.' },
+];
+---
+<Producto id="asambleas" viva="puerta" forma="alta" piel="umbral" tono="dia" luz="#ffffff"
+  titulo="Asambleas: quórum, coeficientes y votación electrónica"
+  descripcion="Asambleas presenciales, virtuales e híbridas para asociaciones, gremios, empresas y conjuntos: registro, quórum, coeficientes, votación, grabación y apoyo al acta."
+  frase="Asambleas mejor organizadas, decisiones bien gestionadas"
+  texto="Acompañamos a asociaciones, gremios, empresas y conjuntos residenciales en la preparación y realización de sus asambleas: desde la convocatoria y el registro de participantes hasta el control del quórum, las votaciones y la documentación de lo ocurrido."
+  mensaje="Hola, quiero conversar sobre una asamblea"
+  cierre={{ titulo: 'Conversemos sobre su asamblea', texto: 'Cuéntenos de su organización, cuántas personas participan y si la reunión será presencial, virtual o híbrida. Con eso le proponemos la mejor manera de acompañarla.' }}
+  preguntas={[
+    { p: '¿Pueden garantizar el quórum?', r: 'No, porque asistir es decisión de cada persona. Lo que sí tendrán es información clara: quiénes han llegado, quiénes están representados y cuánto falta.' },
+    { p: '¿Cómo se manejan los poderes?', r: 'Los recibimos antes de la reunión o en el ingreso, y cada uno queda registrado con la persona que representa y la que lo lleva. Tenemos en cuenta los límites que indiquen sus estatutos o su reglamento.' },
+    { p: '¿El voto se cuenta por persona o por coeficiente?', r: 'Depende de la organización y de lo que se vaya a decidir. En los conjuntos de vivienda, por ejemplo, el voto por coeficiente se aplica a las decisiones de contenido económico. Antes de la asamblea definimos con ustedes la regla de cada votación.' },
+    { p: '¿Cómo se evita que alguien vote dos veces?', r: 'Cada participante se registra una sola vez y vota con ese registro, que incluye los poderes que lleva.' },
+    { p: '¿Y quienes no manejan bien el celular?', r: 'Pueden votar con un control electrónico, y nuestro equipo les ayuda a registrarse y a votar. También tenemos un respaldo en papel, por si alguien lo prefiere o falla la conexión.' },
+    { p: '¿Puede ser virtual?', r: 'Puede ser presencial, virtual o híbrida, según lo que permitan sus estatutos o su reglamento. En los conjuntos residenciales hay decisiones que la ley no permite tomar en reuniones no presenciales, como reformar el reglamento. Conviene revisarlo con su abogado antes de convocar.' },
+    { p: '¿Ustedes hacen la convocatoria oficial?', r: 'La convocatoria la hace quien indican la ley y sus estatutos o su reglamento. Nosotros les ayudamos con el envío, los documentos y las respuestas a los participantes.' },
+    { p: '¿Quién elabora el acta?', r: 'La elaboran y la firman las personas designadas en la asamblea. Nosotros les entregamos la asistencia, los resultados, la grabación y la transcripción para facilitarles ese trabajo.' },
+    { p: '¿Cómo cuidan los datos y la grabación?', r: 'Los datos se usan solo para la asamblea, como lo pide la Ley 1581 de 2012. Al comenzar se les informa a los asistentes que la reunión se va a grabar, y acordamos con ustedes quién recibe la grabación y la transcripción.' },
+    { p: '¿Cuánto cuesta?', r: 'Depende de cuántas personas participan, de la modalidad, del medio de votación y de la parte que quieran encargarnos. Con esos datos les enviamos una propuesta.' },
+  ]}>
+
+  <Tramo piel="azul" semilla={27} class="camino" titulo="De la convocatoria al acta"
+    texto="Combinamos tecnología y acompañamiento operativo para que cada etapa de la asamblea tenga el soporte que necesita.">
+    <div class="linea" data-linea>
+      <span class="linea-raya" aria-hidden="true"></span>
+      <svg class="linea-sobre" viewBox="0 0 44 32" aria-hidden="true"><rect width="44" height="32" rx="3" /><path d="M2 4l20 14L42 4" /></svg>
+      <ol>{etapas.map((e) => <li class="etapa"><h3>{e.cuando}</h3><p>{e.texto}</p><ul>{e.lista.map((x) => <li>{x}</li>)}</ul></li>)}</ol>
+    </div>
+  </Tramo>
+
+  <Tramo piel="bruma" semilla={13} titulo="Quórum y coeficientes, claros durante toda la reunión"
+    texto="Llevamos la cuenta de los asistentes, los poderes y los coeficientes de participación. Durante la reunión, la mesa directiva puede saber cuántas personas hay y cuánto representan.">
+    <div slot="texto" class="cuentas" data-ver>
+      <p class="cuentas-guia" id="cuentas-guia">Así se cuenta en cada organización:</p>
+      <div class="opciones" role="group" aria-labelledby="cuentas-guia">{cuentas.map((c, i) => <button type="button" data-modo={i} data-texto={c.texto} aria-pressed={i === 0 ? 'true' : 'false'}>{c.nombre}</button>)}</div>
+      <p class="cuentas-dice" data-explica aria-live="polite">{cuentas[0].texto}</p>
+    </div>
+    <figure class="quorum" data-quorum data-modo="0" style={`--q:${(quorum / 100).toFixed(3)}`}>
+      <div class="quorum-cabeza"><p>Quórum</p><p class="quorum-n"><span data-cifra>{quorum.toLocaleString('es-CO', { minimumFractionDigits: 1 })}</span> %</p></div>
+      <div class="quorum-barra" aria-hidden="true"><i></i></div>
+      <p class="quorum-dice" data-dice>Más de la mitad está presente o representada</p>
+      <div class="quorum-sala" aria-hidden="true">{participantes.map((x) => <i class:list={[x.como, { esta: x.o >= 0 }]} data-o={x.o} data-pesos={x.pesos.join(',')} style={`--a:${x.pesos[0]};--b:${x.pesos[1]};--c:${x.pesos[2]}`}></i>)}</div>
+      <ul class="quorum-clave"><li class="salon">En el salón</li><li class="conectado">Conectados</li><li class="poder">Con poder</li></ul>
+      <figcaption class="t-nota">Ejemplo. El tamaño de cada cuadro es lo que esa persona representa.</figcaption>
+    </figure>
+  </Tramo>
+
+  <Tramo id="votaciones" piel="noche" semilla={61} al="debajo" grande class="vota" titulo="Cada persona vota de la manera que le quede más fácil"
+    texto="Puede ser desde su propio celular o con un control electrónico. Con ustedes escogemos lo que mejor funcione para su asamblea. El resultado se ve en pantalla y queda guardado con la decisión.">
+    <figure class="votacion" data-votacion>
+      <div class="celular">
+        <p class="celular-guia">Desde el celular</p>
+        <div class="celular-marco">
+          <p class="celular-punto">Punto 4</p>
+          <p class="celular-pregunta">¿Aprueba el presupuesto del próximo año?</p>
+          <div role="group" aria-label="Votar desde el celular">{opciones.map((o, i) => <button type="button" data-voto={i} aria-pressed="false">{o}</button>)}</div>
+          <p class="celular-recibo" data-recibo="Escoja una opción">Escoja una opción</p>
+        </div>
+      </div>
+      <div class="control">
+        <p class="celular-guia">Con un control</p>
+        <div class="control-marco">
+          <p class="control-pantalla" data-recibo="Vote">Vote</p>
+          <div role="group" aria-label="Votar con el control electrónico">{opciones.map((o, i) => <button type="button" data-voto={i} aria-pressed="false"><b>{i + 1}</b><span>{o}</span></button>)}</div>
+        </div>
+      </div>
+      <div class="pantalla">
+        <div class="pantalla-cabeza"><p class="pantalla-estado" data-estado>Votación cerrada</p>
+          <div class="opciones" role="group" aria-label="Cómo se cuentan los votos"><button type="button" data-contar="coeficiente" aria-pressed="true">Por coeficiente</button><button type="button" data-contar="persona" aria-pressed="false">Por persona</button></div></div>
+        <p class="pantalla-pregunta">Presupuesto del próximo año</p>
+        <ul>{opciones.map((o, i) => <li data-fila style={`--v:${cierre[i].toFixed(4)}`}><span>{o}</span><i aria-hidden="true"></i><b>{Math.round(cierre[i] * 100)} %</b></li>)}</ul>
+        <p class="pantalla-dice" data-dice aria-live="polite">Aprobado con el 54 % de los coeficientes representados.</p>
+      </div>
+      <figcaption class="t-nota">Votación de ejemplo. La regla de cada decisión se define con ustedes antes de la asamblea.</figcaption>
+    </figure>
+  </Tramo>
+
+  <Tramo piel="alba" semilla={36} al="inverso" titulo="La memoria de lo que se habló y se decidió"
+    texto="Grabamos la reunión y la transcribimos. Las intervenciones y las decisiones quedan organizadas, y quien prepara el acta puede encontrar lo que se dijo en cada punto.">
+    <figure class="memoria">
+      <div class="memoria-onda" aria-hidden="true">{onda.map((h, i) => <i class:list={{ marca: momentos.some((m) => m.barra === i) }} style={`--h:${h}%;--i:${i}`}></i>)}</div>
+      <ol>{momentos.map((m) => <li class:list={{ decision: m.quien === 'Decisión' }} style={`--i:${m.barra}`}><p class="memoria-hora">{m.hora}</p><div><p class="memoria-quien">{m.quien}</p><p>{m.texto}</p></div></li>)}</ol>
+      <figcaption class="t-nota">Transcripción de ejemplo.</figcaption>
+    </figure>
+  </Tramo>
+
+  <Tramo semilla={55} al="debajo" titulo="En el salón, en línea o en los dos lugares">
+    <ul class="modalidades">{modalidades.map((m, i) => (
+      <li data-ver style={`--d:${i * 140}ms`}>
+        <svg viewBox="0 0 320 200" aria-hidden="true">
+          {m.casas.map(([x, y], j) => <g transform={`translate(${x} ${y})`}><rect class="casa" width="54" height="44" rx="7" /><g class:list={{ tu: j === 3 }}><circle cx="27" cy="17" r="7" /><path d="M14 38c0-9 5-13 13-13s13 4 13 13z" /></g></g>)}
+          {m.salon.length > 0 && <rect class="tarima" x={m.casas.length ? 36 : 100} y="26" width={m.casas.length ? 90 : 120} height="34" rx="5" />}
+          {m.salon.map(([x, y], j) => <g class:list={{ tu: j === 5 }} transform={`translate(${x} ${y})`}><circle r="8" /><path d="M-13 23c0-9 5-13 13-13s13 4 13 13z" /></g>)}
+        </svg>
+        <h3 class="t-3">{m.nombre}</h3><p>{m.texto}</p>
+      </li>))}</ul>
+  </Tramo>
+
+  <Tramo piel="cielo" semilla={48} al="inverso" titulo="También podemos preparar a su gente"
+    texto="Es un servicio adicional. Con Gen.On, cada persona recibe una explicación sencilla de los temas que se van a votar, hace sus preguntas y avisa si no podrá asistir. Los mensajes llegan a nombre de su organización, por WhatsApp, SMS o correo.">
+    <a slot="texto" class="boton boton--azul" href="/gen-on/">Conozca Gen.On <Flecha /></a>
+    <Charla nombre="Su conjunto" rotulo="Conversación de ejemplo." mensajes={[
+      { de: 'ellos', texto: 'Hola, don Álvaro. La asamblea es el sábado 13 de marzo a las 9 de la mañana. ¿Podrá acompañarnos?' },
+      { de: 'persona', texto: 'Ese día estoy de viaje.' },
+      { de: 'ellos', texto: 'Gracias por avisarnos. Si quiere, puede darle un poder a alguien de confianza. ¿Le enviamos el formato?' },
+      { de: 'persona', texto: 'Sí, por favor. Y una pregunta: ¿la cuota subiría desde marzo?' },
+      { de: 'ellos', texto: 'Ya le enviamos el formato. Le pasamos su pregunta a la administración y le compartimos la respuesta antes de la asamblea.' },
+    ]} />
+  </Tramo>
+
+  <Tramo piel="azul" semilla={71} al="debajo" titulo="Experiencia que ponemos al servicio de su asamblea"
+    texto="Hemos acompañado asambleas de asociaciones y de conjuntos residenciales. Durante el año también registramos asistentes, organizamos votaciones y transmitimos eventos para otras organizaciones.">
+    <ul class="experiencia">{experiencia.map((e, i) => (
+      <li data-ver style={`--d:${i * 140}ms`}><h3>{e.que}</h3><p class="experiencia-n">{e.cifra}{e.unidad && <span> {e.unidad}</span>}</p><p>{e.texto}</p></li>
+    ))}</ul>
+    <p class="t-nota experiencia-nota">Cifras de 2026. Las de Gen.Live van hasta el 18 de noviembre.</p>
+  </Tramo>
+</Producto>
+<style>
+  /* La línea de tiempo: paginas.js pone --l (lo recorrido) y marca los momentos que ya llegaron */
+  .linea { --l: 1; --titulo: clamp(1.9rem, 3.1vw, 3.2rem); --inicio: calc(6px + var(--titulo) * 0.52); --sangria: clamp(56px, 6vw, 92px); --eje: 21px; position: relative; padding-left: var(--sangria); }
+  .linea-raya { position: absolute; left: var(--eje); top: var(--inicio); bottom: 0; width: 4px; margin-left: -2px; border-radius: 4px; background: rgba(255, 255, 255, 0.2); overflow: hidden; }
+  .linea-raya::after { content: ''; position: absolute; inset: 0; background: var(--naranja); transform: scaleY(var(--l)); transform-origin: 0 0; }
+  .linea-sobre { position: absolute; z-index: 1; left: var(--eje); top: calc(var(--inicio) + var(--l) * (100% - var(--inicio))); width: 44px; height: 32px; margin: -16px 0 0 -22px; overflow: visible; filter: drop-shadow(0 8px 18px rgba(4, 18, 30, 0.45)); }
+  .linea-sobre rect { fill: var(--naranja); }
+  .linea-sobre path { fill: none; stroke: var(--azul); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+  .linea ol { display: grid; gap: clamp(64px, 15vh, 150px); padding-block: 6px clamp(56px, 11vh, 110px); }
+  .linea .etapa { position: relative; display: grid; gap: 14px; }
+  .linea .etapa::before { content: ''; position: absolute; left: calc(var(--eje) - var(--sangria) - 8px); top: calc(var(--titulo) * 0.52 - 8px); width: 16px; height: 16px; border-radius: 4px; background: #fff; box-shadow: 0 0 0 6px #1a4865; }
+  .linea h3 { font-size: var(--titulo); line-height: 1.04; letter-spacing: -0.035em; font-weight: 700; text-wrap: balance; }
+  .linea .etapa p { font-size: clamp(1.13rem, 1.35vw, 1.35rem); line-height: 1.48; color: var(--texto); max-width: 40ch; text-wrap: pretty; }
+  .etapa ul { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .etapa ul li { padding: 8px 16px; border-radius: 99px; background: rgba(255, 255, 255, 0.12); font-weight: 560; }
+  @media (min-width: 960px) {
+    :global(.tramo.camino .tramo-in) { align-items: start; }
+    :global(.tramo.camino .tramo-texto) { position: sticky; top: calc(var(--cabeza) + 7vh); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .linea .etapa > *, .linea .etapa::before { transition: opacity 0.5s, background-color 0.5s, transform 0.6s var(--curva); }
+    :global(.js) .linea .etapa:not(.llego) > * { opacity: 0.45; transform: translateX(10px); }
+    :global(.js) .linea .etapa:not(.llego)::before { background: #7f9bac; transform: scale(0.75); }
+  }
+
+  /* Botones para escoger entre dos o tres maneras de ver lo mismo */
+  .opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opciones button { min-height: 44px; padding: 8px 18px; border-radius: 99px; font: inherit; font-weight: 600; color: var(--tinta); background: transparent; border: 0; box-shadow: inset 0 0 0 1.5px var(--raya); cursor: pointer; transition: background-color 0.25s, color 0.25s; }
+  .opciones button[aria-pressed='true'] { background: var(--tinta); color: var(--fondo); box-shadow: none; }
+
+  /* El quórum: cada cuadro es una persona y su ancho es lo que representa */
+  .cuentas { display: grid; gap: 14px; margin-top: 8px; }
+  .cuentas-guia { font-weight: 640; }
+  .cuentas-dice { min-height: 4.4em; color: var(--texto); font-size: 1.13rem; line-height: 1.45; max-width: 40ch; text-wrap: pretty; }
+  .quorum { display: grid; gap: 16px; padding: clamp(22px, 2.8vw, 44px); border-radius: 30px; color: #fff; background: linear-gradient(165deg, #235a7c, var(--azul) 55%, #0f2f45); box-shadow: 0 34px 80px rgba(19, 56, 81, 0.28); --texto: #dbe7ee; }
+  .quorum-cabeza { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 1.3rem; font-weight: 640; }
+  .quorum-n { font-size: clamp(3rem, 5.4vw, 5.4rem); line-height: 1; letter-spacing: -0.045em; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .quorum-barra { position: relative; height: 14px; border-radius: 99px; background: rgba(255, 255, 255, 0.16); }
+  .quorum-barra i { position: absolute; inset: 0; border-radius: inherit; background: var(--naranja); clip-path: inset(0 calc(100% - var(--q) * 100%) 0 0 round 99px); }
+  .quorum-barra::after { content: ''; position: absolute; left: 50%; top: -6px; bottom: -6px; width: 3px; margin-left: -1.5px; border-radius: 3px; background: #fff; }
+  .quorum-dice { color: var(--texto); }
+  .quorum-sala { display: flex; flex-wrap: wrap; gap: 8px 0; margin: 10px -4px 4px; }
+  .quorum-sala i { --w: var(--a); flex: none; width: calc(var(--w) * 5%); height: clamp(34px, 4.1vw, 60px); padding-inline: 4px; }
+  .quorum[data-modo='1'] .quorum-sala i { --w: var(--b); }
+  .quorum[data-modo='2'] .quorum-sala i { --w: var(--c); }
+  .quorum-sala i::before { content: ''; display: block; height: 100%; border-radius: 9px; background: rgba(255, 255, 255, 0.1); }
+  .quorum-sala .esta.salon::before { background: #fff; }
+  .quorum-sala .esta.conectado::before { background: #8fc0da; }
+  .quorum-sala .esta.poder::before { background: var(--naranja); }
+  .quorum-clave { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  .quorum-clave li { display: flex; align-items: center; gap: 9px; }
+  .quorum-clave li::before { content: ''; width: 16px; height: 16px; border-radius: 5px; background: #fff; }
+  .quorum-clave .conectado::before { background: #8fc0da; }
+  .quorum-clave .poder::before { background: var(--naranja); }
+
+  /* La votación: el celular, el control y la pantalla del salón */
+  .votacion { display: grid; gap: 34px clamp(20px, 3vw, 52px); align-items: end; }
+  .votacion button { font: inherit; cursor: pointer; border: 0; }
+  .celular, .control { display: grid; gap: 16px; justify-items: center; }
+  .celular-guia { font-weight: 640; }
+  .celular-marco { width: 100%; max-width: 290px; display: grid; gap: 14px; padding: 34px 20px 24px; border-radius: 40px; color: var(--azul); background: linear-gradient(180deg, #fff, #e6eff4); box-shadow: 0 0 0 9px #17415c, 0 0 0 10.5px rgba(255, 255, 255, 0.35), 0 40px 90px rgba(0, 0, 0, 0.5); }
+  .celular-punto { font-weight: 640; color: var(--naranja-letra); }
+  .celular-pregunta { font-size: 1.5rem; line-height: 1.14; letter-spacing: -0.03em; font-weight: 680; text-wrap: balance; }
+  .celular-marco div { display: grid; gap: 9px; }
+  .celular-marco button { min-height: 52px; border-radius: 16px; font-weight: 640; color: var(--azul); background: #fff; box-shadow: inset 0 0 0 1.5px rgba(19, 56, 81, 0.22); transition: background-color 0.25s, box-shadow 0.25s; }
+  .celular-marco button[aria-pressed='true'] { background: var(--naranja); box-shadow: none; }
+  .celular-recibo { text-align: center; color: var(--gris); }
+  .control-marco { width: 154px; display: grid; gap: 18px; padding: 18px 16px 26px; border-radius: 30px 30px 46px 46px; background: linear-gradient(165deg, #3b7899, #1c4a66 70%); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 40px 90px rgba(0, 0, 0, 0.5); }
+  .control-pantalla { display: grid; place-items: center; min-height: 58px; padding: 6px; border-radius: 12px; text-align: center; line-height: 1.15; font-weight: 640; color: var(--azul); background: #cfe2ea; box-shadow: inset 0 3px 8px rgba(8, 28, 43, 0.3); }
+  .control-marco div { display: grid; gap: 14px; }
+  .control-marco button { display: grid; justify-items: center; gap: 5px; padding: 0; color: #fff; background: none; font-size: 0.94rem; }
+  .control-marco b { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; font-size: 1.35rem; color: var(--azul); background: #fff; box-shadow: 0 5px 0 #a9c3d1; transition: background-color 0.25s, transform 0.15s, box-shadow 0.15s; }
+  .control-marco button:active b, .control-marco button[aria-pressed='true'] b { transform: translateY(4px); box-shadow: 0 1px 0 #a9c3d1; }
+  .control-marco button[aria-pressed='true'] b { background: var(--naranja); }
+  .pantalla { display: grid; gap: clamp(16px, 1.8vw, 26px); align-self: stretch; align-content: center; padding: clamp(24px, 3vw, 52px); border-radius: 26px; background: linear-gradient(165deg, #1f5675, #123449); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 40px 100px rgba(0, 0, 0, 0.4); --fondo: var(--azul); }
+  .pantalla-cabeza { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
+  .pantalla-estado { display: flex; align-items: center; gap: 11px; font-weight: 640; }
+  .pantalla-estado::before { content: ''; width: 13px; height: 13px; border-radius: 50%; background: #8fc0da; }
+  .abierta .pantalla-estado::before { background: var(--naranja); }
+  .pantalla-pregunta { font-size: clamp(1.7rem, 2.9vw, 3rem); line-height: 1.06; letter-spacing: -0.035em; font-weight: 700; text-wrap: balance; }
+  .pantalla ul { display: grid; gap: 14px; }
+  .pantalla li { display: grid; grid-template-columns: 6.2em 1fr 3.6em; align-items: center; gap: 14px; font-weight: 600; }
+  .pantalla li i { height: clamp(26px, 2.9vw, 44px); border-radius: 10px; background: linear-gradient(90deg, #8fc0da, #8fc0da) 0 0 / calc(var(--v) * 100%) 100% no-repeat rgba(255, 255, 255, 0.09); }
+  .pantalla li:first-child i { background-image: linear-gradient(90deg, var(--naranja), var(--naranja)); }
+  .pantalla li b { font-size: 1.35rem; text-align: right; font-variant-numeric: tabular-nums; }
+  .pantalla-dice { font-size: clamp(1.13rem, 1.4vw, 1.4rem); line-height: 1.35; font-weight: 600; min-height: 2.7em; text-wrap: pretty; }
+  @media (min-width: 420px) { .votacion { grid-template-columns: minmax(0, 1fr) auto; } .pantalla, .votacion figcaption { grid-column: 1 / -1; } }
+  @media (min-width: 1080px) { .votacion { grid-template-columns: 290px 154px minmax(0, 1fr); } .pantalla { grid-column: auto; } }
+
+  /* La grabación avanza al bajar y los momentos señalados se van encendiendo */
+  .memoria { display: grid; gap: 22px; padding: clamp(22px, 2.8vw, 44px); border-radius: 30px; background: #fff; box-shadow: 0 34px 80px rgba(138, 85, 16, 0.2); }
+  .memoria-onda { display: flex; align-items: center; gap: 2px; height: 110px; }
+  .memoria-onda i { position: relative; flex: 1; height: var(--h); border-radius: 4px; background: linear-gradient(var(--azul), var(--azul)) #cddbe3; background-size: 100% clamp(0%, calc((var(--p) - 0.3 - var(--i) * 0.0075) * 9000%), 100%); background-repeat: no-repeat; }
+  .memoria-onda .marca { flex: 2.4; height: 100%; background-image: linear-gradient(var(--naranja), var(--naranja)); }
+  .memoria ol { display: grid; }
+  .memoria li { display: grid; grid-template-columns: 4.6em 1fr; gap: 14px; padding-block: 18px; border-top: 1px solid var(--raya); opacity: clamp(0.3, calc((var(--p) - 0.3 - var(--i) * 0.0075) * 9), 1); }
+  .memoria-hora { font-weight: 640; font-variant-numeric: tabular-nums; color: var(--naranja-letra); }
+  .memoria-quien { font-weight: 640; margin-bottom: 3px; }
+  .memoria li p { line-height: 1.42; text-wrap: pretty; }
+  .memoria .decision { margin-inline: -16px; padding: 18px 16px; border: 0; border-radius: 18px; background: var(--alba); }
+
+  .modalidades { display: grid; gap: 44px clamp(24px, 3.4vw, 60px); }
+  .modalidades li { display: grid; gap: 14px; align-content: start; }
+  .modalidades svg { width: 100%; height: auto; border-radius: 26px; background: var(--bruma); color: var(--azul); fill: currentColor; }
+  .modalidades .casa { fill: #fff; stroke: #a9c3d1; stroke-width: 1.5; }
+  .modalidades .tarima { fill: #a9c3d1; }
+  .modalidades .tu { fill: var(--naranja); }
+  .modalidades p { color: var(--texto); font-size: 1.13rem; line-height: 1.45; max-width: 40ch; text-wrap: pretty; }
+  @media (min-width: 800px) { .modalidades { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (prefers-reduced-motion: no-preference) {
+    .quorum-barra i { transition: clip-path 0.5s var(--curva); }
+    .quorum-sala i { transition: width 0.7s var(--curva); }
+    .quorum-sala i::before { transition: background-color 0.4s; }
+    .pantalla li i { transition: background-size 0.9s var(--curva); }
+  }
+
+  .experiencia { display: grid; gap: 44px clamp(28px, 4vw, 72px); }
+  .experiencia li { display: grid; gap: 12px; align-content: start; border-top: 2px solid rgba(255, 255, 255, 0.28); padding-top: 22px; }
+  .experiencia h3 { font-size: 1.15rem; font-weight: 640; letter-spacing: -0.02em; }
+  .experiencia-n { font-size: clamp(3.4rem, 5.6vw, 6rem); line-height: 1; font-weight: 700; letter-spacing: -0.045em; white-space: nowrap; color: #fdb75a; }
+  .experiencia-n span { font-size: 1.5rem; letter-spacing: -0.02em; color: #fff; }
+  .experiencia li > p:last-child { color: var(--texto); font-size: 1.1rem; max-width: 40ch; text-wrap: pretty; }
+  .experiencia-nota { margin-top: clamp(28px, 3vw, 44px); }
+  @media (min-width: 900px) { .experiencia { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>
