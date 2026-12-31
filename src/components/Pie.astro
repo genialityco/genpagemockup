@@ -8,7 +8,7 @@ const anio = new Date().getFullYear();
   <Borde semilla={11} />
   <div class="caja">
     <div class="pie-mapa">
-      <div class="pie-marca"><Marca /><p class="t-texto">Bogotá, Colombia</p></div>
+      <div class="pie-marca"><Marca /><p class="t-texto">Geniality S.A.S. desarrolla soluciones de tecnología, comunicación y experiencias para organizaciones en Colombia.</p><p class="t-texto">Bogotá, Colombia</p></div>
       <div><p class="pie-t">Geniality</p><ul>{menu.map((m) => <li><a href={m.fuera ?? m.href}>{m.nombre}</a></li>)}<li><a href="/contacto/">Contacto</a></li><li><a href="/politica-de-datos/">Política de datos</a></li></ul></div>
       <div><p class="pie-t">Productos</p><ul>{productos.filter((p) => !p.href?.startsWith('http')).map((p) => <li><a href={p.href}>{p.nombre}</a></li>)}</ul></div>
       <div><p class="pie-t">Nuestros otros sitios</p><ul>
@@ -20,7 +20,7 @@ const anio = new Date().getFullYear();
         {sitio.redes.map((r) => <li><a href={r.href} target="_blank" rel="noopener">{r.nombre}</a></li>)}
       </ul></div>
     </div>
-    <p class="pie-base">© {anio} {sitio.razonSocial}</p>
+    <p class="pie-base">© {anio} {sitio.razonSocial} | Tecnología, comunicación y experiencias en Colombia</p>
   </div>
 </footer>
 <style>
