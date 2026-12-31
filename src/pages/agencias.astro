@@ -51,11 +51,11 @@ const mensajes = [
   { titulo: 'Hacemos que suceda', texto: 'Convertimos las ideas en experiencias reales, funcionales y memorables.' },
 ];
 /* Un punto que se multiplica, se conecta y termina encendido */
-const orbita = Array.from({ length: 26 }, (_, i) => { const g = i * 2.4, r = 20 + Math.sqrt(i) * 24; return [160 + Math.cos(g) * r, 150 + Math.sin(g) * r * 0.92, 4 + (i % 5) * 2.2]; });
+const orbita = Array.from({ length: 26 }, (_, i) => { const g = i * 2.4, r = 34 + Math.sqrt(i) * 21; return [160 + Math.cos(g) * r, 150 + Math.sin(g) * r * 0.92, 4 + (i % 5) * 2.2]; });
 const nudos = [[160, 34], [262, 92], [262, 208], [160, 266], [58, 208], [58, 92], [160, 150]];
 const uniones = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [0, 6], [1, 6], [2, 6], [3, 6], [4, 6], [5, 6]];
 const casos = [
-  { donde: 'ANDICOM 2026, en Cartagena', titulo: '¿Y si la pantalla camina hasta la gente?', texto: 'Nuestro equipo recorrió el congreso con las pantallas en la espalda, y en ellas cada persona se veía transformada. En dos días y medio se registraron 574.', foto: andicom, alt: 'Una visitante, de espaldas, usa su celular frente a la pantalla que alguien lleva en la espalda' },
+  { donde: 'ANDICOM 2026, en Cartagena', titulo: '¿Y si la pantalla camina hasta la gente?', texto: 'Nuestro equipo recorrió el congreso con las pantallas en la espalda, y en ellas cada persona se veía transformada. En dos días y medio se registraron 574 personas.', foto: andicom, alt: 'Una visitante, de espaldas, usa su celular frente a la pantalla que alguien lleva en la espalda' },
   { donde: 'Congreso de ACHO 2026', titulo: '¿Y si los asistentes votan por la ciencia?', texto: 'Convertimos 259 investigaciones en pósteres digitales que se podían abrir, leer y votar en la sala. Votaron 427 médicos.', foto: acho, alt: 'Dos asistentes, de espaldas, leen un póster en una pantalla táctil' },
 ];
 const datos = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Tecnología creativa para agencias', description: descripcion, url, areaServed: 'CO', audience: { '@type': 'Audience', audienceType: 'Agencias creativas, de publicidad, BTL y de eventos' }, provider: { '@id': new URL('/#organizacion', Astro.site).href } }];
@@ -257,7 +257,7 @@ const datos = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Te
   .a-juego { margin-top: clamp(48px, 6vw, 100px); display: grid; gap: 34px; }
   .a-frase { display: grid; gap: 22px; align-content: center; }
   .a-dicho { font-weight: 700; font-size: clamp(2.2rem, 4.1vw, 4.4rem); line-height: 1.12; letter-spacing: -0.042em; min-height: 5.6em; }
-  .a-dicho button { display: inline; text-align: left; color: #ffb657; background: linear-gradient(currentColor, currentColor) 0 96% / 100% 0.05em no-repeat; transition: color 0.3s; }
+  .a-dicho button { display: inline; text-align: left; font: inherit; letter-spacing: inherit; color: #ffb657; background: linear-gradient(currentColor, currentColor) 0 96% / 100% 0.05em no-repeat; transition: color 0.3s; }
   .a-frase .boton:not(.boton--linea) { --tinta: #fff; --fondo: var(--azul); }
   @media (hover: hover) { .a-dicho button:hover { color: #fff; } }
   .a-ayuda { color: var(--texto); }
